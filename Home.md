@@ -20,6 +20,8 @@
   <h4>Testing Commands:</h4>
      <p>macro vba run [ARES]RunARESTests <br><em> Run all unit tests for ARES system</em></p>
      <p>macro vba run [ARES]RunARESPerformanceTests <br><em> Run performance tests for ARES system</em></p>
+  <h4>Documentation Commands:</h4>
+     <p>macro vba run [ARES]OpenARESWiki <br><em> Open ARES wiki documentation in default browser</em></p>
 </details>
 <details>
   <summary><strong>Français :</strong></summary>
@@ -41,4 +43,6 @@
   <h4>Commandes de Test:</h4>
      <p>macro vba run [ARES]RunARESTests <br><em> Exécute tous les tests unitaires du système ARES</em></p>
      <p>macro vba run [ARES]RunARESPerformanceTests <br><em> Exécute les tests de performance du système ARES</em></p>
+  <h4>Commandes de Documentation:</h4>
+     <p>macro vba run [ARES]OpenARESWiki <br><em> Ouvre la documentation wiki d'ARES dans le navigateur par défaut</em></p>
 </details>
