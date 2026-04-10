@@ -3,6 +3,8 @@
 <details>
   <summary><strong>English :</strong></summary>
   <p>List of commands (Key-in):<br></p>
+  <h4>Update Command:</h4>
+     <p>macro vba run [ARES]CheckForUpdate <br><em> check for update ARES and bypasses mute and ignore-version preferences</em><br>
   <h4>Language Commands:</h4>
      <p>macro vba run [ARES]English <br><em> Set ARES GUI in English*</em><br>
      macro vba run [ARES]Français <br><em> Set ARES GUI in French*</em><br>
@@ -26,6 +28,8 @@
 <details>
   <summary><strong>Français :</strong></summary>
   <p>Liste des commandes (Key-in):<br></p>
+  <h4>Commande de MAJ:</h4>
+     <p>macro vba run [ARES]CheckForUpdate <br><em> vérifie la mise à jour d’ARES et contourne les préférences mute et ignore version</em><br>
   <h4>Commandes de Langue:</h4>
      <p>macro vba run [ARES]English <br><em> Met ARES en Anglais*</em><br>
      macro vba run [ARES]Français <br><em> Met ARES en Français*</em><br>
