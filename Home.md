@@ -9,6 +9,9 @@
      <p>macro vba run [ARES]English <br><em> Set ARES GUI in English*</em><br>
      macro vba run [ARES]Français <br><em> Set ARES GUI in French*</em><br>
      <em>* ARES uses CONNECTUSER_LANGUAGE configuration variable of MS by default, this variable is set by Bentley Connect software with your account. Key-in allows you to force the value read by ARES.</em><br></p>
+  <h4>Create zoning Commands:</h4>
+     <p>macro vba run [ARES]EditZoningOptions <br><em> Open the zoning in/out options GUI</em></p>
+     <p>macro vba run [ARES]RunZoning <br><em> Generate a zoning elements</em></p>
   <h4>Variable Management Commands:</h4>
      <p>macro vba run [ARES]ResetARESVariables <br><em> Set all ARES variables to default values</em></p>
      <p>macro vba run [ARES]RemoveARESVariables <br><em> Remove all ARES variables</em></p>
@@ -34,6 +37,9 @@
      <p>macro vba run [ARES]English <br><em> Met ARES en Anglais*</em><br>
      macro vba run [ARES]Français <br><em> Met ARES en Français*</em><br>
      <em>* ARES utilise la variable de configuration CONNECTUSER_LANGUAGE de MS par défaut, cette variable est définie par Bentley sur les éditions Connect grâce à votre compte. Le Key-in permet de forcer la valeur lue par ARES.</em><br></p>
+  <h4>Commandes pour le zonage:</h4>
+     <p>macro vba run [ARES]EditZoningOptions <br><em> Ouvre l'interface des options in/out de zonage</em></p>
+     <p>macro vba run [ARES]RunZoning <br><em> Génère le zonage</em></p>
   <h4>Commandes de Gestion des Variables:</h4>
      <p>macro vba run [ARES]ResetARESVariables <br><em> Met toutes les variables d'ARES aux valeurs par défaut</em></p>
      <p>macro vba run [ARES]RemoveARESVariables <br><em> Supprime toutes les variables d'ARES</em></p>
