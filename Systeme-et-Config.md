@@ -34,6 +34,8 @@ Force la langue de l'interface ARES. Redémarrez ensuite.
 
 ## Tests
 
+> ⚠️ **Dépassé / non maintenu** — ces commandes ne sont plus tenues à jour et peuvent ne pas refléter le code actuel.
+
 - `macro vba run [ARES]RunARESTests` — exécute tous les tests unitaires d'ARES.
 - `macro vba run [ARES]RunARESPerformanceTests` — exécute les tests de performance d'ARES.
 

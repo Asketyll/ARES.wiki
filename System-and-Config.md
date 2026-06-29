@@ -34,6 +34,8 @@ Forces the ARES interface language. Restart afterwards.
 
 ## Testing
 
+> ⚠️ **Deprecated / unmaintained** — these commands are no longer kept up to date and may not reflect the current code.
+
 - `macro vba run [ARES]RunARESTests` — runs all ARES unit tests.
 - `macro vba run [ARES]RunARESPerformanceTests` — runs the ARES performance tests.
 
