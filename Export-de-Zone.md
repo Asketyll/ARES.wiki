@@ -4,10 +4,20 @@ Calcule la part de la longueur de chaque élément située à l'intérieur des p
 
 ## Commandes
 
-### `macro vba run [ARES]EditZoneExportOptions`
+### EditZoneExportOptions
+
+```
+macro vba run [ARES]EditZoneExportOptions
+```
+
 Ouvre la boîte d'options de l'Export de zone (configure les variables ci-dessous).
 
-### `macro vba run [ARES]ExportLength`
+### ExportLength
+
+```
+macro vba run [ARES]ExportLength
+```
+
 Lance l'export sur les zones du niveau de zonage et produit le récapitulatif Excel.
 
 ## Variables de configuration

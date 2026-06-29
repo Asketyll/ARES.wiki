@@ -4,7 +4,12 @@ Update checks, language, variable & configuration management, tests, and documen
 
 ## Update
 
-### `macro vba run [ARES]CheckForUpdate`
+### CheckForUpdate
+
+```
+macro vba run [ARES]CheckForUpdate
+```
+
 Manually checks GitHub for a newer ARES release; bypasses the mute / ignore-version preferences (which only affect the automatic startup check).
 
 | Variable | Default | Purpose |
@@ -14,8 +19,15 @@ Manually checks GitHub for a newer ARES release; bypasses the mute / ignore-vers
 
 ## Language
 
-### `macro vba run [ARES]English` / `macro vba run [ARES]Français`
 Forces the ARES interface language. Restart afterwards.
+
+```
+macro vba run [ARES]English
+```
+
+```
+macro vba run [ARES]Français
+```
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
@@ -23,24 +35,60 @@ Forces the ARES interface language. Restart afterwards.
 
 ## Variable management
 
-- `macro vba run [ARES]ResetARESVariables` — resets all ARES variables to their default values.
-- `macro vba run [ARES]RemoveARESVariables` — removes all ARES variables.
+Reset all ARES variables to their default values:
+
+```
+macro vba run [ARES]ResetARESVariables
+```
+
+Remove all ARES variables:
+
+```
+macro vba run [ARES]RemoveARESVariables
+```
 
 ## Configuration files
 
-- `macro vba run [ARES]ExportARESConfig` — exports the current configuration to a file.
-- `macro vba run [ARES]ImportARESConfig` — imports a configuration from a file.
-- `macro vba run [ARES]ShowARESConfigSummary` — displays a summary of the current configuration.
+Export the current configuration to a file:
+
+```
+macro vba run [ARES]ExportARESConfig
+```
+
+Import a configuration from a file:
+
+```
+macro vba run [ARES]ImportARESConfig
+```
+
+Display a summary of the current configuration:
+
+```
+macro vba run [ARES]ShowARESConfigSummary
+```
 
 ## Testing
 
 > ⚠️ **Deprecated / unmaintained** — these commands are no longer kept up to date and may not reflect the current code.
 
-- `macro vba run [ARES]RunARESTests` — runs all ARES unit tests.
-- `macro vba run [ARES]RunARESPerformanceTests` — runs the ARES performance tests.
+Run all ARES unit tests:
+
+```
+macro vba run [ARES]RunARESTests
+```
+
+Run the ARES performance tests:
+
+```
+macro vba run [ARES]RunARESPerformanceTests
+```
 
 ## Documentation
 
-- `macro vba run [ARES]OpenARESWiki` — opens this wiki in your default browser, in your ARES language.
+Open this wiki in your default browser, in your ARES language:
+
+```
+macro vba run [ARES]OpenARESWiki
+```
 
 ➡️ See [Configuration Variables](Configuration-Variables) for the full list of every ARES variable.

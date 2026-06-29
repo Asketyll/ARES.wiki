@@ -4,7 +4,12 @@ Coupe une région fermée (Shape / ComplexShape) en deux avec un seul point de d
 
 ## Commande
 
-### `macro vba run [ARES]SplitRegion`
+### SplitRegion
+
+```
+macro vba run [ARES]SplitRegion
+```
+
 Démarre la découpe interactive : cliquez sur la frontière d'une région fermée pour la couper. La commande se réarme pour la coupe suivante ; faites un reset pour terminer.
 
 ## Variables de configuration

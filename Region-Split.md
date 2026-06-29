@@ -4,7 +4,12 @@ Cuts a closed region (Shape / ComplexShape) into two with a single datapoint on 
 
 ## Command
 
-### `macro vba run [ARES]SplitRegion`
+### SplitRegion
+
+```
+macro vba run [ARES]SplitRegion
+```
+
 Starts the interactive split: click on the boundary of a closed region to cut it. The command re-arms for the next cut; reset to end.
 
 ## Configuration variables

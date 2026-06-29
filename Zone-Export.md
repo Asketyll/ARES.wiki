@@ -4,10 +4,20 @@ Computes how much of each element's length lies inside the zone polygons (full o
 
 ## Commands
 
-### `macro vba run [ARES]EditZoneExportOptions`
+### EditZoneExportOptions
+
+```
+macro vba run [ARES]EditZoneExportOptions
+```
+
 Opens the Zone Export options dialog (configures the variables below).
 
-### `macro vba run [ARES]ExportLength`
+### ExportLength
+
+```
+macro vba run [ARES]ExportLength
+```
+
 Runs the export over the zones on the zone level and produces the Excel summary.
 
 ## Configuration variables

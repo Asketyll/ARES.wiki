@@ -4,13 +4,28 @@ Génère des zones tampons (« de sécurité ») — frontières à décalage un
 
 ## Commandes
 
-### `macro vba run [ARES]EditZoningOptions`
+### EditZoningOptions
+
+```
+macro vba run [ARES]EditZoningOptions
+```
+
 Ouvre la boîte d'options du Zonage (configure les variables ci-dessous).
 
-### `macro vba run [ARES]RunZoning`
+### RunZoning
+
+```
+macro vba run [ARES]RunZoning
+```
+
 Génère les zones tampons : distance depuis `ARES_Zoning_Distance` (2.0 m), **extrémités arrondies**, toutes les zones **fusionnées** en une seule région.
 
-### `macro vba run [ARES]RunZoning2`
+### RunZoning2
+
+```
+macro vba run [ARES]RunZoning2
+```
+
 Seconde passe plus serrée : distance depuis `ARES_Zoning2_Distance` (0.2 m), **extrémités plates (carrées)**, sous-zones fusionnées par élément mais zones d'éléments différents **non fusionnées**.
 
 ## Variables de configuration

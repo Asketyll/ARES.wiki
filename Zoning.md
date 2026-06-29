@@ -4,13 +4,28 @@ Generates buffer ("safety") zones — uniform offset boundaries — around eleme
 
 ## Commands
 
-### `macro vba run [ARES]EditZoningOptions`
+### EditZoningOptions
+
+```
+macro vba run [ARES]EditZoningOptions
+```
+
 Opens the Zoning options dialog (configures the variables below).
 
-### `macro vba run [ARES]RunZoning`
+### RunZoning
+
+```
+macro vba run [ARES]RunZoning
+```
+
 Generates buffer zones: distance from `ARES_Zoning_Distance` (2.0 m), **rounded caps**, all zones **merged** into one region.
 
-### `macro vba run [ARES]RunZoning2`
+### RunZoning2
+
+```
+macro vba run [ARES]RunZoning2
+```
+
 Tighter second pass: distance from `ARES_Zoning2_Distance` (0.2 m), **flat (square) caps**, per-element sub-zones fused but zones from different elements **not merged**.
 
 ## Configuration variables

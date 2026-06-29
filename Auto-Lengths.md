@@ -4,10 +4,20 @@ Writes the length of a graphically-linked geometry into a trigger pattern inside
 
 ## Commands
 
-### `macro vba run [ARES]ForceUpdateLength`
+### ForceUpdateLength
+
+```
+macro vba run [ARES]ForceUpdateLength
+```
+
 Manually pick an element; ARES updates the length string on its linked text using the variables below.
 
-### `macro vba run [ARES]EditAutoLengthsOptions`
+### EditAutoLengthsOptions
+
+```
+macro vba run [ARES]EditAutoLengthsOptions
+```
+
 Opens the Auto Lengths options dialog (configures the variables below).
 
 ## Configuration variables

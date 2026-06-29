@@ -4,10 +4,20 @@
 
 ## Commandes
 
-### `macro vba run [ARES]ForceUpdateLength`
+### ForceUpdateLength
+
+```
+macro vba run [ARES]ForceUpdateLength
+```
+
 Sélection manuelle d'un élément ; ARES met à jour la longueur sur son texte lié selon les variables ci-dessous.
 
-### `macro vba run [ARES]EditAutoLengthsOptions`
+### EditAutoLengthsOptions
+
+```
+macro vba run [ARES]EditAutoLengthsOptions
+```
+
 Ouvre la boîte d'options des Longueurs automatiques (configure les variables ci-dessous).
 
 ## Variables de configuration
