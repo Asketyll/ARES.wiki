@@ -1,1 +1,1 @@
-[ARES on GitHub](https://github.com/Asketyll/ARES) · License: AGPL-3.0 · MVBA v1.2.0
+[ARES on GitHub](https://github.com/Asketyll/ARES) · [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL%203.0-yellow.svg)](https://github.com/Asketyll/ARES/blob/main/LICENSE) · [![GitHub release](https://img.shields.io/github/release/Asketyll/ARES.svg)](https://github.com/Asketyll/ARES/releases/latest)
