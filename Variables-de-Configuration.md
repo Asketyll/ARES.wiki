@@ -42,17 +42,17 @@ Chaque variable ARES est une **variable de configuration MicroStation**. Défini
 | `ARES_RegionSplit_Collinear_Tol` | 0.000001 | Epsilon géométrique ; pilote la demi-largeur du couteau de coupe. |
 | `ARES_RegionSplit_Stroke_Tol` | 0.01 | Écart de corde maximal lors de la densification des frontières courbes. |
 
+## Propriétés personnalisées
+| Variable | Défaut | Rôle |
+|----------|--------|------|
+| `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | Liste `\|`-séparée des noms de propriétés personnalisées ARES (chaque nom est à la fois l'ItemType et la propriété dans le DGNLib « ARES »). Ajoutez les vôtres après les avoir créées (ItemType + liste de valeurs) dans le DGNLib. |
+
 ## Mise à jour & langue
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Update_Mute` | False | Désactive la vérification automatique au démarrage. |
 | `ARES_Update_Ignore_Version` | *(vide)* | Version ignorée par la vérification automatique. |
 | `ARES_Language` | *(vide)* | Langue forcée de l'interface ; vide = `CONNECTUSER_LANGUAGE` de MicroStation. |
-
-## Propriétés personnalisées
-| Variable | Défaut | Rôle |
-|----------|--------|------|
-| `ARES_Coupe_Type_List` | `TR1C\|TR1A\|TR1D` | Valeurs autorisées pour la propriété personnalisée « Coupe Type » (séparées par `\|`). |
 
 ## Général / automatique (sans commande)
 | Variable | Défaut | Rôle |

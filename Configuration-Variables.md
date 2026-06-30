@@ -42,17 +42,17 @@ Every ARES variable is a **MicroStation configuration variable**. Set them in Mi
 | `ARES_RegionSplit_Collinear_Tol` | 0.000001 | Geometric epsilon; drives the cut-knife half-width. |
 | `ARES_RegionSplit_Stroke_Tol` | 0.01 | Max chordal deviation when stroking curved boundaries. |
 
+## Custom properties
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | `\|`-separated list of ARES custom-property names (each name is both the ItemType and the property in the "ARES" DGNLib). Add your own after authoring the matching ItemType + value list in the DGNLib. |
+
 ## Update & Language
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Update_Mute` | False | Silence the automatic startup update check. |
 | `ARES_Update_Ignore_Version` | *(empty)* | Release the automatic check skips. |
 | `ARES_Language` | *(empty)* | Forced UI language; empty = MicroStation `CONNECTUSER_LANGUAGE`. |
-
-## Custom properties
-| Variable | Default | Purpose |
-|----------|---------|---------|
-| `ARES_Coupe_Type_List` | `TR1C\|TR1A\|TR1D` | Allowed values for the "Coupe Type" custom property (`\|` separated). |
 
 ## General / automatic (no key-in)
 | Variable | Default | Purpose |
