@@ -60,5 +60,4 @@ Chaque variable ARES est une **variable de configuration MicroStation**. Défini
 | `ARES_Round` | 2 | Arrondi décimal par défaut utilisé par les calculs de longueur. |
 | `ARES_Bulk_Threshold` | 10 | Nombre d'événements de changement dans l'intervalle qui déclenche la suspension automatique du suivi des modifications. |
 | `ARES_Bulk_Interval` | 1000 | Fenêtre temporelle de détection des lots (ms). |
-| `ARES_License_Recheck_Interval` | 3600 | Intervalle de re-validation de licence en arrière-plan (secondes, 60–86400). |
 | `ARES_Unit_testing` | *(exemple)* | Variable exemple utilisée par la suite de tests. |

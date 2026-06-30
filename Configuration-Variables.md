@@ -60,5 +60,4 @@ Every ARES variable is a **MicroStation configuration variable**. Set them in Mi
 | `ARES_Round` | 2 | Default decimal rounding used by length computations. |
 | `ARES_Bulk_Threshold` | 10 | Change events within the interval that trigger auto-suspend of change tracking. |
 | `ARES_Bulk_Interval` | 1000 | Bulk-detection time window (ms). |
-| `ARES_License_Recheck_Interval` | 3600 | Background license re-validation interval (seconds, 60–86400). |
 | `ARES_Unit_testing` | *(sample)* | Sample variable exercised by the test suite. |
