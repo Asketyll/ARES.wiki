@@ -46,6 +46,8 @@ Chaque variable ARES est une **variable de configuration MicroStation**. Défini
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | Liste `\|`-séparée des noms de propriétés personnalisées ARES (chaque nom est à la fois l'ItemType et la propriété dans le DGNLib « ARES »). Ajoutez les vôtres après les avoir créées (ItemType + liste de valeurs) dans le DGNLib. |
+| `ARES_Auto_Properties` | True | Interrupteur principal de l'attache automatique des propriétés personnalisées à la création / modification des éléments. |
+| `ARES_Property_Rules` | *(vide)* | Règles `niveau[:type]=prop\|prop ; …` associant des éléments (par niveau, type optionnel) aux propriétés à attacher. Exemple : `WALLS=Commune\|Coupe_Type ; DOORS:Cell=Commune`. |
 
 ## Mise à jour & langue
 | Variable | Défaut | Rôle |

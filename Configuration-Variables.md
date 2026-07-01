@@ -46,6 +46,8 @@ Every ARES variable is a **MicroStation configuration variable**. Set them in Mi
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | `\|`-separated list of ARES custom-property names (each name is both the ItemType and the property in the "ARES" DGNLib). Add your own after authoring the matching ItemType + value list in the DGNLib. |
+| `ARES_Auto_Properties` | True | Master switch for auto-attaching custom properties to elements as they are created / modified. |
+| `ARES_Property_Rules` | *(empty)* | Rules `level[:type]=prop\|prop ; …` mapping elements (by level, optional element type) to the properties to auto-attach. Example: `WALLS=Commune\|Coupe_Type ; DOORS:Cell=Commune`. |
 
 ## Update & Language
 | Variable | Default | Purpose |
