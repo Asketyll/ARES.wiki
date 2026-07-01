@@ -20,11 +20,23 @@ Every ARES variable is a **MicroStation configuration variable**. Set them in Mi
 |----------|---------|---------|
 | `ARES_Zoning_Level` | *(empty)* | Source level(s) to buffer (`\|` separated). |
 | `ARES_Zoning_Distance` | 2.0 | Buffer distance (m) for `RunZoning`. |
-| `ARES_Zoning2_Distance` | 0.2 | Buffer distance for `RunZoning2`. |
 | `ARES_Zoning_Output_Level` | ARES_Zoning | Output level for zones (also read by Zone Export). |
 | `ARES_Zoning_Output_Color` | 5 | Output color index. |
 | `ARES_Zoning_Output_Style` | 0 | Output line style. |
 | `ARES_Zoning_Output_Weight` | 4 | Output line weight. |
+
+## Outline
+
+Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its own option set.
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `ARES_Outline_Level` | *(empty)* | Source level(s) for `RunOutline` (`\|` separated). |
+| `ARES_Outline_Distance` | 0.2 | Buffer distance (m) for `RunOutline`. |
+| `ARES_Outline_Output_Level` | ARES_Outline | Output level for outlines. |
+| `ARES_Outline_Output_Color` | 5 | Output color index. |
+| `ARES_Outline_Output_Style` | 0 | Output line style. |
+| `ARES_Outline_Output_Weight` | 4 | Output line weight. |
 
 ## Zone Export
 | Variable | Default | Purpose |
