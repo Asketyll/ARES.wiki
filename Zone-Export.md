@@ -25,6 +25,7 @@ Runs the export over the zones on the zone level and produces the Excel summary.
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Zoning_Output_Level` | ARES_Zoning | The zone level whose polygons are used as export regions (shared with Zoning output). |
+| `ARES_Zone_Export_Level` | *(empty)* | Restrict the measured elements to these level(s), pipe-separated (`\|`). Empty = all levels. Non-existent names are ignored (reported on the status bar). |
 | `ARES_Zone_Export_Group_By` | Style | Grouping key for the rows: `Style`, `Level`, or `Color`. |
 | `ARES_Zone_Export_Round` | 2 | Decimal places for exported lengths. |
 | `ARES_Zone_Export_Use_Dialog` | True | True = prompt with a Save dialog; False = auto timestamped path next to the design file. |

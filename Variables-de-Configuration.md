@@ -41,6 +41,7 @@ Variante de zonage serré par élément (`RunOutline` / `EditOutlineOptions`) av
 ## Export de zone
 | Variable | Défaut | Rôle |
 |----------|--------|------|
+| `ARES_Zone_Export_Level` | *(vide)* | Limite les éléments mesurés à ce(s) niveau(x) (séparés par `\|`) ; vide = tous les niveaux ; niveaux inexistants ignorés. |
 | `ARES_Zone_Export_Group_By` | Style | Clé de regroupement : `Style`, `Level` ou `Color`. |
 | `ARES_Zone_Export_Round` | 2 | Nombre de décimales des longueurs exportées. |
 | `ARES_Zone_Export_Use_Dialog` | True | Boîte d'enregistrement (True) ou chemin horodaté automatique (False). |

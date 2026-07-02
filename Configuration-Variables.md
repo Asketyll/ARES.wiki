@@ -41,6 +41,7 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 ## Zone Export
 | Variable | Default | Purpose |
 |----------|---------|---------|
+| `ARES_Zone_Export_Level` | *(empty)* | Restrict measured elements to these level(s) (`\|` separated); empty = all levels; non-existent names ignored. |
 | `ARES_Zone_Export_Group_By` | Style | Grouping key: `Style`, `Level`, or `Color`. |
 | `ARES_Zone_Export_Round` | 2 | Decimal places for exported lengths. |
 | `ARES_Zone_Export_Use_Dialog` | True | Save dialog (True) vs auto timestamped path (False). |

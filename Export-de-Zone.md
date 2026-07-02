@@ -25,6 +25,7 @@ Lance l'export sur les zones du niveau de zonage et produit le récapitulatif Ex
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Zoning_Output_Level` | ARES_Zoning | Niveau de zones dont les polygones servent de régions d'export (partagé avec la sortie du Zonage). |
+| `ARES_Zone_Export_Level` | *(vide)* | Limite les éléments mesurés à ce(s) niveau(x), séparés par `\|`. Vide = tous les niveaux. Les niveaux inexistants sont ignorés (signalés dans la barre de statut). |
 | `ARES_Zone_Export_Group_By` | Style | Clé de regroupement des lignes : `Style`, `Level` ou `Color`. |
 | `ARES_Zone_Export_Round` | 2 | Nombre de décimales des longueurs exportées. |
 | `ARES_Zone_Export_Use_Dialog` | True | True = boîte d'enregistrement ; False = chemin horodaté automatique à côté du fichier de dessin. |
