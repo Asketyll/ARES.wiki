@@ -33,6 +33,18 @@ macro vba run [ARES]Français
 |----------|--------|------|
 | `ARES_Language` | *(vide)* | Langue lue par ARES. Si vide, ARES utilise le `CONNECTUSER_LANGUAGE` de MicroStation. |
 
+## Positions des fenêtres
+
+Les fenêtres d'options mémorisent leur dernier emplacement à l'écran — d'une session MicroStation à l'autre et en configuration multi-écran. Pour oublier toutes les positions enregistrées et recentrer les fenêtres actuellement ouvertes :
+
+```
+macro vba run [ARES]ResetFormPositions
+```
+
+| Variable | Défaut | Rôle |
+|----------|--------|------|
+| `ARES_Form_Layout` | *(vide)* | Interne — dernier emplacement de chaque fenêtre (pourcentage du bureau virtuel). Géré automatiquement ; à ne pas modifier à la main. |
+
 ## Gestion des variables
 
 Réinitialise toutes les variables ARES à leurs valeurs par défaut :

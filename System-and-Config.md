@@ -33,6 +33,18 @@ macro vba run [ARES]Français
 |----------|---------|---------|
 | `ARES_Language` | *(empty)* | Language read by ARES. When empty, ARES falls back to MicroStation's `CONNECTUSER_LANGUAGE`. |
 
+## Window positions
+
+The option dialogs remember where you last placed them on screen — across MicroStation restarts and on multi-monitor setups. To forget every saved position and re-center any dialog currently open:
+
+```
+macro vba run [ARES]ResetFormPositions
+```
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `ARES_Form_Layout` | *(empty)* | Internal — each dialog's last position (percent of the virtual desktop). Managed automatically; not meant to be edited by hand. |
+
 ## Variable management
 
 Reset all ARES variables to their default values:
