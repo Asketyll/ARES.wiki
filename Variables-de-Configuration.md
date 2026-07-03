@@ -43,6 +43,8 @@ Variante de zonage serré par élément (`RunOutline` / `EditOutlineOptions`) av
 |----------|--------|------|
 | `ARES_Zone_Export_Level` | *(vide)* | Limite les éléments mesurés à ce(s) niveau(x) (séparés par `\|`) ; vide = tous les niveaux ; niveaux inexistants ignorés. |
 | `ARES_Zone_Export_Group_By` | Style | Clé de regroupement : `Style`, `Level` ou `Color`. |
+| `ARES_Zone_Export_Per_Zone` | False | Répartit chaque groupe par zone (format long `Zone \| groupe \| longueur`, une ligne par zone×groupe ; zones jamais fusionnées). False = regroupement global classique. |
+| `ARES_Zone_Export_Zone_Property` | *(vide)* | Propriété personnalisée (membre de `ARES_Custom_Property_List`) portée par l'élément zone, dont la valeur étiquette chaque zone. Vide ou absente sur une zone → `Zone 1`, `Zone 2`, … Utilisée uniquement quand `ARES_Zone_Export_Per_Zone` vaut True. |
 | `ARES_Zone_Export_Round` | 2 | Nombre de décimales des longueurs exportées. |
 | `ARES_Zone_Export_Use_Dialog` | True | Boîte d'enregistrement (True) ou chemin horodaté automatique (False). |
 | `ARES_Zone_Export_Sheet_Name` | Export | Nom de l'onglet du classeur. |

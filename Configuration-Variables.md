@@ -43,6 +43,8 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 |----------|---------|---------|
 | `ARES_Zone_Export_Level` | *(empty)* | Restrict measured elements to these level(s) (`\|` separated); empty = all levels; non-existent names ignored. |
 | `ARES_Zone_Export_Group_By` | Style | Grouping key: `Style`, `Level`, or `Color`. |
+| `ARES_Zone_Export_Per_Zone` | False | Break each group down per zone (long format `Zone \| group \| length`, one row per zone×group; zones never merged). False = classic single global grouping. |
+| `ARES_Zone_Export_Zone_Property` | *(empty)* | Custom property (member of `ARES_Custom_Property_List`) carried by the zone element, whose value labels each zone. Empty or absent on a zone → `Zone 1`, `Zone 2`, … Used only when `ARES_Zone_Export_Per_Zone` is True. |
 | `ARES_Zone_Export_Round` | 2 | Decimal places for exported lengths. |
 | `ARES_Zone_Export_Use_Dialog` | True | Save dialog (True) vs auto timestamped path (False). |
 | `ARES_Zone_Export_Sheet_Name` | Export | Worksheet tab name. |
