@@ -64,6 +64,13 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 | `ARES_Auto_Properties` | True | Master switch for auto-attaching custom properties to elements as they are created / modified. |
 | `ARES_Property_Rules` | *(empty)* | Rules `level[:type]=prop\|prop ; …` mapping elements (by level, optional element type) to the properties to auto-attach. Example: `WALLS=Commune\|Coupe_Type ; DOORS:Cell=Commune`. |
 
+## Property Propagation
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `ARES_Property_Propagation` | False | Master switch for propagating a trigger label cell's text onto its graphic-group members. |
+| `ARES_Propagation_Cells` | *(empty)* | `\|`-separated names of the cells that trigger propagation (matched on the cell name, case-insensitive). Empty = dormant. Example: `ETI076\|ETI01E`. |
+| `ARES_Propagation_Property` | *(empty)* | Target custom property that receives the cell's text — a member of `ARES_Custom_Property_List`. Empty = nothing is written. |
+
 ## Update & Language
 | Variable | Default | Purpose |
 |----------|---------|---------|

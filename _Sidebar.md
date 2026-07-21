@@ -7,6 +7,7 @@
 - [Zone Export](Zone-Export)
 - [Region Split](Region-Split)
 - [Custom Properties](Custom-Properties)
+- [Property Propagation](Property-Propagation)
 - [System & Config](System-and-Config)
 - [Configuration Variables](Configuration-Variables)
 
@@ -17,5 +18,6 @@
 - [Export de zone](Export-de-Zone)
 - [Découpe de région](Decoupe-de-Region)
 - [Propriétés personnalisées](Proprietes-Personnalisees)
+- [Propagation de propriété](Propagation-de-Propriete)
 - [Système & Config](Systeme-et-Config)
 - [Variables de configuration](Variables-de-Configuration)

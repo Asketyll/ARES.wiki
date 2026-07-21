@@ -64,6 +64,13 @@ Variante de zonage serré par élément (`RunOutline` / `EditOutlineOptions`) av
 | `ARES_Auto_Properties` | True | Interrupteur principal de l'attache automatique des propriétés personnalisées à la création / modification des éléments. |
 | `ARES_Property_Rules` | *(vide)* | Règles `niveau[:type]=prop\|prop ; …` associant des éléments (par niveau, type optionnel) aux propriétés à attacher. Exemple : `WALLS=Commune\|Coupe_Type ; DOORS:Cell=Commune`. |
 
+## Propagation de propriété
+| Variable | Défaut | Rôle |
+|----------|--------|------|
+| `ARES_Property_Propagation` | False | Interrupteur principal de la propagation du texte d'une cellule étiquette vers les membres de son groupe graphique. |
+| `ARES_Propagation_Cells` | *(vide)* | Noms `\|`-séparés des cellules qui déclenchent la propagation (comparés au nom de la cellule, insensible à la casse). Vide = inactive. Exemple : `ETI076\|ETI01E`. |
+| `ARES_Propagation_Property` | *(vide)* | Propriété personnalisée cible qui reçoit le texte de la cellule — membre de `ARES_Custom_Property_List`. Vide = rien n'est écrit. |
+
 ## Mise à jour & langue
 | Variable | Défaut | Rôle |
 |----------|--------|------|
