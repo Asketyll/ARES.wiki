@@ -62,14 +62,13 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 |----------|---------|---------|
 | `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | `\|`-separated list of ARES custom-property names (each name is both the ItemType and the property in the "ARES" DGNLib). Add your own after authoring the matching ItemType + value list in the DGNLib. |
 | `ARES_Auto_Properties` | True | Master switch for auto-attaching custom properties to elements as they are created / modified. |
-| `ARES_Property_Rules` | *(empty)* | Rules `level[:type]=prop\|prop ; …` mapping elements (by level, optional element type) to the properties to auto-attach. Example: `WALLS=Commune\|Coupe_Type ; DOORS:Cell=Commune`. |
+| `ARES_Property_Rules` | *(empty)* | Attach rules separated by `;`; each is `selector=prop\|prop`. Selector = `level`, `level:type`, or `@CellName` (attaches to the members of a graphic group containing a cell named CellName). A `@CellName` rule **also drives [Property Propagation](Property-Propagation)** — the named cell's text becomes the value of those properties on its group members. Example: `ARES_Tranchee=Coupe_Type ; @ETI076=Commune`. See [Custom Properties](Custom-Properties) for the full syntax. |
 
 ## Property Propagation
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `ARES_Property_Propagation` | False | Master switch for propagating a trigger label cell's text onto its graphic-group members. |
-| `ARES_Propagation_Cells` | *(empty)* | `\|`-separated names of the cells that trigger propagation (matched on the cell name, case-insensitive). Empty = dormant. Example: `ETI076\|ETI01E`. |
-| `ARES_Propagation_Property` | *(empty)* | Target custom property that receives the cell's text — a member of `ARES_Custom_Property_List`. Empty = nothing is written. |
+| `ARES_Property_Propagation` | False | Master switch for propagating a trigger label cell's text onto its graphic-group members. The trigger cells and target properties come from the `@CellName=prop` rules in `ARES_Property_Rules`. |
+| `ARES_Propagation_Detach_Empty` | False | When on, a value emptied by the calculation (cell deleted / text cleared, no surviving trigger cell for that property) causes the property to be **detached** (via the tagger) instead of just cleared; a rule that still mandates it re-attaches it (empty). |
 
 ## Update & Language
 | Variable | Default | Purpose |

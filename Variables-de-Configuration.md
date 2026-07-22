@@ -62,14 +62,13 @@ Variante de zonage serré par élément (`RunOutline` / `EditOutlineOptions`) av
 |----------|--------|------|
 | `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | Liste `\|`-séparée des noms de propriétés personnalisées ARES (chaque nom est à la fois l'ItemType et la propriété dans le DGNLib « ARES »). Ajoutez les vôtres après les avoir créées (ItemType + liste de valeurs) dans le DGNLib. |
 | `ARES_Auto_Properties` | True | Interrupteur principal de l'attache automatique des propriétés personnalisées à la création / modification des éléments. |
-| `ARES_Property_Rules` | *(vide)* | Règles `niveau[:type]=prop\|prop ; …` associant des éléments (par niveau, type optionnel) aux propriétés à attacher. Exemple : `WALLS=Commune\|Coupe_Type ; DOORS:Cell=Commune`. |
+| `ARES_Property_Rules` | *(vide)* | Règles d'attache séparées par `;` ; chacune s'écrit `sélecteur=prop\|prop`. Sélecteur = `niveau`, `niveau:type`, ou `@NomCellule` (attache aux membres d'un groupe graphique contenant une cellule nommée NomCellule). Une règle `@NomCellule` **pilote aussi la [Propagation de propriété](Propagation-de-Propriete)** — le texte de la cellule nommée devient la valeur de ces propriétés sur les membres de son groupe. Exemple : `ARES_Tranchee=Coupe_Type ; @ETI076=Commune`. Voir [Propriétés personnalisées](Proprietes-Personnalisees) pour la syntaxe complète. |
 
 ## Propagation de propriété
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_Property_Propagation` | False | Interrupteur principal de la propagation du texte d'une cellule étiquette vers les membres de son groupe graphique. |
-| `ARES_Propagation_Cells` | *(vide)* | Noms `\|`-séparés des cellules qui déclenchent la propagation (comparés au nom de la cellule, insensible à la casse). Vide = inactive. Exemple : `ETI076\|ETI01E`. |
-| `ARES_Propagation_Property` | *(vide)* | Propriété personnalisée cible qui reçoit le texte de la cellule — membre de `ARES_Custom_Property_List`. Vide = rien n'est écrit. |
+| `ARES_Property_Propagation` | False | Interrupteur principal de la propagation du texte d'une cellule étiquette vers les membres de son groupe graphique. Les cellules déclencheuses et les propriétés cibles proviennent des règles `@NomCellule=prop` de `ARES_Property_Rules`. |
+| `ARES_Propagation_Detach_Empty` | False | Si active, une valeur vidée par le calcul (cellule supprimée / texte effacé, sans cellule déclencheuse survivante pour cette propriété) entraîne le **détachement** de la propriété (via le tagueur) au lieu d'un simple effacement ; une règle qui l'impose encore la ré-attache (vide). |
 
 ## Mise à jour & langue
 | Variable | Défaut | Rôle |
