@@ -1,6 +1,6 @@
 # Custom Properties
 
-Automatically attaches DGNLib-defined custom properties (Item Types) to elements as they are created or modified, driven by configurable rules. The property definitions and their value lists live in the shared **ARES** DGNLib (authored via MicroStation's Item Types dialog); ARES only attaches / reads / writes them. Rules attach a property **by level**, **by level + element type**, or **by cell group** (`@CellName`). This is the single place where properties get attached — [Property Propagation](Property-Propagation) only fills their values.
+Automatically attaches DGNLib-defined custom properties (Item Types) to elements as they are created or modified, driven by configurable rules. The property definitions and their value lists live in the shared **ARES** DGNLib (authored via MicroStation's Item Types dialog); ARES only attaches / reads / writes them. Rules attach a property using **conditions** on an element's level, name and type (see below). This is the single place where properties get attached — the [Property Calculation](Property-Calculation) engine (currently **dormant**) will later fill their values.
 
 ## Commands
 
@@ -14,26 +14,55 @@ Opens the custom-property options dialog — master switch, property list, and t
 
 ## Rule syntax
 
-`ARES_Property_Rules` is a list of rules **separated by `;`**. Each rule is `selector=prop|prop|…`, where the properties on the right of `=` are **separated by `|`** and must be members of `ARES_Custom_Property_List`. A selector is one of:
-
-- **`level`** — attaches to every element on that MicroStation level (case-insensitive). Example: `WALLS=Commune`.
-- **`level:type`** — restricts to a single element type. Example: `DOORS:Cell=Commune`.
-- **`@CellName`** — a **cell-group** rule: attaches to the **other members of the graphic group** of any cell named `CellName` (the named cell itself is not tagged). Example: `@ETI076=Commune`.
-
-Real example — one level rule and two cell-group rules:
+`ARES_Property_Rules` is a list of rules **separated by `;`**. Each rule is:
 
 ```
-ARES_Tranchee=Coupe_Type;@ETI03Z=Repere;@ETI053B=Repere
+[@] condition [& condition …] = prop|prop…
 ```
 
-- `ARES_Tranchee=Coupe_Type` → attaches `Coupe_Type` to every element on level `ARES_Tranchee`.
-- `@ETI03Z=Repere` and `@ETI053B=Repere` → attach `Repere` to the group members of any cell named `ETI03Z` / `ETI053B`.
+The properties on the right of `=` are **separated by `|`** and must be members of `ARES_Custom_Property_List`.
 
-> **Separator trap:** `;` separates **rules**, `|` separates **properties inside one rule**. `WALLS=Commune|Coupe_Type` is *one* rule attaching two properties; `WALLS=Commune;DOORS=Coupe_Type` is *two* rules. Don't swap them.
+### Conditions
 
-**Editing the rules.** In the options dialog the rules are edited **one at a time** through an editable drop-down: pick a rule to load it, edit it and commit to replace it, type a new one to add it, or clear it to remove it. Each commit is **validated** — a malformed rule (for example properties joined with `|` where a `;` was meant) is **refused** with a `PropertyRuleInvalid` status instead of being silently ignored. A raw text editor for the whole `;`-joined string is still available for pasting or reviewing a full config, and it is validated the same way.
+A **condition** is `Keyword[name|name|…]`, optionally negated with a leading `!`. Three keywords (case-insensitive):
 
-A cell-group rule pairs naturally with [Property Propagation](Property-Propagation): the `@CellName` rule attaches the property to the group, and Property Propagation fills its value from the cell's text — attach and value in a single pass.
+- **`Lvl[name]`** — the element's MicroStation level. Example: `Lvl[WALLS]`.
+- **`Cell[name]`** — a cell with that name (implies the element is a cell). Example: `Cell[ETI076]`.
+- **`Type[name]`** — the element type (`Line`, `Arc`, `Shape`, `Text`, …); `Type[Cell]` matches **any** cell. Example: `Type[Line]`.
+
+Inside the brackets, **several names are separated by `|`** (a match on any of them) and **everything is literal except `|`** — so `=`, `&` and spaces are part of the name (`Lvl[Poste=HTA]`, `Lvl[R&D]` are valid). `;`, `[` and `]` are not allowed inside the brackets.
+
+- **`&` = AND** — `Cell[X]&Lvl[Y]=P` matches a cell named `X` **and** on level `Y`. For OR, write **several rules**.
+- **`!` = strict negation** — `!Cell[A]` means "is **not** a cell named A"; a line (not a cell) satisfies it. So "a cell, but not the one named A" is `Type[Cell]&!Cell[A]=Repere`.
+- **`*` / `?` = wildcards** in `Lvl`/`Cell` names (`*` any run, `?` one character): `@Cell[ETI0*]=Repere` targets any cell whose name starts with `ETI0`. (Not used in `Type`.)
+
+### The `@` modifier
+
+A leading **`@`** makes the rule attach to the **other members of the matching element's graphic group** (not the element itself, and nothing without a real group). Without `@`, the property attaches to the matching element itself. "Itself **and** its group" = two rules: `Cell[X]=P ; @Cell[X]=P`.
+
+### Example
+
+```
+Type[Cell]&!Cell[ETIREF]=Repere ; @Cell[ETI0*]=Commune ; Lvl[ARES_Tranchee]=Coupe_Type
+```
+
+- `Type[Cell]&!Cell[ETIREF]=Repere` → attaches `Repere` to any cell **except** the one named `ETIREF`.
+- `@Cell[ETI0*]=Commune` → attaches `Commune` to the **other** group members of any cell whose name starts with `ETI0`.
+- `Lvl[ARES_Tranchee]=Coupe_Type` → attaches `Coupe_Type` to every element on level `ARES_Tranchee`.
+
+> **Separator trap:** `;` separates **rules**; `|` separates **names inside `[...]`** and **properties after `=`**. Don't swap them.
+
+### Editing the rules
+
+In the options dialog the rules are edited **one at a time** through an editable drop-down: pick a rule to load it, edit and commit to replace it, type a new one to add it, or clear it to remove it. On commit the rule is **validated and normalised** — a malformed rule (unknown keyword, a wildcard in `Type`, a property joined with `|` where a `;` was meant, …) is **refused** with a `PropertyRuleInvalid` status; a valid rule is stored in a **compact canonical form**. Below the box, a **coloured preview** shows the structure: `@` pink, `&` dark blue, `!` orange, wildcards green, and any **contradictory condition in red**. (Bulk edits travel via `.cfg` import/export — see [System & Config](System-and-Config).)
+
+> **Old (v1) format removed.** The previous `level[:type]=prop` / `@CellName=prop` syntax is **no longer valid** — such a rule is refused by the editor and ignored by the engine. Rewrite it with the conditions above: `WALLS=Commune` → `Lvl[WALLS]=Commune`, `@ETI076=Commune` → `@Cell[ETI076]=Commune`.
+
+### Guidelines
+
+- **Prefer narrow conditions.** A bare negation like `!Cell[A]=P` matches almost everything, making ARES process many elements — scope it with a positive condition (`Type[Cell]&!Cell[A]=P`).
+- **A rule that can never match** — e.g. `Cell[X]&Type[Line]` (a cell is not a line) or `!Type[Cell]&Cell[X]` (forbids a cell while requiring one) — is flagged **red** in the preview; fix or remove it.
+- **Don't attach the same property from two competing rules** (a `Lvl` rule and an `@` rule targeting the same property) — pick one attach path per property.
 
 ## Configuration variables
 
@@ -41,4 +70,4 @@ A cell-group rule pairs naturally with [Property Propagation](Property-Propagati
 |----------|---------|---------|
 | `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | `\|`-separated names of the ARES custom properties (each name is both the ItemType and the property in the "ARES" DGNLib). Add your own after authoring the matching ItemType + value list in the DGNLib. |
 | `ARES_Auto_Properties` | True | Master switch for auto-attaching custom properties to elements as they are created / modified. |
-| `ARES_Property_Rules` | *(empty)* | Attach rules, **separated by `;`**; each is `selector=prop\|prop`. Selector = `level`, `level:type`, or `@CellName` (attaches to the members of a graphic group containing a cell named CellName). Example: `ARES_Tranchee=Coupe_Type ; @ETI076=Commune`. |
+| `ARES_Property_Rules` | *(empty)* | Attach rules **separated by `;`**; each is `[@] condition [& condition…] = prop\|prop`, where a condition is `[!]Lvl[name]` / `Cell[name]` / `Type[type]` (`&` = AND, `!` = negation, `*`/`?` = wildcards, leading `@` = attach to the other group members). Example: `Type[Cell]&!Cell[ETIREF]=Repere ; @Cell[ETI0*]=Commune`. See the full syntax above. |

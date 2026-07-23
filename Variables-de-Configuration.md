@@ -62,13 +62,16 @@ Variante de zonage serré par élément (`RunOutline` / `EditOutlineOptions`) av
 |----------|--------|------|
 | `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | Liste `\|`-séparée des noms de propriétés personnalisées ARES (chaque nom est à la fois l'ItemType et la propriété dans le DGNLib « ARES »). Ajoutez les vôtres après les avoir créées (ItemType + liste de valeurs) dans le DGNLib. |
 | `ARES_Auto_Properties` | True | Interrupteur principal de l'attache automatique des propriétés personnalisées à la création / modification des éléments. |
-| `ARES_Property_Rules` | *(vide)* | Règles d'attache séparées par `;` ; chacune s'écrit `sélecteur=prop\|prop`. Sélecteur = `niveau`, `niveau:type`, ou `@NomCellule` (attache aux membres d'un groupe graphique contenant une cellule nommée NomCellule). Une règle `@NomCellule` **pilote aussi la [Propagation de propriété](Propagation-de-Propriete)** — le texte de la cellule nommée devient la valeur de ces propriétés sur les membres de son groupe. Exemple : `ARES_Tranchee=Coupe_Type ; @ETI076=Commune`. Voir [Propriétés personnalisées](Proprietes-Personnalisees) pour la syntaxe complète. |
+| `ARES_Property_Rules` | *(vide)* | Règles d'attache séparées par `;` ; chacune s'écrit `[@] condition [& condition…] = prop\|prop`, où une condition est `[!]Lvl[nom]` / `Cell[nom]` / `Type[type]` (`&` = ET, `!` = négation, `*`/`?` = jokers, `@` en tête = attache aux autres membres du groupe). Exemple : `Type[Cell]&!Cell[ETIREF]=Repere ; @Cell[ETI0*]=Commune`. Voir [Propriétés personnalisées](Proprietes-Personnalisees) pour la syntaxe complète. |
 
-## Propagation de propriété
+## Calcul de propriété
+
+Moteur de calcul de valeur — **en sommeil en phase 1** (en attente de ses règles de calcul par propriété). Voir [Calcul de propriété](Calcul-de-Propriete).
+
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_Property_Propagation` | False | Interrupteur principal de la propagation du texte d'une cellule étiquette vers les membres de son groupe graphique. Les cellules déclencheuses et les propriétés cibles proviennent des règles `@NomCellule=prop` de `ARES_Property_Rules`. |
-| `ARES_Propagation_Detach_Empty` | False | Si active, une valeur vidée par le calcul (cellule supprimée / texte effacé, sans cellule déclencheuse survivante pour cette propriété) entraîne le **détachement** de la propriété (via le tagueur) au lieu d'un simple effacement ; une règle qui l'impose encore la ré-attache (vide). |
+| `ARES_Property_Calc` | False | Interrupteur principal du moteur de Calcul de propriété (désactivé par défaut ; inerte en phase 1). |
+| `ARES_Calc_Detach_Empty` | False | Si active, une propriété dont la valeur calculée finit vide est **détachée** (via le tagueur) au lieu d'être conservée vide ; une règle qui l'impose encore la ré-attache (vide). |
 
 ## Mise à jour & langue
 | Variable | Défaut | Rôle |

@@ -62,13 +62,16 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 |----------|---------|---------|
 | `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | `\|`-separated list of ARES custom-property names (each name is both the ItemType and the property in the "ARES" DGNLib). Add your own after authoring the matching ItemType + value list in the DGNLib. |
 | `ARES_Auto_Properties` | True | Master switch for auto-attaching custom properties to elements as they are created / modified. |
-| `ARES_Property_Rules` | *(empty)* | Attach rules separated by `;`; each is `selector=prop\|prop`. Selector = `level`, `level:type`, or `@CellName` (attaches to the members of a graphic group containing a cell named CellName). A `@CellName` rule **also drives [Property Propagation](Property-Propagation)** — the named cell's text becomes the value of those properties on its group members. Example: `ARES_Tranchee=Coupe_Type ; @ETI076=Commune`. See [Custom Properties](Custom-Properties) for the full syntax. |
+| `ARES_Property_Rules` | *(empty)* | Attach rules separated by `;`; each is `[@] condition [& condition…] = prop\|prop`, where a condition is `[!]Lvl[name]` / `Cell[name]` / `Type[type]` (`&` = AND, `!` = negation, `*`/`?` = wildcards, leading `@` = attach to the other group members). Example: `Type[Cell]&!Cell[ETIREF]=Repere ; @Cell[ETI0*]=Commune`. See [Custom Properties](Custom-Properties) for the full syntax. |
 
-## Property Propagation
+## Property Calculation
+
+Value-calculation engine — **dormant in phase 1** (awaits its per-property calculation rules). See [Property Calculation](Property-Calculation).
+
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `ARES_Property_Propagation` | False | Master switch for propagating a trigger label cell's text onto its graphic-group members. The trigger cells and target properties come from the `@CellName=prop` rules in `ARES_Property_Rules`. |
-| `ARES_Propagation_Detach_Empty` | False | When on, a value emptied by the calculation (cell deleted / text cleared, no surviving trigger cell for that property) causes the property to be **detached** (via the tagger) instead of just cleared; a rule that still mandates it re-attaches it (empty). |
+| `ARES_Property_Calc` | False | Master switch for the Property Calculation engine (off by default; inert in phase 1). |
+| `ARES_Calc_Detach_Empty` | False | When on, a property whose calculated value ends up empty is **detached** (via the tagger) instead of kept empty; a rule that still mandates it re-attaches it (empty). |
 
 ## Update & Language
 | Variable | Default | Purpose |

@@ -1,6 +1,6 @@
 # Propriétés personnalisées
 
-Attache automatiquement des propriétés personnalisées définies dans le DGNLib (Item Types) aux éléments à leur création ou modification, selon des règles configurables. Les définitions et leurs listes de valeurs vivent dans le DGNLib **ARES** partagé (créées via la boîte Item Types de MicroStation) ; ARES ne fait que les attacher / lire / écrire. Les règles attachent une propriété **par niveau**, **par niveau + type d'élément**, ou **par groupe de cellule** (`@NomCellule`). C'est le seul endroit où les propriétés sont attachées — la [Propagation de propriété](Propagation-de-Propriete) ne fait qu'en remplir les valeurs.
+Attache automatiquement des propriétés personnalisées définies dans le DGNLib (Item Types) aux éléments à leur création ou modification, selon des règles configurables. Les définitions et leurs listes de valeurs vivent dans le DGNLib **ARES** partagé (créées via la boîte Item Types de MicroStation) ; ARES ne fait que les attacher / lire / écrire. Les règles attachent une propriété à l'aide de **conditions** sur le niveau, le nom et le type d'un élément (voir ci-dessous). C'est le seul endroit où les propriétés sont attachées — le moteur de [Calcul de propriété](Calcul-de-Propriete) (actuellement **en sommeil**) en remplira les valeurs plus tard.
 
 ## Commandes
 
@@ -14,26 +14,55 @@ Ouvre la boîte d'options des propriétés personnalisées — interrupteur prin
 
 ## Syntaxe des règles
 
-`ARES_Property_Rules` est une liste de règles **séparées par `;`**. Chaque règle s'écrit `sélecteur=prop|prop|…`, où les propriétés à droite du `=` sont **séparées par `|`** et doivent être membres de `ARES_Custom_Property_List`. Un sélecteur est l'un de :
-
-- **`niveau`** — attache à chaque élément de ce niveau MicroStation (insensible à la casse). Exemple : `WALLS=Commune`.
-- **`niveau:type`** — restreint à un seul type d'élément. Exemple : `DOORS:Cell=Commune`.
-- **`@NomCellule`** — une règle de **groupe de cellule** : attache aux **autres membres du groupe graphique** de toute cellule nommée `NomCellule` (la cellule nommée elle-même n'est pas étiquetée). Exemple : `@ETI076=Commune`.
-
-Exemple réel — une règle de niveau et deux règles de groupe de cellule :
+`ARES_Property_Rules` est une liste de règles **séparées par `;`**. Chaque règle s'écrit :
 
 ```
-ARES_Tranchee=Coupe_Type;@ETI03Z=Repere;@ETI053B=Repere
+[@] condition [& condition …] = prop|prop…
 ```
 
-- `ARES_Tranchee=Coupe_Type` → attache `Coupe_Type` à chaque élément du niveau `ARES_Tranchee`.
-- `@ETI03Z=Repere` et `@ETI053B=Repere` → attachent `Repere` aux membres du groupe de toute cellule nommée `ETI03Z` / `ETI053B`.
+Les propriétés à droite du `=` sont **séparées par `|`** et doivent être membres de `ARES_Custom_Property_List`.
 
-> **Piège des séparateurs :** `;` sépare les **règles**, `|` sépare les **propriétés au sein d'une règle**. `WALLS=Commune|Coupe_Type` est *une* règle attachant deux propriétés ; `WALLS=Commune;DOORS=Coupe_Type` est *deux* règles. Ne les intervertissez pas.
+### Conditions
 
-**Édition des règles.** Dans la boîte d'options, les règles s'éditent **une par une** via une liste déroulante modifiable : choisissez une règle pour la charger, éditez-la et validez pour la remplacer, saisissez-en une nouvelle pour l'ajouter, ou videz-la pour la supprimer. Chaque validation est **contrôlée** — une règle malformée (par exemple des propriétés jointes par `|` là où un `;` était attendu) est **refusée** avec le statut `PropertyRuleInvalid` au lieu d'être ignorée silencieusement. Un éditeur en texte brut de toute la chaîne jointe par `;` reste disponible pour coller ou relire une config complète, et il est validé de la même manière.
+Une **condition** est `MotClé[nom|nom|…]`, éventuellement niée par un `!` en tête. Trois mots-clés (insensibles à la casse) :
 
-Une règle de groupe de cellule se marie naturellement avec la [Propagation de propriété](Propagation-de-Propriete) : la règle `@NomCellule` attache la propriété au groupe, et la Propagation de propriété en remplit la valeur à partir du texte de la cellule — attache et valeur en une seule passe.
+- **`Lvl[nom]`** — le niveau MicroStation de l'élément. Exemple : `Lvl[WALLS]`.
+- **`Cell[nom]`** — une cellule portant ce nom (implique que l'élément est une cellule). Exemple : `Cell[ETI076]`.
+- **`Type[nom]`** — le type d'élément (`Line`, `Arc`, `Shape`, `Text`, …) ; `Type[Cell]` correspond à **toute** cellule. Exemple : `Type[Line]`.
+
+Dans les crochets, **plusieurs noms se séparent par `|`** (correspondance sur l'un d'eux) et **tout est littéral sauf `|`** — donc `=`, `&` et les espaces font partie du nom (`Lvl[Poste=HTA]`, `Lvl[R&D]` sont valides). `;`, `[` et `]` sont interdits dans les crochets.
+
+- **`&` = ET** — `Cell[X]&Lvl[Y]=P` correspond à une cellule nommée `X` **et** sur le niveau `Y`. Pour un OU, écrivez **plusieurs règles**.
+- **`!` = négation stricte** — `!Cell[A]` signifie « n'est **pas** une cellule nommée A » ; une ligne (qui n'est pas une cellule) le satisfait. Donc « une cellule, mais pas celle nommée A » s'écrit `Type[Cell]&!Cell[A]=Repere`.
+- **`*` / `?` = jokers** dans les noms `Lvl`/`Cell` (`*` une suite quelconque, `?` un caractère) : `@Cell[ETI0*]=Repere` vise toute cellule dont le nom commence par `ETI0`. (Non utilisés dans `Type`.)
+
+### Le modificateur `@`
+
+Un **`@`** en tête fait que la règle attache aux **autres membres du groupe graphique de l'élément correspondant** (pas l'élément lui-même, et rien sans groupe réel). Sans `@`, la propriété s'attache à l'élément correspondant lui-même. « Soi-même **et** son groupe » = deux règles : `Cell[X]=P ; @Cell[X]=P`.
+
+### Exemple
+
+```
+Type[Cell]&!Cell[ETIREF]=Repere ; @Cell[ETI0*]=Commune ; Lvl[ARES_Tranchee]=Coupe_Type
+```
+
+- `Type[Cell]&!Cell[ETIREF]=Repere` → attache `Repere` à toute cellule **sauf** celle nommée `ETIREF`.
+- `@Cell[ETI0*]=Commune` → attache `Commune` aux **autres** membres du groupe de toute cellule dont le nom commence par `ETI0`.
+- `Lvl[ARES_Tranchee]=Coupe_Type` → attache `Coupe_Type` à chaque élément du niveau `ARES_Tranchee`.
+
+> **Piège des séparateurs :** `;` sépare les **règles** ; `|` sépare les **noms dans `[...]`** et les **propriétés après `=`**. Ne les intervertissez pas.
+
+### Édition des règles
+
+Dans la boîte d'options, les règles s'éditent **une par une** via une liste déroulante modifiable : choisissez une règle pour la charger, éditez-la et validez pour la remplacer, saisissez-en une nouvelle pour l'ajouter, ou videz-la pour la supprimer. À la validation, la règle est **contrôlée et normalisée** — une règle malformée (mot-clé inconnu, un joker dans `Type`, des propriétés jointes par `|` là où un `;` était attendu, …) est **refusée** avec le statut `PropertyRuleInvalid` ; une règle valide est stockée sous une **forme canonique compacte**. Sous le champ, un **aperçu coloré** montre la structure : `@` rose, `&` bleu foncé, `!` orange, jokers en vert, et toute **condition contradictoire en rouge**. (Les éditions en masse passent par l'import/export `.cfg` — voir [Système & Config](Systeme-et-Config).)
+
+> **Ancien format (v1) supprimé.** L'ancienne syntaxe `niveau[:type]=prop` / `@NomCellule=prop` **n'est plus valide** — une telle règle est refusée par l'éditeur et ignorée par le moteur. Réécrivez-la avec les conditions ci-dessus : `WALLS=Commune` → `Lvl[WALLS]=Commune`, `@ETI076=Commune` → `@Cell[ETI076]=Commune`.
+
+### Recommandations
+
+- **Préférez des conditions étroites.** Une négation seule comme `!Cell[A]=P` correspond à presque tout, ce qui fait traiter beaucoup d'éléments à ARES — encadrez-la d'une condition positive (`Type[Cell]&!Cell[A]=P`).
+- **Une règle qui ne peut jamais correspondre** — p. ex. `Cell[X]&Type[Line]` (une cellule n'est pas une ligne) ou `!Type[Cell]&Cell[X]` (interdit une cellule tout en en exigeant une) — est signalée en **rouge** dans l'aperçu ; corrigez-la ou supprimez-la.
+- **N'attachez pas la même propriété depuis deux règles concurrentes** (une règle `Lvl` et une règle `@` visant la même propriété) — choisissez une seule voie d'attache par propriété.
 
 ## Variables de configuration
 
@@ -41,4 +70,4 @@ Une règle de groupe de cellule se marie naturellement avec la [Propagation de p
 |----------|--------|------|
 | `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | Liste `\|`-séparée des noms de propriétés personnalisées ARES (chaque nom est à la fois l'ItemType et la propriété dans le DGNLib « ARES »). Ajoutez les vôtres après les avoir créées (ItemType + liste de valeurs) dans le DGNLib. |
 | `ARES_Auto_Properties` | True | Interrupteur principal de l'attache automatique des propriétés personnalisées à la création / modification des éléments. |
-| `ARES_Property_Rules` | *(vide)* | Règles d'attache, **séparées par `;`** ; chacune s'écrit `sélecteur=prop\|prop`. Sélecteur = `niveau`, `niveau:type`, ou `@NomCellule` (attache aux membres d'un groupe graphique contenant une cellule nommée NomCellule). Exemple : `ARES_Tranchee=Coupe_Type ; @ETI076=Commune`. |
+| `ARES_Property_Rules` | *(vide)* | Règles d'attache **séparées par `;`** ; chacune s'écrit `[@] condition [& condition…] = prop\|prop`, où une condition est `[!]Lvl[nom]` / `Cell[nom]` / `Type[type]` (`&` = ET, `!` = négation, `*`/`?` = jokers, `@` en tête = attache aux autres membres du groupe). Exemple : `Type[Cell]&!Cell[ETIREF]=Repere ; @Cell[ETI0*]=Commune`. Voir la syntaxe complète ci-dessus. |
