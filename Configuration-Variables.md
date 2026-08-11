@@ -44,7 +44,7 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 | `ARES_Zone_Export_Level` | *(empty)* | Restrict measured elements to these level(s) (`\|` separated); empty = all levels; non-existent names ignored. |
 | `ARES_Zone_Export_Group_By` | Style | Grouping key: `Style`, `Level`, `Color`, or `ID` (one row per element). |
 | `ARES_Zone_Export_Per_Zone` | False | Break each group down per zone (long format `Zone \| group \| length`, one row per zone×group; same-named zones stay separate rows, label cell visually merged). False = classic single global grouping. |
-| `ARES_Zone_Export_Zone_Property` | *(empty)* | Custom property (member of `ARES_Custom_Property_List`) carried by the zone element, whose value labels each zone. Empty or absent on a zone → `Zone 1`, `Zone 2`, … Used only when `ARES_Zone_Export_Per_Zone` is True. |
+| `ARES_Zone_Export_Zone_Property` | *(empty)* | Custom property (one of the ItemTypes authored in the "ARES" DGNLib) carried by the zone element, whose value labels each zone. Empty or absent on a zone → `Zone 1`, `Zone 2`, … Used only when `ARES_Zone_Export_Per_Zone` is True. |
 | `ARES_Zone_Export_Round` | 2 | Decimal places for exported lengths. |
 | `ARES_Zone_Export_Use_Dialog` | True | Save dialog (True) vs auto timestamped path (False). |
 | `ARES_Zone_Export_Sheet_Name` | Export | Worksheet tab name. |
@@ -60,7 +60,6 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 ## Custom properties
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | `\|`-separated list of ARES custom-property names (each name is both the ItemType and the property in the "ARES" DGNLib). Add your own after authoring the matching ItemType + value list in the DGNLib. |
 | `ARES_Auto_Properties` | True | Master switch for auto-attaching custom properties to elements as they are created / modified. |
 | `ARES_Property_Rules` | *(empty)* | Attach rules separated by `;`; each is `[@] condition [& condition…] = prop\|prop`, where a condition is `[!]Lvl[name]` / `Cell[name]` / `Type[type]` (`&` = AND, `!` = negation, `*`/`?` = wildcards, leading `@` = attach to the other group members). Example: `Type[Cell]&!Cell[ETIREF]=Repere ; @Cell[ETI0*]=Commune`. See [Custom Properties](Custom-Properties) for the full syntax. |
 

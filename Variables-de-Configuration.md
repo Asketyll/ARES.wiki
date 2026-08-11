@@ -44,7 +44,7 @@ Variante de zonage serré par élément (`RunOutline` / `EditOutlineOptions`) av
 | `ARES_Zone_Export_Level` | *(vide)* | Limite les éléments mesurés à ce(s) niveau(x) (séparés par `\|`) ; vide = tous les niveaux ; niveaux inexistants ignorés. |
 | `ARES_Zone_Export_Group_By` | Style | Clé de regroupement : `Style`, `Level`, `Color` ou `ID` (une ligne par élément). |
 | `ARES_Zone_Export_Per_Zone` | False | Répartit chaque groupe par zone (format long `Zone \| groupe \| longueur`, une ligne par zone×groupe ; zones de même nom en lignes distinctes, cellule du nom fusionnée visuellement). False = regroupement global classique. |
-| `ARES_Zone_Export_Zone_Property` | *(vide)* | Propriété personnalisée (membre de `ARES_Custom_Property_List`) portée par l'élément zone, dont la valeur étiquette chaque zone. Vide ou absente sur une zone → `Zone 1`, `Zone 2`, … Utilisée uniquement quand `ARES_Zone_Export_Per_Zone` vaut True. |
+| `ARES_Zone_Export_Zone_Property` | *(vide)* | Propriété personnalisée (l'un des ItemTypes créés dans le DGNLib « ARES ») portée par l'élément zone, dont la valeur étiquette chaque zone. Vide ou absente sur une zone → `Zone 1`, `Zone 2`, … Utilisée uniquement quand `ARES_Zone_Export_Per_Zone` vaut True. |
 | `ARES_Zone_Export_Round` | 2 | Nombre de décimales des longueurs exportées. |
 | `ARES_Zone_Export_Use_Dialog` | True | Boîte d'enregistrement (True) ou chemin horodaté automatique (False). |
 | `ARES_Zone_Export_Sheet_Name` | Export | Nom de l'onglet du classeur. |
@@ -60,7 +60,6 @@ Variante de zonage serré par élément (`RunOutline` / `EditOutlineOptions`) av
 ## Propriétés personnalisées
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | Liste `\|`-séparée des noms de propriétés personnalisées ARES (chaque nom est à la fois l'ItemType et la propriété dans le DGNLib « ARES »). Ajoutez les vôtres après les avoir créées (ItemType + liste de valeurs) dans le DGNLib. |
 | `ARES_Auto_Properties` | True | Interrupteur principal de l'attache automatique des propriétés personnalisées à la création / modification des éléments. |
 | `ARES_Property_Rules` | *(vide)* | Règles d'attache séparées par `;` ; chacune s'écrit `[@] condition [& condition…] = prop\|prop`, où une condition est `[!]Lvl[nom]` / `Cell[nom]` / `Type[type]` (`&` = ET, `!` = négation, `*`/`?` = jokers, `@` en tête = attache aux autres membres du groupe). Exemple : `Type[Cell]&!Cell[ETIREF]=Repere ; @Cell[ETI0*]=Commune`. Voir [Propriétés personnalisées](Proprietes-Personnalisees) pour la syntaxe complète. |
 

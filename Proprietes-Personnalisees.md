@@ -28,7 +28,7 @@ Ouvre le DGNLib contenant les définitions des propriétés personnalisées ARES
 [@] condition [& condition …] = prop|prop…
 ```
 
-Les propriétés à droite du `=` sont **séparées par `|`** et doivent être membres de `ARES_Custom_Property_List`.
+Les propriétés à droite du `=` sont **séparées par `|`** et doivent être des ItemTypes créés dans le DGNLib « ARES » (ouvrez-le avec [`OpenPropertyLibrary`](#openpropertylibrary)) — la bibliothèque elle-même est la liste des propriétés disponibles.
 
 ### Conditions
 
@@ -76,6 +76,5 @@ Dans la boîte d'options, les règles s'éditent **une par une** via une liste d
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | Liste `\|`-séparée des noms de propriétés personnalisées ARES (chaque nom est à la fois l'ItemType et la propriété dans le DGNLib « ARES »). Ajoutez les vôtres après les avoir créées (ItemType + liste de valeurs) dans le DGNLib. |
 | `ARES_Auto_Properties` | True | Interrupteur principal de l'attache automatique des propriétés personnalisées à la création / modification des éléments. |
 | `ARES_Property_Rules` | *(vide)* | Règles d'attache **séparées par `;`** ; chacune s'écrit `[@] condition [& condition…] = prop\|prop`, où une condition est `[!]Lvl[nom]` / `Cell[nom]` / `Type[type]` (`&` = ET, `!` = négation, `*`/`?` = jokers, `@` en tête = attache aux autres membres du groupe). Exemple : `Type[Cell]&!Cell[ETIREF]=Repere ; @Cell[ETI0*]=Commune`. Voir la syntaxe complète ci-dessus. |

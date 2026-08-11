@@ -28,7 +28,7 @@ Opens the DGNLib holding the ARES custom-property definitions (`ARES_Custom_Prop
 [@] condition [& condition …] = prop|prop…
 ```
 
-The properties on the right of `=` are **separated by `|`** and must be members of `ARES_Custom_Property_List`.
+The properties on the right of `=` are **separated by `|`** and must be ItemTypes authored in the "ARES" DGNLib (open it with [`OpenPropertyLibrary`](#openpropertylibrary)) — the library itself is the list of available properties.
 
 ### Conditions
 
@@ -76,6 +76,5 @@ In the options dialog the rules are edited **one at a time** through an editable
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `ARES_Custom_Property_List` | `Commune\|Coupe_Type` | `\|`-separated names of the ARES custom properties (each name is both the ItemType and the property in the "ARES" DGNLib). Add your own after authoring the matching ItemType + value list in the DGNLib. |
 | `ARES_Auto_Properties` | True | Master switch for auto-attaching custom properties to elements as they are created / modified. |
 | `ARES_Property_Rules` | *(empty)* | Attach rules **separated by `;`**; each is `[@] condition [& condition…] = prop\|prop`, where a condition is `[!]Lvl[name]` / `Cell[name]` / `Type[type]` (`&` = AND, `!` = negation, `*`/`?` = wildcards, leading `@` = attach to the other group members). Example: `Type[Cell]&!Cell[ETIREF]=Repere ; @Cell[ETI0*]=Commune`. See the full syntax above. |
