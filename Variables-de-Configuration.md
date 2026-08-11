@@ -70,7 +70,7 @@ Moteur de calcul de valeur — remplit les valeurs des propriétés selon les r�
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Property_Calc` | False | Interrupteur principal du moteur de Calcul de propriété (désactivé par défaut). |
-| `ARES_Calc_Rules` | *(vide)* | Règles de calcul séparées par `;` ; chacune s'écrit `Prop[nom] [& condition…] = Source`, où Source est `CellText[motif]` (le texte d'une cellule du groupe) / `Value[texte]` (fixe) / `Coord[n]` (les `"X;Y"` de l'élément) / `Id`. La première règle qui correspond par propriété gagne (règles spécifiques d'abord). Exemple : `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord`. Voir [Calcul de propriété](Calcul-de-Propriete) pour la syntaxe complète. |
+| `ARES_Calc_Rules` | *(vide)* | Règles de calcul séparées par `;` ; chacune s'écrit `Prop[nom] [& condition…] = Source`, où Source est `CellText[motif]` (le texte d'une cellule du groupe) / `CellCoord[motif]` (les coordonnées de cette même cellule) / `CellId[motif]` (l'identifiant de cette même cellule) / `Value[texte]` (fixe) / `Coord[n]` (les `"X;Y"` PROPRES de l'élément) / `Id` (l'identifiant PROPRE de l'élément) ; un `motif` peut lister plusieurs alternatives séparées par `\|`. La première règle qui correspond par propriété gagne (règles spécifiques d'abord). Exemple : `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*]`. Voir [Calcul de propriété](Calcul-de-Propriete) pour la syntaxe complète. |
 | `ARES_Calc_Detach_Empty` | False | Si active, une propriété dont la valeur calculée finit vide est **détachée** (via le tagueur) au lieu d'être conservée vide ; une règle qui l'impose encore la ré-attache (vide). |
 
 ## Mise à jour & langue

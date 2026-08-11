@@ -16,20 +16,22 @@ Prop[nom] [& condition]* = Source
 
 | Source | Valeur |
 |--------|--------|
-| `CellText[motif]` | Tout le texte d'une cellule du groupe graphique de l'élément dont le nom correspond à `motif` (jokers autorisés). **Inclut l'élément lui-même** — une cellule étiquette qui porte la propriété reçoit son propre texte ; une cellule correspondante non groupée reçoit aussi son propre texte. |
+| `CellText[motif]` | Tout le texte d'une cellule du groupe graphique de l'élément dont le nom correspond à `motif` (jokers autorisés ; `motif` peut lister plusieurs alternatives séparées par `\|`, ex. `ASUF*\|SP0*`). **Inclut l'élément lui-même** — une cellule étiquette qui porte la propriété reçoit son propre texte ; une cellule correspondante non groupée reçoit aussi son propre texte. |
+| `CellCoord[motif]` | Les coordonnées `"X;Y"` de cette **même cellule correspondante** (même grammaire de motif que `CellText`) — la position de la cellule TAGUEUSE, pas celle de l'élément. À utiliser quand une propriété doit porter la position de la cellule qui a groupé l'élément, pas la sienne. |
+| `CellId[motif]` | L'identifiant de cette même cellule correspondante. |
 | `Value[texte]` | Une valeur littérale fixe (ex. `Value[Type-A]`). |
-| `Coord` ou `Coord[n]` | Les coordonnées `"X;Y"` de l'élément (`n` = nombre de décimales ; défaut = `ARES_Round`). Recalculées quand l'élément est déplacé. |
-| `Id` | L'identifiant de l'élément. |
+| `Coord` ou `Coord[n]` | Les coordonnées `"X;Y"` PROPRES de l'élément (`n` = nombre de décimales ; défaut = `ARES_Round`). Recalculées quand l'élément est déplacé. |
+| `Id` | L'identifiant PROPRE de l'élément. |
 
 **Plusieurs règles pour la même propriété : la première qui correspond gagne.** Les règles sont essayées dans l'ordre, donc placez les règles **spécifiques** avant les générales. Exemple :
 
 ```
-Prop[Repere]&Cell[ETIREF]=Value[REF] ; Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord
+Prop[Repere]&Cell[ETIREF]=Value[REF] ; Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*]
 ```
 
-Ici `Repere` vaut `REF` sur la cellule `ETIREF` (la première règle gagne), et le texte de la cellule `ETI*` du groupe ailleurs ; `XY` vaut les coordonnées de chaque élément. Séparez les règles par `;`.
+Ici `Repere` vaut `REF` sur la cellule `ETIREF` (la première règle gagne), et le texte de la cellule `ETI*` du groupe ailleurs ; `XY` vaut les coordonnées propres de chaque élément ; `Coordonnee` vaut la position de la cellule `ASUF*`/`SP0*` qui a tagué le groupe. Séparez les règles par `;`.
 
-Le moteur réagit en direct : il remplit une propriété quand elle est attachée, recalcule `Coord` quand un élément bouge, suit le texte d'une cellule étiquette quand il est modifié, et vide une valeur quand sa cellule source est supprimée (ou, avec `ARES_Calc_Detach_Empty` activé, détache la propriété).
+Le moteur réagit en direct : il remplit une propriété quand elle est attachée, recalcule `Coord`/`CellCoord` quand l'élément concerné bouge, suit le texte d'une cellule étiquette quand il est modifié, et vide une valeur quand sa cellule source est supprimée (ou, avec `ARES_Calc_Detach_Empty` activé, détache la propriété). `CellId` n'a jamais besoin d'être recalculé après le remplissage initial — l'identifiant d'un élément ne change jamais.
 
 ## Édition des règles
 
@@ -50,5 +52,5 @@ Ouvre les options du Calcul de propriété (l'interrupteur principal, l'option d
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Property_Calc` | False | Interrupteur principal de la fonctionnalité (désactivée par défaut). |
-| `ARES_Calc_Rules` | *(vide)* | Les règles de calcul : `Prop[nom][&conditions]=Source ; …` (Source = `CellText[motif]` / `Value[texte]` / `Coord[n]` / `Id`). La première règle qui correspond par propriété gagne. |
+| `ARES_Calc_Rules` | *(vide)* | Les règles de calcul : `Prop[nom][&conditions]=Source ; …` (Source = `CellText[motif]` / `CellCoord[motif]` / `CellId[motif]` / `Value[texte]` / `Coord[n]` / `Id` ; un `motif` peut lister plusieurs alternatives séparées par `\|`). La première règle qui correspond par propriété gagne. |
 | `ARES_Calc_Detach_Empty` | False | Si active, une propriété dont la valeur calculée finit vide est **détachée** (le tagueur la retire) au lieu d'être conservée vide ; une règle qui l'impose encore la ré-attache (vide). |

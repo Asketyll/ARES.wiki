@@ -16,20 +16,22 @@ Prop[name] [& condition]* = Source
 
 | Source | Value |
 |--------|-------|
-| `CellText[pattern]` | The full text of a cell of the element's graphic group whose name matches `pattern` (wildcards allowed). **Includes the element itself** — a label cell that carries the property gets its own text; an ungrouped matching cell also gets its own text. |
+| `CellText[pattern]` | The full text of a cell of the element's graphic group whose name matches `pattern` (wildcards allowed; `pattern` may list several `\|`-separated alternatives, e.g. `ASUF*\|SP0*`). **Includes the element itself** — a label cell that carries the property gets its own text; an ungrouped matching cell also gets its own text. |
+| `CellCoord[pattern]` | The `"X;Y"` coordinates of that **same matching cell** (same pattern grammar as `CellText`) — the TAGGING cell's own position, not the element's. Use this when a property must carry the position of the cell that grouped it, not its own. |
+| `CellId[pattern]` | The ID of that same matching cell. |
 | `Value[text]` | A fixed literal value (e.g. `Value[Type-A]`). |
-| `Coord` or `Coord[n]` | The element's `"X;Y"` coordinates (`n` = number of decimals; default is `ARES_Round`). Recomputed when the element moves. |
-| `Id` | The element's ID. |
+| `Coord` or `Coord[n]` | The element's OWN `"X;Y"` coordinates (`n` = number of decimals; default is `ARES_Round`). Recomputed when the element moves. |
+| `Id` | The element's OWN ID. |
 
 **Several rules for the same property: the first that matches wins.** Rules are tried in order, so put the **specific** rules before the general ones. Example:
 
 ```
-Prop[Repere]&Cell[ETIREF]=Value[REF] ; Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord
+Prop[Repere]&Cell[ETIREF]=Value[REF] ; Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*]
 ```
 
-Here `Repere` is `REF` on the `ETIREF` cell (first rule wins), and the group's `ETI*` cell text elsewhere; `XY` is each element's coordinates. Separate rules with `;`.
+Here `Repere` is `REF` on the `ETIREF` cell (first rule wins), and the group's `ETI*` cell text elsewhere; `XY` is each element's own coordinates; `Coordonnee` is the position of whichever `ASUF*`/`SP0*` cell tagged the group. Separate rules with `;`.
 
-The engine reacts live: filling a property when it is attached, recomputing `Coord` when an element moves, following a label cell's text when it is edited, and clearing a value when its source cell is deleted (or, with `ARES_Calc_Detach_Empty` on, detaching the property).
+The engine reacts live: filling a property when it is attached, recomputing `Coord`/`CellCoord` when the relevant element moves, following a label cell's text when it is edited, and clearing a value when its source cell is deleted (or, with `ARES_Calc_Detach_Empty` on, detaching the property). `CellId` never needs to recompute after the initial fill — an element's ID cannot change.
 
 ## Editing the rules
 
@@ -50,5 +52,5 @@ Opens the Property Calculation options (the master switch, the detach-empty opti
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Property_Calc` | False | Master switch for the feature (off by default). |
-| `ARES_Calc_Rules` | *(empty)* | The calculation rules: `Prop[name][&conditions]=Source ; …` (Source = `CellText[pattern]` / `Value[text]` / `Coord[n]` / `Id`). First matching rule per property wins. |
+| `ARES_Calc_Rules` | *(empty)* | The calculation rules: `Prop[name][&conditions]=Source ; …` (Source = `CellText[pattern]` / `CellCoord[pattern]` / `CellId[pattern]` / `Value[text]` / `Coord[n]` / `Id`; a `pattern` may be several `\|`-separated alternatives). First matching rule per property wins. |
 | `ARES_Calc_Detach_Empty` | False | When on, a property whose calculated value ends up empty is **detached** (the tagger removes it) instead of being kept empty; a rule that still mandates the property re-attaches it (empty). |

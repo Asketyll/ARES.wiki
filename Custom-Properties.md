@@ -48,6 +48,8 @@ Inside the brackets, **several names are separated by `|`** (a match on any of t
 
 A leading **`@`** makes the rule attach to the **other members of the matching element's graphic group** (not the element itself, and nothing without a real group). Without `@`, the property attaches to the matching element itself. "Itself **and** its group" = two rules: `Cell[X]=P ; @Cell[X]=P`.
 
+**An element added to an existing group is served too:** when you add an element to a graphic group that is already tagged, it receives the `@` rule's properties at its next processing — you do **not** need to move or re-edit the matching element (the cell, for instance) to trigger it. Note the deliberate asymmetry: removing an element from the group does **not** remove its properties.
+
 ### Example
 
 ```

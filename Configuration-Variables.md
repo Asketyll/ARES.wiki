@@ -70,7 +70,7 @@ Value-calculation engine — fills property values per the calculation rules (`A
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Property_Calc` | False | Master switch for the Property Calculation engine (off by default). |
-| `ARES_Calc_Rules` | *(empty)* | Calculation rules separated by `;`; each is `Prop[name] [& condition…] = Source`, where Source is `CellText[pattern]` (a group cell's text) / `Value[text]` (fixed) / `Coord[n]` (the element's `"X;Y"`) / `Id`. First matching rule per property wins (specific rules first). Example: `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord`. See [Property Calculation](Property-Calculation) for the full syntax. |
+| `ARES_Calc_Rules` | *(empty)* | Calculation rules separated by `;`; each is `Prop[name] [& condition…] = Source`, where Source is `CellText[pattern]` (a group cell's text) / `CellCoord[pattern]` (that same cell's coordinates) / `CellId[pattern]` (that same cell's ID) / `Value[text]` (fixed) / `Coord[n]` (the element's OWN `"X;Y"`) / `Id` (the element's OWN ID); a `pattern` may be several `\|`-separated alternatives. First matching rule per property wins (specific rules first). Example: `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*]`. See [Property Calculation](Property-Calculation) for the full syntax. |
 | `ARES_Calc_Detach_Empty` | False | When on, a property whose calculated value ends up empty is **detached** (via the tagger) instead of kept empty; a rule that still mandates it re-attaches it (empty). |
 
 ## Update & Language

@@ -48,6 +48,8 @@ Dans les crochets, **plusieurs noms se séparent par `|`** (correspondance sur l
 
 Un **`@`** en tête fait que la règle attache aux **autres membres du groupe graphique de l'élément correspondant** (pas l'élément lui-même, et rien sans groupe réel). Sans `@`, la propriété s'attache à l'élément correspondant lui-même. « Soi-même **et** son groupe » = deux règles : `Cell[X]=P ; @Cell[X]=P`.
 
+**Un élément ajouté à un groupe existant est servi aussi :** quand vous ajoutez un élément à un groupe graphique déjà étiqueté, il reçoit les propriétés de la règle `@` à son prochain traitement — inutile de déplacer ou de rééditer l'élément correspondant (la cellule, par exemple) pour le déclencher. Noter l'asymétrie volontaire : retirer un élément du groupe ne lui **retire pas** ses propriétés.
+
 ### Exemple
 
 ```
