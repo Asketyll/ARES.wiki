@@ -66,7 +66,7 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 
 ## Property Calculation
 
-Value-calculation engine — **dormant in phase 1** (awaits its per-property calculation rules). See [Property Calculation](Property-Calculation).
+Value-calculation engine — fills property values per the calculation rules (`ARES_Calc_Rules`). See [Property Calculation](Property-Calculation).
 
 | Variable | Default | Purpose |
 |----------|---------|---------|

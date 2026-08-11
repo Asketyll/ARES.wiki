@@ -66,7 +66,7 @@ Variante de zonage serré par élément (`RunOutline` / `EditOutlineOptions`) av
 
 ## Calcul de propriété
 
-Moteur de calcul de valeur — **en sommeil en phase 1** (en attente de ses règles de calcul par propriété). Voir [Calcul de propriété](Calcul-de-Propriete).
+Moteur de calcul de valeur — remplit les valeurs des propriétés selon les règles de calcul (`ARES_Calc_Rules`). Voir [Calcul de propriété](Calcul-de-Propriete).
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|

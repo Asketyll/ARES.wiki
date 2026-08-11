@@ -1,6 +1,6 @@
 # Propriétés personnalisées
 
-Attache automatiquement des propriétés personnalisées définies dans le DGNLib (Item Types) aux éléments à leur création ou modification, selon des règles configurables. Les définitions et leurs listes de valeurs vivent dans le DGNLib **ARES** partagé (créées via la boîte Item Types de MicroStation) ; ARES ne fait que les attacher / lire / écrire. Les règles attachent une propriété à l'aide de **conditions** sur le niveau, le nom et le type d'un élément (voir ci-dessous). C'est le seul endroit où les propriétés sont attachées — le moteur de [Calcul de propriété](Calcul-de-Propriete) (actuellement **en sommeil**) en remplira les valeurs plus tard.
+Attache automatiquement des propriétés personnalisées définies dans le DGNLib (Item Types) aux éléments à leur création ou modification, selon des règles configurables. Les définitions et leurs listes de valeurs vivent dans le DGNLib **ARES** partagé (créées via la boîte Item Types de MicroStation) ; ARES ne fait que les attacher / lire / écrire. Les règles attachent une propriété à l'aide de **conditions** sur le niveau, le nom et le type d'un élément (voir ci-dessous). C'est le seul endroit où les propriétés sont attachées — le moteur de [Calcul de propriété](Calcul-de-Propriete) en remplit les valeurs selon ses propres règles de calcul.
 
 ## Commandes
 
@@ -11,6 +11,14 @@ macro vba run [ARES]EditPropertyTaggingOptions
 ```
 
 Ouvre la boîte d'options des propriétés personnalisées — interrupteur principal, liste des propriétés et règles d'attache (les variables ci-dessous). L'édition est en write-through (la config reste synchronisée, sans redémarrage) ; une modification de règle s'applique à chaud au prochain élément créé / modifié.
+
+### OpenPropertyLibrary
+
+```
+macro vba run [ARES]OpenPropertyLibrary
+```
+
+Ouvre le DGNLib contenant les définitions des propriétés personnalisées ARES (`ARES_Custom_Properties.dgnlib`, localisé via `MS_DGNLIBLIST`) et affiche la boîte Item Types dessus, pour éditer directement les ItemTypes et leurs listes de valeurs. MicroStation ferme le fichier de travail pour ce faire ; à sa réouverture, ARES rafraîchit automatiquement l'état des Item Types — les modifications apparaissent sans redémarrage.
 
 ## Syntaxe des règles
 

@@ -1,6 +1,6 @@
 # Custom Properties
 
-Automatically attaches DGNLib-defined custom properties (Item Types) to elements as they are created or modified, driven by configurable rules. The property definitions and their value lists live in the shared **ARES** DGNLib (authored via MicroStation's Item Types dialog); ARES only attaches / reads / writes them. Rules attach a property using **conditions** on an element's level, name and type (see below). This is the single place where properties get attached — the [Property Calculation](Property-Calculation) engine (currently **dormant**) will later fill their values.
+Automatically attaches DGNLib-defined custom properties (Item Types) to elements as they are created or modified, driven by configurable rules. The property definitions and their value lists live in the shared **ARES** DGNLib (authored via MicroStation's Item Types dialog); ARES only attaches / reads / writes them. Rules attach a property using **conditions** on an element's level, name and type (see below). This is the single place where properties get attached — the [Property Calculation](Property-Calculation) engine fills their values per its own calculation rules.
 
 ## Commands
 
@@ -11,6 +11,14 @@ macro vba run [ARES]EditPropertyTaggingOptions
 ```
 
 Opens the custom-property options dialog — master switch, property list, and tagging rules (the variables below). Editing is write-through (config stays in sync, no restart); a rule change applies live on the next created / modified element.
+
+### OpenPropertyLibrary
+
+```
+macro vba run [ARES]OpenPropertyLibrary
+```
+
+Opens the DGNLib holding the ARES custom-property definitions (`ARES_Custom_Properties.dgnlib`, located via `MS_DGNLIBLIST`) and raises the Item Types dialog on it, so ItemTypes and their value lists can be edited straight away. MicroStation closes the working file to do so; when you re-open your working file afterwards, ARES refreshes the Item Type state automatically — the edits show up without restarting.
 
 ## Rule syntax
 
