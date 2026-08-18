@@ -73,6 +73,14 @@ Moteur de calcul de valeur — remplit les valeurs des propriétés selon les r�
 | `ARES_Calc_Rules` | *(vide)* | Règles de calcul séparées par `;` ; chacune s'écrit `Prop[nom] [& condition…] = Source`, où Source est une source GROUPE lue sur une cellule correspondante du groupe — `CellText[motif]` (texte) / `CellCoord[motif]` (coordonnées) / `CellId[motif]` (identifiant) / `CellLvl[motif]` (nom de niveau) / `CellColor[motif]` (couleur) / `CellStyle[motif]` (nom du style de trait) / `CellWeight[motif]` (épaisseur de trait) / `GroupLength[n]` (longueur de la première géométrie liée du groupe) — ou une source PROPRE lue sur l'élément lui-même — `Value[texte]` (fixe) / `Coord[n]` / `Id` / `Lvl` / `Color` / `Style` / `Weight` / `Length[n]` ; un `motif` peut lister plusieurs alternatives séparées par `\|`. La première règle qui correspond par propriété gagne (règles spécifiques d'abord). Exemple : `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*] ; Prop[Longueur]=GroupLength[1]`. Voir [Calcul de propriété](Calcul-de-Propriete) pour la syntaxe complète. |
 | `ARES_Calc_Detach_Empty` | False | Si active, une propriété dont la valeur calculée finit vide est **détachée** (via le tagueur) au lieu d'être conservée vide ; une règle qui l'impose encore la ré-attache (vide). |
 
+## Rendu des propriétés
+
+Affiche la valeur d'une propriété dans un texte : un jeton `Prop[Nom]` est intégralement remplacé par la valeur, puis maintenu à jour. Voir [Rendu des propriétés](Rendu-des-Proprietes).
+
+| Variable | Défaut | Rôle |
+|----------|--------|------|
+| `ARES_Text_Render` | False | Interrupteur principal du moteur de Rendu des propriétés (désactivé par défaut). Désactivé, aucun texte ni aucun lien n'est jamais écrit. |
+
 ## Mise à jour & langue
 | Variable | Défaut | Rôle |
 |----------|--------|------|

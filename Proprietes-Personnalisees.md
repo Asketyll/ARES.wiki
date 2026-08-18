@@ -1,6 +1,6 @@
 # Propriétés personnalisées
 
-Attache automatiquement des propriétés personnalisées définies dans le DGNLib (Item Types) aux éléments à leur création ou modification, selon des règles configurables. Les définitions et leurs listes de valeurs vivent dans le DGNLib **ARES** partagé (créées via la boîte Item Types de MicroStation) ; ARES ne fait que les attacher / lire / écrire. Les règles attachent une propriété à l'aide de **conditions** sur le niveau, le nom et le type d'un élément (voir ci-dessous). C'est le seul endroit où les propriétés sont attachées — le moteur de [Calcul de propriété](Calcul-de-Propriete) en remplit les valeurs selon ses propres règles de calcul.
+Attache automatiquement des propriétés personnalisées définies dans le DGNLib (Item Types) aux éléments à leur création ou modification, selon des règles configurables. Les définitions et leurs listes de valeurs vivent dans le DGNLib **ARES** partagé (créées via la boîte Item Types de MicroStation) ; ARES ne fait que les attacher / lire / écrire. Les règles attachent une propriété à l'aide de **conditions** sur le niveau, le nom et le type d'un élément (voir ci-dessous). C'est le seul endroit où les propriétés sont attachées — le moteur de [Calcul de propriété](Calcul-de-Propriete) en remplit les valeurs selon ses propres règles de calcul, et le [Rendu des propriétés](Rendu-des-Proprietes) affiche ces valeurs à l'intérieur d'un texte.
 
 ## Commandes
 

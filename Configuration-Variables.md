@@ -73,6 +73,14 @@ Value-calculation engine — fills property values per the calculation rules (`A
 | `ARES_Calc_Rules` | *(empty)* | Calculation rules separated by `;`; each is `Prop[name] [& condition…] = Source`, where Source is a GROUP source read off a matching group cell — `CellText[pattern]` (text) / `CellCoord[pattern]` (coordinates) / `CellId[pattern]` (ID) / `CellLvl[pattern]` (level name) / `CellColor[pattern]` (color) / `CellStyle[pattern]` (line-style name) / `CellWeight[pattern]` (line-weight) / `GroupLength[n]` (length of the first linked geometry in the group) — or a SELF source read off the element itself — `Value[text]` (fixed) / `Coord[n]` / `Id` / `Lvl` / `Color` / `Style` / `Weight` / `Length[n]`; a `pattern` may be several `\|`-separated alternatives. First matching rule per property wins (specific rules first). Example: `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*] ; Prop[Longueur]=GroupLength[1]`. See [Property Calculation](Property-Calculation) for the full syntax. |
 | `ARES_Calc_Detach_Empty` | False | When on, a property whose calculated value ends up empty is **detached** (via the tagger) instead of kept empty; a rule that still mandates it re-attaches it (empty). |
 
+## Property Rendering
+
+Displays a property's value inside a text: a `Prop[Name]` token is fully replaced by the value and kept up to date. See [Property Rendering](Property-Rendering).
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `ARES_Text_Render` | False | Master switch for the Property Rendering engine (off by default). With it off, no text and no link is ever written. |
+
 ## Update & Language
 | Variable | Default | Purpose |
 |----------|---------|---------|
