@@ -16,7 +16,6 @@ macro vba run [ARES]NomDeCommande
 
 | Page | Rôle |
 |------|------|
-| [Longueurs automatiques](Longueurs-Auto) | Écrit la longueur d'une géométrie liée dans un déclencheur texte (+ synchro couleur). |
 | [Zonage](Zonage) | Génère des zones tampon autour des éléments. |
 | [Export de zone](Export-de-Zone) | Exporte vers Excel les longueurs des éléments à l'intérieur des zones. |
 | [Découpe de région](Decoupe-de-Region) | Coupe une région fermée en deux d'un seul clic. |

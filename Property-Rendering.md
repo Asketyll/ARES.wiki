@@ -81,7 +81,7 @@ This is deliberate: **retyping the value is the only way to unlink a text on pur
 - Only **texts, multi-line texts and cells** are handled. Dimensions, notes, tables and tag elements are not: their tokens stay as plain text.
 - Inside a **cell**, only the sub-text you linked is rewritten — the cell's other texts (such as an ATLAS identifier) are left untouched. A rendered sub-text is also excluded from the cell text that [Property Calculation](Property-Calculation)'s `CellText` source reads, so a value can never end up feeding on its own display.
 - A multi-line text inside a cell used by a `CellText` rule cannot be linked (status-bar message).
-- **A render-bound text always wins over [Auto Lengths](Auto-Lengths).** Once a text is linked, Auto Lengths never writes into it again — even if the rendered result happens to look exactly like an Auto Lengths trigger (for example `(12.3m)`). The two features can share the same visible pattern; only Property Rendering owns a linked text.
+- **A rendered value may look exactly like an old [Auto Lengths](Auto-Lengths) trigger** — for example `(12.3m)` — and that is intended: reproducing that output character for character is what makes converting a drawing a text edit rather than a redraw.
 
 ## Known limitations
 
@@ -91,11 +91,24 @@ This is deliberate: **retyping the value is the only way to unlink a text on pur
 - **DWG / V7 round trip, or a save from a station without ARES: the link is lost.** The text survives with its last values, clean and readable — but it is frozen, and must be re-linked with `BindPropertyRender`. This is the price of drawings that carry no visible scaffolding.
 - There is no global "re-render everything" or "unlink everything" command yet.
 
+## Options panel
+
+```
+macro vba run [ARES]EditPropertyRenderingOptions
+```
+
+Opens the Property Rendering options dialog: the master switch, colour synchronisation, and the two ATLAS label-cell settings.
+
 ## Configuration variables
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `ARES_Text_Render` | False | Master switch for the feature (off by default). |
+| `ARES_Text_Render` | True | Master switch for the feature. |
+| `ARES_Only_Color_Update` | True | A text linked to a geometry takes that geometry's colour when the colour changes. |
+| `ARES_Update_ATLASCellLabel` | True | Rebuild the ATLAS leader-label cell geometry after its text changes, so the frame follows the new text. |
+| `ARES_Cell_Is_Label_Name` | `ETI076\|ETI01E\|…` | Cell names treated as ATLAS labels (`\|` separated). |
+
+The last three moved here from the Auto Lengths options panel when that feature was [removed](Auto-Lengths): all three drive **display**, and the ATLAS rebuild is triggered by the renderer's own text write.
 
 ---
 

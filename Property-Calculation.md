@@ -33,7 +33,7 @@ There are two families of source: a **group source** (`Cell*` and `GroupLength`)
 | `Style` | The element's OWN line-style name. |
 | `Weight` | The element's OWN line-weight. |
 | `Length` or `Length[n]` | The element's OWN geometry length (`n` = decimals; default is `ARES_Length_Round`) — only when the element itself is a Line/Arc/Shape/ComplexShape/ComplexString; empty otherwise. |
-| `GroupLength` or `GroupLength[n]` | The length of the first line/arc/shape found in the element's graphic group (including itself) — the usual case: the property sits on a text/cell, and the length comes from the linked geometry, just like Auto Lengths. |
+| `GroupLength` or `GroupLength[n]` | The length of the first line/arc/shape found in the element's graphic group (including itself) — the usual case: the property sits on a text/cell, and the length comes from the linked geometry. **This is what replaced [Auto Lengths](Auto-Lengths).** If the group holds several measurable geometries, the first one found sets the value and ARES says so on the status bar. |
 
 Every `Cell*` source uses the same pattern grammar as `CellText`; use the `Cell*` family when a property must carry an attribute of the cell that grouped the element, not its own.
 
@@ -65,6 +65,6 @@ Opens the Property Calculation options (the master switch, the detach-empty opti
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `ARES_Property_Calc` | False | Master switch for the feature (off by default). |
+| `ARES_Property_Calc` | True | Master switch for the feature. |
 | `ARES_Calc_Rules` | *(empty)* | The calculation rules: `Prop[name][&conditions]=Source ; …` (Source = `CellText\|CellCoord\|CellId\|CellLvl\|CellColor\|CellStyle\|CellWeight[pattern]` / `Value[text]` / `Coord\|Length\|GroupLength[n]` / `Id\|Lvl\|Color\|Style\|Weight`; a `pattern` may be several `\|`-separated alternatives). First matching rule per property wins. |
 | `ARES_Calc_Detach_Empty` | False | When on, a property whose calculated value ends up empty is **detached** (the tagger removes it) instead of being kept empty; a rule that still mandates the property re-attaches it (empty). |

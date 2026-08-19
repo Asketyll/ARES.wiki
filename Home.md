@@ -16,7 +16,6 @@ macro vba run [ARES]CommandName
 
 | Page | What it does |
 |------|--------------|
-| [Auto Lengths](Auto-Lengths) | Write a linked geometry's length into a text trigger (+ color sync). |
 | [Zoning](Zoning) | Generate buffer zones around elements. |
 | [Zone Export](Zone-Export) | Export element lengths inside zones to Excel. |
 | [Region Split](Region-Split) | Split a closed region into two with a single click. |

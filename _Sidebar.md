@@ -2,7 +2,6 @@
 
 **🇬🇧 English**
 - [Home](Home)
-- [Auto Lengths](Auto-Lengths)
 - [Zoning](Zoning)
 - [Zone Export](Zone-Export)
 - [Region Split](Region-Split)
@@ -14,7 +13,6 @@
 
 **🇫🇷 Français**
 - [Accueil](Accueil)
-- [Longueurs automatiques](Longueurs-Auto)
 - [Zonage](Zonage)
 - [Export de zone](Export-de-Zone)
 - [Découpe de région](Decoupe-de-Region)

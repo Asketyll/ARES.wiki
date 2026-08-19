@@ -33,7 +33,7 @@ Il existe deux familles de source : une **source groupe** (`Cell*` et `GroupLeng
 | `Style` | Le nom du style de trait PROPRE de l'élément. |
 | `Weight` | L'épaisseur de trait PROPRE de l'élément. |
 | `Length` ou `Length[n]` | La longueur géométrique PROPRE de l'élément (`n` = décimales ; défaut = `ARES_Length_Round`) — seulement si l'élément est lui-même une ligne/arc/forme/forme complexe/chaîne complexe ; vide sinon. |
-| `GroupLength` ou `GroupLength[n]` | La longueur de la première ligne/arc/forme trouvée dans le groupe graphique de l'élément (lui-même inclus) — le cas courant : la propriété est sur un texte/une cellule, et la longueur vient de la géométrie liée, comme Auto Lengths (Longueurs Auto). |
+| `GroupLength` ou `GroupLength[n]` | La longueur de la première ligne/arc/forme trouvée dans le groupe graphique de l'élément (lui-même inclus) — le cas courant : la propriété est sur un texte/une cellule, et la longueur vient de la géométrie liée. **C'est ce qui a remplacé les [Longueurs automatiques](Longueurs-Auto).** Si le groupe contient plusieurs géométries mesurables, la première trouvée impose la valeur et ARES le signale en barre d'état. |
 
 Chaque source `Cell*` utilise la même grammaire de motif que `CellText` ; utilisez la famille `Cell*` quand une propriété doit porter un attribut de la cellule qui a groupé l'élément, pas le sien.
 
@@ -65,6 +65,6 @@ Ouvre les options du Calcul de propriété (l'interrupteur principal, l'option d
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_Property_Calc` | False | Interrupteur principal de la fonctionnalité (désactivée par défaut). |
+| `ARES_Property_Calc` | True | Interrupteur principal de la fonctionnalité. |
 | `ARES_Calc_Rules` | *(vide)* | Les règles de calcul : `Prop[nom][&conditions]=Source ; …` (Source = `CellText\|CellCoord\|CellId\|CellLvl\|CellColor\|CellStyle\|CellWeight[motif]` / `Value[texte]` / `Coord\|Length\|GroupLength[n]` / `Id\|Lvl\|Color\|Style\|Weight` ; un `motif` peut lister plusieurs alternatives séparées par `\|`). La première règle qui correspond par propriété gagne. |
 | `ARES_Calc_Detach_Empty` | False | Si active, une propriété dont la valeur calculée finit vide est **détachée** (le tagueur la retire) au lieu d'être conservée vide ; une règle qui l'impose encore la ré-attache (vide). |

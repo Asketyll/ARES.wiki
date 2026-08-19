@@ -81,7 +81,7 @@ C'est volontaire : **retaper la valeur est le seul moyen de délier un texte dé
 - Seuls les **textes, textes multilignes et cellules** sont pris en charge. Les cotations, notes, tableaux et éléments d'étiquette ne le sont pas : leurs jetons restent du texte brut.
 - Dans une **cellule**, seul le sous-texte que vous avez lié est réécrit — les autres textes de la cellule (un identifiant ATLAS, par exemple) restent intacts. Un sous-texte rendu est également exclu du texte de cellule que lit la source `CellText` du [Calcul de propriété](Calcul-de-Propriete) : une valeur ne peut donc jamais se nourrir de son propre affichage.
 - Un texte multiligne situé dans une cellule utilisée par une règle `CellText` ne peut pas être lié (message en barre d'état).
-- **Un texte lié l'emporte toujours sur les [Longueurs automatiques](Longueurs-Auto).** Une fois un texte lié, les Longueurs automatiques n'y écrivent plus jamais — même si le résultat rendu ressemble exactement à un de leurs déclencheurs (par exemple `(12,3m)`). Les deux fonctionnalités peuvent partager le même motif visible ; seul le Rendu de propriétés possède un texte lié.
+- **Une valeur rendue peut ressembler exactement à un ancien déclencheur des [Longueurs automatiques](Longueurs-Auto)** — par exemple `(12,3m)` — et c'est voulu : reproduire cette sortie caractère pour caractère est ce qui fait de la conversion d'un dessin une simple modification de texte plutôt qu'un redessin.
 
 ## Limites connues
 
@@ -91,11 +91,24 @@ C'est volontaire : **retaper la valeur est le seul moyen de délier un texte dé
 - **Aller-retour DWG / V7, ou enregistrement depuis un poste sans ARES : le lien est perdu.** Le texte survit avec ses dernières valeurs, propre et lisible — mais il est figé, et doit être relié avec `BindPropertyRender`. C'est le prix de dessins qui ne portent aucun échafaudage visible.
 - Il n'existe pas encore de commande globale « tout re-rendre » ni « tout délier ».
 
+## Panneau d'options
+
+```
+macro vba run [ARES]EditPropertyRenderingOptions
+```
+
+Ouvre le panneau d'options du Rendu des propriétés : l'interrupteur principal, la synchronisation de couleur, et les deux réglages des cellules d'étiquette ATLAS.
+
 ## Variables de configuration
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_Text_Render` | False | Interrupteur principal de la fonctionnalité (désactivée par défaut). |
+| `ARES_Text_Render` | True | Interrupteur principal de la fonctionnalité. |
+| `ARES_Only_Color_Update` | True | Un texte lié à une géométrie prend la couleur de celle-ci quand elle change. |
+| `ARES_Update_ATLASCellLabel` | True | Reconstruit la géométrie de la cellule d'étiquette ATLAS après modification de son texte, pour que le cadre suive le nouveau texte. |
+| `ARES_Cell_Is_Label_Name` | `ETI076\|ETI01E\|…` | Noms de cellules traitées comme étiquettes ATLAS (séparés par `\|`). |
+
+Les trois dernières viennent du panneau d'options des Longueurs automatiques, [retirées](Longueurs-Auto) : toutes trois pilotent l'**affichage**, et la reconstruction ATLAS est déclenchée par l'écriture de texte du rendu lui-même.
 
 ---
 

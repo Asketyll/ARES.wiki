@@ -2,18 +2,14 @@
 
 Chaque variable ARES est une **variable de configuration MicroStation**. Définissez-les dans la configuration de MicroStation, ou via les boîtes d'options des fonctionnalités et les commandes [Système & configuration](Systeme-et-Config).
 
-## Longueurs automatiques
+## Longueurs automatiques (retiré)
+
+La fonctionnalité n'existe plus — voir [Longueurs automatiques](Longueurs-Auto). Seules ces deux variables subsistent, et **aucun code ne les lit** : elles sont conservées pour que vous puissiez retrouver le motif déclencheur utilisé par votre site pendant la conversion manuelle des anciens dessins. Toutes les autres variables des Longueurs automatiques ont été soit supprimées, soit déplacées vers la section de leur nouveau propriétaire ci-dessous.
+
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_Auto_Lengths` | True | Interrupteur principal de l'insertion automatique des longueurs. |
-| `ARES_Update_Lengths` | True | Recalcule la longueur quand la géométrie liée change. |
-| `ARES_Length_Triggers` | `(Xx_m)` | Motif(s) déclencheur(s) ; plusieurs séparés par `\|`. |
-| `ARES_Length_Trigger_ID` | `Xx_` | Marqueur remplacé par la valeur ; dans chaque déclencheur. |
-| `ARES_Length_Round` | 1 | Nombre de décimales de la longueur insérée. |
-| `ARES_Update_Color_With_Length` | True | Synchronise la couleur du texte avec la géométrie liée. |
-| `ARES_Only_Color_Update` | True | Mode couleur seule (sans changer la longueur). |
-| `ARES_Update_ATLASCellLabel` | True | Reconstruit la géométrie des cellules d'étiquette ATLAS après édition. |
-| `ARES_Cell_Is_Label_Name` | `ETI076\|ETI01E\|…` | Noms de cellules traitées comme étiquettes ATLAS (séparés par `\|`). |
+| `ARES_Length_Triggers` | `(Xx_m)` | **Plus utilisée.** Mémorisée pour la conversion manuelle uniquement. |
+| `ARES_Length_Trigger_ID` | `Xx_` | **Plus utilisée.** Même raison. |
 
 ## Zonage
 | Variable | Défaut | Rôle |
@@ -69,9 +65,10 @@ Moteur de calcul de valeur — remplit les valeurs des propriétés selon les r�
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_Property_Calc` | False | Interrupteur principal du moteur de Calcul de propriété (désactivé par défaut). |
+| `ARES_Property_Calc` | True | Interrupteur principal du moteur de Calcul de propriété. |
 | `ARES_Calc_Rules` | *(vide)* | Règles de calcul séparées par `;` ; chacune s'écrit `Prop[nom] [& condition…] = Source`, où Source est une source GROUPE lue sur une cellule correspondante du groupe — `CellText[motif]` (texte) / `CellCoord[motif]` (coordonnées) / `CellId[motif]` (identifiant) / `CellLvl[motif]` (nom de niveau) / `CellColor[motif]` (couleur) / `CellStyle[motif]` (nom du style de trait) / `CellWeight[motif]` (épaisseur de trait) / `GroupLength[n]` (longueur de la première géométrie liée du groupe) — ou une source PROPRE lue sur l'élément lui-même — `Value[texte]` (fixe) / `Coord[n]` / `Id` / `Lvl` / `Color` / `Style` / `Weight` / `Length[n]` ; un `motif` peut lister plusieurs alternatives séparées par `\|`. La première règle qui correspond par propriété gagne (règles spécifiques d'abord). Exemple : `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*] ; Prop[Longueur]=GroupLength[1]`. Voir [Calcul de propriété](Calcul-de-Propriete) pour la syntaxe complète. |
 | `ARES_Calc_Detach_Empty` | False | Si active, une propriété dont la valeur calculée finit vide est **détachée** (via le tagueur) au lieu d'être conservée vide ; une règle qui l'impose encore la ré-attache (vide). |
+| `ARES_Length_Round` | 1 | Nombre de décimales par défaut des sources `Length` / `GroupLength`. Modifiable depuis le panneau d'options du Calcul de propriété. |
 
 ## Rendu des propriétés
 
@@ -79,7 +76,10 @@ Affiche la valeur d'une propriété dans un texte : un jeton `Prop[Nom]` est int
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_Text_Render` | False | Interrupteur principal du moteur de Rendu des propriétés (désactivé par défaut). Désactivé, aucun texte ni aucun lien n'est jamais écrit. |
+| `ARES_Text_Render` | True | Interrupteur principal du moteur de Rendu des propriétés. Désactivé, aucun texte ni aucun lien n'est jamais écrit. |
+| `ARES_Only_Color_Update` | True | Synchro couleur : un texte lié à une géométrie suit la couleur de celle-ci. Modifiable depuis le panneau d'options du Rendu des propriétés. |
+| `ARES_Update_ATLASCellLabel` | True | Reconstruit la géométrie de la cellule d'étiquette ATLAS après modification de son texte. Modifiable depuis le panneau d'options du Rendu des propriétés. |
+| `ARES_Cell_Is_Label_Name` | `ETI076\|ETI01E\|…` | Noms de cellules traitées comme étiquettes ATLAS (séparés par `\|`). Modifiable depuis le panneau d'options du Rendu des propriétés. |
 
 ## Mise à jour & langue
 | Variable | Défaut | Rôle |
