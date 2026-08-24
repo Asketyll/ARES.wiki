@@ -97,14 +97,13 @@ This is deliberate: **retyping the value is the only way to unlink a text on pur
 macro vba run [ARES]EditPropertyRenderingOptions
 ```
 
-Opens the Property Rendering options dialog: the master switch, colour synchronisation, and the two ATLAS label-cell settings.
+Opens the Property Rendering options dialog: the master switch and the two ATLAS label-cell settings.
 
 ## Configuration variables
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Text_Render` | True | Master switch for the feature. |
-| `ARES_Only_Color_Update` | True | A text linked to a geometry takes that geometry's colour when the colour changes. |
 | `ARES_Update_ATLASCellLabel` | True | Rebuild the ATLAS leader-label cell geometry after its text changes, so the frame follows the new text. |
 | `ARES_Cell_Is_Label_Name` | `ETI076\|ETI01E\|…` | Cell names treated as ATLAS labels (`\|` separated). |
 

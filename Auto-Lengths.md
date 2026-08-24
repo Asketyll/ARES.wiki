@@ -34,7 +34,7 @@ Then link the text (automatic if the property is already attached, otherwise `ma
 
 ## Behaviours that did not come across
 
-- **The text colour is no longer set at the same time as the length.** A converted text keeps its own colour. Colour synchronisation with the linked geometry still exists on its own — provided `ARES_Only_Color_Update` is on — and still works for a text linked to a geometry. On a group holding a single geometry, the result is what it always was.
+- **The text colour is no longer set at the same time as the length.** A converted text keeps its own colour. Colour synchronisation with the linked geometry still exists on its own, now via the Property Actuator's `GroupColor` calculation source (see [Property Actuator](Property-Actuator)) rather than the retired `ARES_Only_Color_Update` hook — and still works for a text linked to a geometry. On a group holding a single geometry, the result is what it always was.
 - **When a graphic group holds several measurable geometries**, Auto Lengths used to ask you which one to use. `GroupLength` takes the **first one found** and tells you on the status bar that the group is ambiguous. If that matters for a given group, put the length property on a text grouped with the single geometry you mean.
 - **In that same multi-member case, colour and length no longer follow the same element.** The length comes from the first *measurable geometry*; the colour comes from the first *linked element of any kind* — which may be another text or a cell. The two used to be the same element by construction, since Auto Lengths painted with the colour of the geometry it had just measured. One more reason to keep a label grouped with the single geometry it describes.
 
@@ -48,7 +48,7 @@ Then link the text (automatic if the property is already attached, otherwise `ma
 | `ARES_Length_Triggers` | **kept, no longer used** — recorded only so you can look up the pattern your site used while converting |
 | `ARES_Length_Trigger_ID` | **kept, no longer used** — same reason |
 | `ARES_Length_Round` | **kept and active** — now the default number of decimals of the `Length` / `GroupLength` calculation sources |
-| `ARES_Only_Color_Update` | **kept and active** — editable from the Property Rendering options panel |
+| `ARES_Only_Color_Update` | **removed** (2026-08-24) — its colour-sync role is superseded by the Property Actuator's `GroupColor` calculation source, see [Property Actuator](Property-Actuator) |
 | `ARES_Update_ATLASCellLabel` | **kept and active** — editable from the Property Rendering options panel |
 | `ARES_Cell_Is_Label_Name` | **kept and active** — editable from the Property Rendering options panel |
 

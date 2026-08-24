@@ -97,14 +97,13 @@ C'est volontaire : **retaper la valeur est le seul moyen de délier un texte dé
 macro vba run [ARES]EditPropertyRenderingOptions
 ```
 
-Ouvre le panneau d'options du Rendu des propriétés : l'interrupteur principal, la synchronisation de couleur, et les deux réglages des cellules d'étiquette ATLAS.
+Ouvre le panneau d'options du Rendu des propriétés : l'interrupteur principal et les deux réglages des cellules d'étiquette ATLAS.
 
 ## Variables de configuration
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Text_Render` | True | Interrupteur principal de la fonctionnalité. |
-| `ARES_Only_Color_Update` | True | Un texte lié à une géométrie prend la couleur de celle-ci quand elle change. |
 | `ARES_Update_ATLASCellLabel` | True | Reconstruit la géométrie de la cellule d'étiquette ATLAS après modification de son texte, pour que le cadre suive le nouveau texte. |
 | `ARES_Cell_Is_Label_Name` | `ETI076\|ETI01E\|…` | Noms de cellules traitées comme étiquettes ATLAS (séparés par `\|`). |
 

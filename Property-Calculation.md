@@ -14,7 +14,7 @@ Prop[name] [& condition]* = Source
 - **`& condition`** *(optional)* — the same conditions as the attach rules: `Lvl[level]`, `Cell[name]`, `Type[type]`, combined with `&` (AND), negated with `!`, with `*` / `?` wildcards (see [Custom Properties](Custom-Properties)). The rule applies only to elements matching every condition.
 - **`= Source`** — where the value comes from. One of:
 
-There are two families of source: a **group source** (`Cell*`, `Lvl*`, and `GroupLength`) scans the element's graphic group — including the element itself — for a matching member and reads the value off that member; a **self source** reads the element's own attribute.
+There are two families of source: a **group source** (`Cell*`, `Lvl*`, `GroupLength`, and `GroupColor`) scans the element's graphic group — including the element itself, except `GroupColor` (see below) — for a matching member and reads the value off that member; a **self source** reads the element's own attribute.
 
 | Source | Value |
 |--------|-------|
@@ -22,12 +22,13 @@ There are two families of source: a **group source** (`Cell*`, `Lvl*`, and `Grou
 | `CellCoord[pattern]` | The `"X;Y"` coordinates of that **same matching cell** — the TAGGING cell's own position, not the element's. |
 | `CellId[pattern]` | The ID of that same matching cell. |
 | `CellLvl[pattern]` | The level name of that same matching cell. |
-| `CellColor[pattern]` | The color index of that same matching cell. |
+| `CellColor[pattern]` | The color index of that same matching cell. If that cell is filled and set to "outlined" fill mode, this reads its fill color instead of its outline color (except pure black/white, which keep the outline) — see `GroupColor` below. |
 | `CellStyle[pattern]` | The line-style name of that same matching cell. |
 | `CellWeight[pattern]` | The line-weight of that same matching cell. |
-| `LvlColor[pattern]` | The color index of the group member whose **LEVEL** name matches `pattern` (any element type, not just a cell — for a group whose authority is a plain line/arc on a named level rather than a named cell). If that member's color is MicroStation's "ByLevel" symbology, this reads the level's own default color from the level library instead. |
+| `LvlColor[pattern]` | The color index of the group member whose **LEVEL** name matches `pattern` (any element type, not just a cell — for a group whose authority is a plain line/arc on a named level rather than a named cell). If that member's color is MicroStation's "ByLevel" symbology, this reads the level's own default color from the level library instead; the same fill-color resolution as `CellColor`/`GroupColor` applies first. |
 | `LvlStyle[pattern]` | The line-style name of that same level-matching member (its own, no "ByLevel" resolution). |
 | `LvlWeight[pattern]` | The line-weight of that same level-matching member — same "ByLevel" resolution as `LvlColor`. |
+| `GroupColor` | The color of the FIRST element linked to this one (no name or level to match — just the graphic-group link, the same connection [Property Rendering](Property-Rendering)'s colour sync used to follow). **Unlike every other source above, does NOT include the element itself** — only an OTHER linked element counts, so a text can pick up a linked line's color without reading its own. If that linked element is filled with "outlined" fill mode, `GroupColor` reads its fill color instead of its outline color — unless the fill color is pure black or white, in which case it keeps the outline color. Empty when the element is ungrouped or has no linked element. |
 | `Value[text]` | A fixed literal value (e.g. `Value[Type-A]`). |
 | `Coord` or `Coord[n]` | The element's OWN `"X;Y"` coordinates (`n` = number of decimals; default is `ARES_Round`). Recomputed when the element moves. |
 | `Id` | The element's OWN ID. |
@@ -69,5 +70,5 @@ Opens the Property Calculation options (the master switch, the detach-empty opti
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Property_Calc` | True | Master switch for the feature. |
-| `ARES_Calc_Rules` | *(empty)* | The calculation rules: `Prop[name][&conditions]=Source ; …` (Source = `CellText\|CellCoord\|CellId\|CellLvl\|CellColor\|CellStyle\|CellWeight\|LvlColor\|LvlStyle\|LvlWeight[pattern]` / `Value[text]` / `Coord\|Length\|GroupLength[n]` / `Id\|Lvl\|Color\|Style\|Weight`; a `pattern` may be several `\|`-separated alternatives). First matching rule per property wins. |
+| `ARES_Calc_Rules` | *(empty)* | The calculation rules: `Prop[name][&conditions]=Source ; …` (Source = `CellText\|CellCoord\|CellId\|CellLvl\|CellColor\|CellStyle\|CellWeight\|LvlColor\|LvlStyle\|LvlWeight[pattern]` / `Value[text]` / `Coord\|Length\|GroupLength[n]` / `Id\|Lvl\|Color\|Style\|Weight\|GroupColor`; a `pattern` may be several `\|`-separated alternatives). First matching rule per property wins. |
 | `ARES_Calc_Detach_Empty` | False | When on, a property whose calculated value ends up empty is **detached** (the tagger removes it) instead of being kept empty; a rule that still mandates the property re-attaches it (empty). |

@@ -14,7 +14,7 @@ Prop[nom] [& condition]* = Source
 - **`& condition`** *(optionnel)* — les mêmes conditions que les règles d'attache : `Lvl[niveau]`, `Cell[nom]`, `Type[type]`, combinées par `&` (ET), niées par `!`, avec les jokers `*` / `?` (voir [Propriétés personnalisées](Proprietes-Personnalisees)). La règle ne s'applique qu'aux éléments satisfaisant toutes les conditions.
 - **`= Source`** — d'où vient la valeur. L'une de :
 
-Il existe deux familles de source : une **source groupe** (`Cell*`, `Lvl*` et `GroupLength`) parcourt le groupe graphique de l'élément — lui-même inclus — à la recherche d'un membre correspondant et lit la valeur sur ce membre ; une **source propre** lit l'attribut de l'élément lui-même.
+Il existe deux familles de source : une **source groupe** (`Cell*`, `Lvl*`, `GroupLength` et `GroupColor`) parcourt le groupe graphique de l'élément — lui-même inclus, sauf `GroupColor` (voir ci-dessous) — à la recherche d'un membre correspondant et lit la valeur sur ce membre ; une **source propre** lit l'attribut de l'élément lui-même.
 
 | Source | Valeur |
 |--------|--------|
@@ -22,12 +22,13 @@ Il existe deux familles de source : une **source groupe** (`Cell*`, `Lvl*` et `G
 | `CellCoord[motif]` | Les coordonnées `"X;Y"` de cette **même cellule correspondante** — la position de la cellule TAGUEUSE, pas celle de l'élément. |
 | `CellId[motif]` | L'identifiant de cette même cellule correspondante. |
 | `CellLvl[motif]` | Le nom de niveau de cette même cellule correspondante. |
-| `CellColor[motif]` | L'indice de couleur de cette même cellule correspondante. |
+| `CellColor[motif]` | L'indice de couleur de cette même cellule correspondante. Si cette cellule est remplie en mode « contourné », c'est sa couleur de remplissage qui est lue plutôt que sa couleur de contour (sauf noir/blanc pur, qui gardent le contour) — voir `GroupColor` ci-dessous. |
 | `CellStyle[motif]` | Le nom du style de trait de cette même cellule correspondante. |
 | `CellWeight[motif]` | L'épaisseur de trait de cette même cellule correspondante. |
-| `LvlColor[motif]` | L'indice de couleur du membre du groupe dont le **NIVEAU** correspond à `motif` (n'importe quel type d'élément, pas seulement une cellule — pour un groupe dont l'autorité est une ligne/un arc sur un niveau nommé, sans cellule nommée). Si la couleur de ce membre est en symbologie MicroStation « par niveau », c'est la couleur par défaut de ce niveau (bibliothèque de niveaux) qui est lue à la place. |
+| `LvlColor[motif]` | L'indice de couleur du membre du groupe dont le **NIVEAU** correspond à `motif` (n'importe quel type d'élément, pas seulement une cellule — pour un groupe dont l'autorité est une ligne/un arc sur un niveau nommé, sans cellule nommée). Si la couleur de ce membre est en symbologie MicroStation « par niveau », c'est la couleur par défaut de ce niveau (bibliothèque de niveaux) qui est lue à la place ; la même résolution de couleur de remplissage que `CellColor`/`GroupColor` s'applique d'abord. |
 | `LvlStyle[motif]` | Le nom du style de trait de ce même membre correspondant par niveau (le sien propre, sans résolution « par niveau »). |
 | `LvlWeight[motif]` | L'épaisseur de trait de ce même membre correspondant par niveau — même résolution « par niveau » que `LvlColor`. |
+| `GroupColor` | La couleur du PREMIER élément lié à celui-ci (aucun nom ni niveau à faire correspondre — juste le lien de groupe graphique, la même connexion que suivait la synchro couleur du [Rendu des propriétés](Rendu-des-Proprietes)). **Contrairement à toutes les autres sources ci-dessus, n'inclut PAS l'élément lui-même** — seul un AUTRE élément lié compte, pour qu'un texte puisse reprendre la couleur d'une ligne liée sans lire la sienne. Si cet élément lié est rempli en mode « contourné », `GroupColor` lit sa couleur de remplissage plutôt que sa couleur de contour — sauf si le remplissage est noir ou blanc pur, auquel cas il garde le contour. Vide si l'élément n'est pas groupé ou n'a aucun élément lié. |
 | `Value[texte]` | Une valeur littérale fixe (ex. `Value[Type-A]`). |
 | `Coord` ou `Coord[n]` | Les coordonnées `"X;Y"` PROPRES de l'élément (`n` = nombre de décimales ; défaut = `ARES_Round`). Recalculées quand l'élément est déplacé. |
 | `Id` | L'identifiant PROPRE de l'élément. |
@@ -69,5 +70,5 @@ Ouvre les options du Calcul de propriété (l'interrupteur principal, l'option d
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Property_Calc` | True | Interrupteur principal de la fonctionnalité. |
-| `ARES_Calc_Rules` | *(vide)* | Les règles de calcul : `Prop[nom][&conditions]=Source ; …` (Source = `CellText\|CellCoord\|CellId\|CellLvl\|CellColor\|CellStyle\|CellWeight\|LvlColor\|LvlStyle\|LvlWeight[motif]` / `Value[texte]` / `Coord\|Length\|GroupLength[n]` / `Id\|Lvl\|Color\|Style\|Weight` ; un `motif` peut lister plusieurs alternatives séparées par `\|`). La première règle qui correspond par propriété gagne. |
+| `ARES_Calc_Rules` | *(vide)* | Les règles de calcul : `Prop[nom][&conditions]=Source ; …` (Source = `CellText\|CellCoord\|CellId\|CellLvl\|CellColor\|CellStyle\|CellWeight\|LvlColor\|LvlStyle\|LvlWeight[motif]` / `Value[texte]` / `Coord\|Length\|GroupLength[n]` / `Id\|Lvl\|Color\|Style\|Weight\|GroupColor` ; un `motif` peut lister plusieurs alternatives séparées par `\|`). La première règle qui correspond par propriété gagne. |
 | `ARES_Calc_Detach_Empty` | False | Si active, une propriété dont la valeur calculée finit vide est **détachée** (le tagueur la retire) au lieu d'être conservée vide ; une règle qui l'impose encore la ré-attache (vide). |

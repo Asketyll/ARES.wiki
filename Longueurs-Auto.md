@@ -34,7 +34,7 @@ Puis liez le texte (automatique si la propriété est déjà attachée, sinon `m
 
 ## Comportements qui n'ont pas été repris
 
-- **La couleur du texte n'est plus écrite en même temps que la longueur.** Un texte converti garde sa propre couleur. La synchronisation de couleur avec la géométrie liée existe toujours de son côté — à condition que `ARES_Only_Color_Update` soit active — et fonctionne toujours pour un texte lié à une géométrie. Sur un groupe ne contenant qu'une seule géométrie, le résultat est celui d'avant.
+- **La couleur du texte n'est plus écrite en même temps que la longueur.** Un texte converti garde sa propre couleur. La synchronisation de couleur avec la géométrie liée existe toujours de son côté, désormais via la source de calcul `GroupColor` de l'Actionneur de propriété (voir [Actionneur de propriété](Actionneur-de-Propriete)) plutôt que via le mécanisme retiré `ARES_Only_Color_Update` — et fonctionne toujours pour un texte lié à une géométrie. Sur un groupe ne contenant qu'une seule géométrie, le résultat est celui d'avant.
 - **Quand un groupe graphique contient plusieurs géométries mesurables**, les Longueurs automatiques vous demandaient laquelle utiliser. `GroupLength` prend la **première trouvée** et vous signale en barre d'état que le groupe est ambigu. Si cela compte pour un groupe donné, placez la propriété de longueur sur un texte groupé avec la seule géométrie visée.
 - **Dans ce même cas à plusieurs membres, la couleur et la longueur ne suivent plus le même élément.** La longueur vient de la première *géométrie mesurable* ; la couleur vient du premier *élément lié, quel qu'il soit* — qui peut être un autre texte ou une cellule. Les deux désignaient auparavant le même élément par construction, puisque les Longueurs automatiques peignaient avec la couleur de la géométrie qu'elles venaient de mesurer. Une raison de plus de garder une étiquette groupée avec la seule géométrie qu'elle décrit.
 
@@ -48,7 +48,7 @@ Puis liez le texte (automatique si la propriété est déjà attachée, sinon `m
 | `ARES_Length_Triggers` | **conservée, plus utilisée** — mémorisée uniquement pour que vous puissiez retrouver le motif utilisé par votre site pendant la conversion |
 | `ARES_Length_Trigger_ID` | **conservée, plus utilisée** — même raison |
 | `ARES_Length_Round` | **conservée et active** — désormais le nombre de décimales par défaut des sources de calcul `Length` / `GroupLength` |
-| `ARES_Only_Color_Update` | **conservée et active** — modifiable depuis le panneau d'options du Rendu des propriétés |
+| `ARES_Only_Color_Update` | **supprimée** (2026-08-24) — son rôle de synchro couleur est repris par la source de calcul `GroupColor` de l'Actionneur de propriété, voir [Actionneur de propriété](Actionneur-de-Propriete) |
 | `ARES_Update_ATLASCellLabel` | **conservée et active** — modifiable depuis le panneau d'options du Rendu des propriétés |
 | `ARES_Cell_Is_Label_Name` | **conservée et active** — modifiable depuis le panneau d'options du Rendu des propriétés |
 
