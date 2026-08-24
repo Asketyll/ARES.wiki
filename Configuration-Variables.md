@@ -66,7 +66,7 @@ Value-calculation engine — fills property values per the calculation rules (`A
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Property_Calc` | True | Master switch for the Property Calculation engine. |
-| `ARES_Calc_Rules` | *(empty)* | Calculation rules separated by `;`; each is `Prop[name] [& condition…] = Source`, where Source is a GROUP source read off a matching group cell — `CellText[pattern]` (text) / `CellCoord[pattern]` (coordinates) / `CellId[pattern]` (ID) / `CellLvl[pattern]` (level name) / `CellColor[pattern]` (color) / `CellStyle[pattern]` (line-style name) / `CellWeight[pattern]` (line-weight) / `GroupLength[n]` (length of the first linked geometry in the group) — or a SELF source read off the element itself — `Value[text]` (fixed) / `Coord[n]` / `Id` / `Lvl` / `Color` / `Style` / `Weight` / `Length[n]`; a `pattern` may be several `\|`-separated alternatives. First matching rule per property wins (specific rules first). Example: `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*] ; Prop[Longueur]=GroupLength[1]`. See [Property Calculation](Property-Calculation) for the full syntax. |
+| `ARES_Calc_Rules` | *(empty)* | Calculation rules separated by `;`; each is `Prop[name] [& condition…] = Source` (the `Prop[...]` wrapper is mandatory), where Source is a GROUP source read off a matching group cell or level — `CellText[pattern]` (text) / `CellCoord[pattern]` (coordinates) / `CellId[pattern]` (ID) / `CellLvl[pattern]` (level name) / `CellColor[pattern]` (color) / `CellStyle[pattern]` (line-style name) / `CellWeight[pattern]` (line-weight) / `LvlColor[pattern]` / `LvlStyle[pattern]` / `LvlWeight[pattern]` (same, but the matching member is found by its LEVEL name, any element type) / `GroupLength[n]` (length of the first linked geometry in the group) — or a SELF source read off the element itself — `Value[text]` (fixed) / `Coord[n]` / `Id` / `Lvl` / `Color` / `Style` / `Weight` / `Length[n]`; a `pattern` may be several `\|`-separated alternatives. First matching rule per property wins (specific rules first). Example: `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*] ; Prop[Longueur]=GroupLength[1]`. See [Property Calculation](Property-Calculation) for the full syntax. |
 | `ARES_Calc_Detach_Empty` | False | When on, a property whose calculated value ends up empty is **detached** (via the tagger) instead of kept empty; a rule that still mandates it re-attaches it (empty). |
 | `ARES_Length_Round` | 1 | Default number of decimals of the `Length` / `GroupLength` sources. Edited from the Property Calculation options panel. |
 
@@ -80,6 +80,15 @@ Displays a property's value inside a text: a `Prop[Name]` token is fully replace
 | `ARES_Only_Color_Update` | True | Colour sync: a text linked to a geometry follows that geometry's colour. Edited from the Property Rendering options panel. |
 | `ARES_Update_ATLASCellLabel` | True | Rebuild the ATLAS label cell geometry after its text changes. Edited from the Property Rendering options panel. |
 | `ARES_Cell_Is_Label_Name` | `ETI076\|ETI01E\|…` | Cell names treated as ATLAS labels (`\|` separated). Edited from the Property Rendering options panel. |
+
+## Property Actuator
+
+Writes a graphic attribute (Color, Level) FROM a custom property's value — the reverse of every other engine. See [Property Actuator](Property-Actuator).
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `ARES_Actuate_Color` | False | Master switch: reflect the reserved `ARES_Color` property onto the element's own Color attribute. |
+| `ARES_Actuate_Level` | False | Master switch: reflect the reserved `ARES_Lvl` property onto the element's own Level attribute. |
 
 ## Update & Language
 | Variable | Default | Purpose |

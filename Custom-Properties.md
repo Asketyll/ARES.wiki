@@ -1,6 +1,6 @@
 # Custom Properties
 
-Automatically attaches DGNLib-defined custom properties (Item Types) to elements as they are created or modified, driven by configurable rules. The property definitions and their value lists live in the shared **ARES** DGNLib (authored via MicroStation's Item Types dialog); ARES only attaches / reads / writes them. Rules attach a property using **conditions** on an element's level, name and type (see below). This is the single place where properties get attached — the [Property Calculation](Property-Calculation) engine fills their values per its own calculation rules, and [Property Rendering](Property-Rendering) displays those values inside a text.
+Automatically attaches DGNLib-defined custom properties (Item Types) to elements as they are created or modified, driven by configurable rules. The property definitions and their value lists live in the shared **ARES** DGNLib (authored via MicroStation's Item Types dialog); ARES only attaches / reads / writes them. Rules attach a property using **conditions** on an element's level, name and type (see below). This is the single place where properties get attached — the [Property Calculation](Property-Calculation) engine fills their values per its own calculation rules, [Property Rendering](Property-Rendering) displays those values inside a text, and [Property Actuator](Property-Actuator) can reflect a value back onto the element's own Color/Level.
 
 ## Commands
 

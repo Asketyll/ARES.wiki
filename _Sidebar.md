@@ -8,6 +8,7 @@
 - [Custom Properties](Custom-Properties)
 - [Property Calculation](Property-Calculation)
 - [Property Rendering](Property-Rendering)
+- [Property Actuator](Property-Actuator)
 - [System & Config](System-and-Config)
 - [Configuration Variables](Configuration-Variables)
 
@@ -19,5 +20,6 @@
 - [Propriétés personnalisées](Proprietes-Personnalisees)
 - [Calcul de propriété](Calcul-de-Propriete)
 - [Rendu des propriétés](Rendu-des-Proprietes)
+- [Actionneur de propriété](Actionneur-de-Propriete)
 - [Système & Config](Systeme-et-Config)
 - [Variables de configuration](Variables-de-Configuration)

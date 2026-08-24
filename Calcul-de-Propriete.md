@@ -10,11 +10,11 @@ La valeur de chaque propriété provient d'une **règle de calcul** dans `ARES_C
 Prop[nom] [& condition]* = Source
 ```
 
-- **`Prop[nom]`** — la propriété **cible** (un seul nom, pas de joker). ARES écrit la valeur de cette propriété partout où elle est attachée.
+- **`Prop[nom]`** — la propriété **cible** (un seul nom, pas de joker). ARES écrit la valeur de cette propriété partout où elle est attachée. **L'enveloppe `Prop[...]` est obligatoire** — `Prop[ARES_Color]=CellColor[TRIG*]`, jamais `ARES_Color=CellColor[TRIG*]` seul (facilement confondu avec la grammaire de condition des règles d'attache, dont le côté gauche n'a pas de `Prop[...]`).
 - **`& condition`** *(optionnel)* — les mêmes conditions que les règles d'attache : `Lvl[niveau]`, `Cell[nom]`, `Type[type]`, combinées par `&` (ET), niées par `!`, avec les jokers `*` / `?` (voir [Propriétés personnalisées](Proprietes-Personnalisees)). La règle ne s'applique qu'aux éléments satisfaisant toutes les conditions.
 - **`= Source`** — d'où vient la valeur. L'une de :
 
-Il existe deux familles de source : une **source groupe** (`Cell*` et `GroupLength`) parcourt le groupe graphique de l'élément — lui-même inclus — à la recherche d'un membre correspondant et lit la valeur sur ce membre ; une **source propre** lit l'attribut de l'élément lui-même.
+Il existe deux familles de source : une **source groupe** (`Cell*`, `Lvl*` et `GroupLength`) parcourt le groupe graphique de l'élément — lui-même inclus — à la recherche d'un membre correspondant et lit la valeur sur ce membre ; une **source propre** lit l'attribut de l'élément lui-même.
 
 | Source | Valeur |
 |--------|--------|
@@ -25,6 +25,9 @@ Il existe deux familles de source : une **source groupe** (`Cell*` et `GroupLeng
 | `CellColor[motif]` | L'indice de couleur de cette même cellule correspondante. |
 | `CellStyle[motif]` | Le nom du style de trait de cette même cellule correspondante. |
 | `CellWeight[motif]` | L'épaisseur de trait de cette même cellule correspondante. |
+| `LvlColor[motif]` | L'indice de couleur du membre du groupe dont le **NIVEAU** correspond à `motif` (n'importe quel type d'élément, pas seulement une cellule — pour un groupe dont l'autorité est une ligne/un arc sur un niveau nommé, sans cellule nommée). Si la couleur de ce membre est en symbologie MicroStation « par niveau », c'est la couleur par défaut de ce niveau (bibliothèque de niveaux) qui est lue à la place. |
+| `LvlStyle[motif]` | Le nom du style de trait de ce même membre correspondant par niveau (le sien propre, sans résolution « par niveau »). |
+| `LvlWeight[motif]` | L'épaisseur de trait de ce même membre correspondant par niveau — même résolution « par niveau » que `LvlColor`. |
 | `Value[texte]` | Une valeur littérale fixe (ex. `Value[Type-A]`). |
 | `Coord` ou `Coord[n]` | Les coordonnées `"X;Y"` PROPRES de l'élément (`n` = nombre de décimales ; défaut = `ARES_Round`). Recalculées quand l'élément est déplacé. |
 | `Id` | L'identifiant PROPRE de l'élément. |
@@ -35,7 +38,7 @@ Il existe deux familles de source : une **source groupe** (`Cell*` et `GroupLeng
 | `Length` ou `Length[n]` | La longueur géométrique PROPRE de l'élément (`n` = décimales ; défaut = `ARES_Length_Round`) — seulement si l'élément est lui-même une ligne/arc/forme/forme complexe/chaîne complexe ; vide sinon. |
 | `GroupLength` ou `GroupLength[n]` | La longueur de la première ligne/arc/forme trouvée dans le groupe graphique de l'élément (lui-même inclus) — le cas courant : la propriété est sur un texte/une cellule, et la longueur vient de la géométrie liée. **C'est ce qui a remplacé les [Longueurs automatiques](Longueurs-Auto).** Si le groupe contient plusieurs géométries mesurables, la première trouvée impose la valeur et ARES le signale en barre d'état. |
 
-Chaque source `Cell*` utilise la même grammaire de motif que `CellText` ; utilisez la famille `Cell*` quand une propriété doit porter un attribut de la cellule qui a groupé l'élément, pas le sien.
+Chaque source `Cell*`/`Lvl*` utilise la même grammaire de motif que `CellText` ; utilisez la famille `Cell*` quand une propriété doit porter un attribut de la cellule qui a groupé l'élément, et la famille `Lvl*` quand l'autorité du groupe est une géométrie simple sur un niveau nommé plutôt qu'une cellule nommée.
 
 **Plusieurs règles pour la même propriété : la première qui correspond gagne.** Les règles sont essayées dans l'ordre, donc placez les règles **spécifiques** avant les générales. Exemple :
 
@@ -45,7 +48,7 @@ Prop[Repere]&Cell[ETIREF]=Value[REF] ; Prop[Repere]=CellText[ETI*] ; Prop[XY]=Co
 
 Ici `Repere` vaut `REF` sur la cellule `ETIREF` (la première règle gagne), et le texte de la cellule `ETI*` du groupe ailleurs ; `XY` vaut les coordonnées propres de chaque élément ; `Coordonnee` vaut la position de la cellule `ASUF*`/`SP0*` qui a tagué le groupe ; `Longueur` vaut la longueur de la géométrie liée du groupe, arrondie à 1 décimale.
 
-Le moteur réagit en direct : il remplit une propriété quand elle est attachée, recalcule une source propre (`Coord`, `Length`, …) quand l'élément concerné change lui-même, suit un attribut d'une cellule correspondante (texte, coordonnées, niveau, couleur, style, épaisseur) quand il est modifié, suit la longueur de la géométrie liée pour `GroupLength`, et vide une valeur quand sa source disparaît (ou, avec `ARES_Calc_Detach_Empty` activé, détache la propriété). `CellId` n'a jamais besoin d'être recalculé après le remplissage initial — l'identifiant d'un élément ne change jamais.
+Le moteur réagit en direct : il remplit une propriété quand elle est attachée, recalcule une source propre (`Coord`, `Length`, …) quand l'élément concerné change lui-même, suit un attribut d'une cellule ou d'un niveau correspondant (texte, coordonnées, niveau, couleur, style, épaisseur) quand il est modifié, suit la longueur de la géométrie liée pour `GroupLength`, et vide une valeur quand sa source disparaît (ou, avec `ARES_Calc_Detach_Empty` activé, détache la propriété). `CellId` n'a jamais besoin d'être recalculé après le remplissage initial — l'identifiant d'un élément ne change jamais.
 
 ## Édition des règles
 
@@ -66,5 +69,5 @@ Ouvre les options du Calcul de propriété (l'interrupteur principal, l'option d
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Property_Calc` | True | Interrupteur principal de la fonctionnalité. |
-| `ARES_Calc_Rules` | *(vide)* | Les règles de calcul : `Prop[nom][&conditions]=Source ; …` (Source = `CellText\|CellCoord\|CellId\|CellLvl\|CellColor\|CellStyle\|CellWeight[motif]` / `Value[texte]` / `Coord\|Length\|GroupLength[n]` / `Id\|Lvl\|Color\|Style\|Weight` ; un `motif` peut lister plusieurs alternatives séparées par `\|`). La première règle qui correspond par propriété gagne. |
+| `ARES_Calc_Rules` | *(vide)* | Les règles de calcul : `Prop[nom][&conditions]=Source ; …` (Source = `CellText\|CellCoord\|CellId\|CellLvl\|CellColor\|CellStyle\|CellWeight\|LvlColor\|LvlStyle\|LvlWeight[motif]` / `Value[texte]` / `Coord\|Length\|GroupLength[n]` / `Id\|Lvl\|Color\|Style\|Weight` ; un `motif` peut lister plusieurs alternatives séparées par `\|`). La première règle qui correspond par propriété gagne. |
 | `ARES_Calc_Detach_Empty` | False | Si active, une propriété dont la valeur calculée finit vide est **détachée** (le tagueur la retire) au lieu d'être conservée vide ; une règle qui l'impose encore la ré-attache (vide). |

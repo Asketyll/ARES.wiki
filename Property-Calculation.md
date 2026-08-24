@@ -10,11 +10,11 @@ Each property's value comes from a **calculation rule** in `ARES_Calc_Rules`. A 
 Prop[name] [& condition]* = Source
 ```
 
-- **`Prop[name]`** — the **target** property (one name, no wildcards). ARES writes this property's value wherever it is attached.
+- **`Prop[name]`** — the **target** property (one name, no wildcards). ARES writes this property's value wherever it is attached. **The `Prop[...]` wrapper is mandatory** — `Prop[ARES_Color]=CellColor[TRIG*]`, never the bare `ARES_Color=CellColor[TRIG*]` (easy to confuse with the attach-rule condition grammar, whose left side has no `Prop[...]`).
 - **`& condition`** *(optional)* — the same conditions as the attach rules: `Lvl[level]`, `Cell[name]`, `Type[type]`, combined with `&` (AND), negated with `!`, with `*` / `?` wildcards (see [Custom Properties](Custom-Properties)). The rule applies only to elements matching every condition.
 - **`= Source`** — where the value comes from. One of:
 
-There are two families of source: a **group source** (`Cell*` and `GroupLength`) scans the element's graphic group — including the element itself — for a matching member and reads the value off that member; a **self source** reads the element's own attribute.
+There are two families of source: a **group source** (`Cell*`, `Lvl*`, and `GroupLength`) scans the element's graphic group — including the element itself — for a matching member and reads the value off that member; a **self source** reads the element's own attribute.
 
 | Source | Value |
 |--------|-------|
@@ -25,6 +25,9 @@ There are two families of source: a **group source** (`Cell*` and `GroupLength`)
 | `CellColor[pattern]` | The color index of that same matching cell. |
 | `CellStyle[pattern]` | The line-style name of that same matching cell. |
 | `CellWeight[pattern]` | The line-weight of that same matching cell. |
+| `LvlColor[pattern]` | The color index of the group member whose **LEVEL** name matches `pattern` (any element type, not just a cell — for a group whose authority is a plain line/arc on a named level rather than a named cell). If that member's color is MicroStation's "ByLevel" symbology, this reads the level's own default color from the level library instead. |
+| `LvlStyle[pattern]` | The line-style name of that same level-matching member (its own, no "ByLevel" resolution). |
+| `LvlWeight[pattern]` | The line-weight of that same level-matching member — same "ByLevel" resolution as `LvlColor`. |
 | `Value[text]` | A fixed literal value (e.g. `Value[Type-A]`). |
 | `Coord` or `Coord[n]` | The element's OWN `"X;Y"` coordinates (`n` = number of decimals; default is `ARES_Round`). Recomputed when the element moves. |
 | `Id` | The element's OWN ID. |
@@ -35,7 +38,7 @@ There are two families of source: a **group source** (`Cell*` and `GroupLength`)
 | `Length` or `Length[n]` | The element's OWN geometry length (`n` = decimals; default is `ARES_Length_Round`) — only when the element itself is a Line/Arc/Shape/ComplexShape/ComplexString; empty otherwise. |
 | `GroupLength` or `GroupLength[n]` | The length of the first line/arc/shape found in the element's graphic group (including itself) — the usual case: the property sits on a text/cell, and the length comes from the linked geometry. **This is what replaced [Auto Lengths](Auto-Lengths).** If the group holds several measurable geometries, the first one found sets the value and ARES says so on the status bar. |
 
-Every `Cell*` source uses the same pattern grammar as `CellText`; use the `Cell*` family when a property must carry an attribute of the cell that grouped the element, not its own.
+Every `Cell*`/`Lvl*` source uses the same pattern grammar as `CellText`; use the `Cell*` family when a property must carry an attribute of the cell that grouped the element, and the `Lvl*` family when the group's authority is a plain geometry on a named level rather than a named cell.
 
 **Several rules for the same property: the first that matches wins.** Rules are tried in order, so put the **specific** rules before the general ones. Example:
 
@@ -45,7 +48,7 @@ Prop[Repere]&Cell[ETIREF]=Value[REF] ; Prop[Repere]=CellText[ETI*] ; Prop[XY]=Co
 
 Here `Repere` is `REF` on the `ETIREF` cell (first rule wins), and the group's `ETI*` cell text elsewhere; `XY` is each element's own coordinates; `Coordonnee` is the position of whichever `ASUF*`/`SP0*` cell tagged the group; `Longueur` is the length of the group's linked geometry, rounded to 1 decimal.
 
-The engine reacts live: filling a property when it is attached, recomputing a self source (`Coord`, `Length`, …) when the relevant element itself changes, following a matching cell's attribute (text, coordinates, level, color, style, weight) when it is edited, following the linked geometry's length for `GroupLength`, and clearing a value when its source disappears (or, with `ARES_Calc_Detach_Empty` on, detaching the property). `CellId` never needs to recompute after the initial fill — an element's ID cannot change.
+The engine reacts live: filling a property when it is attached, recomputing a self source (`Coord`, `Length`, …) when the relevant element itself changes, following a matching cell's or level's attribute (text, coordinates, level, color, style, weight) when it is edited, following the linked geometry's length for `GroupLength`, and clearing a value when its source disappears (or, with `ARES_Calc_Detach_Empty` on, detaching the property). `CellId` never needs to recompute after the initial fill — an element's ID cannot change.
 
 ## Editing the rules
 
@@ -66,5 +69,5 @@ Opens the Property Calculation options (the master switch, the detach-empty opti
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Property_Calc` | True | Master switch for the feature. |
-| `ARES_Calc_Rules` | *(empty)* | The calculation rules: `Prop[name][&conditions]=Source ; …` (Source = `CellText\|CellCoord\|CellId\|CellLvl\|CellColor\|CellStyle\|CellWeight[pattern]` / `Value[text]` / `Coord\|Length\|GroupLength[n]` / `Id\|Lvl\|Color\|Style\|Weight`; a `pattern` may be several `\|`-separated alternatives). First matching rule per property wins. |
+| `ARES_Calc_Rules` | *(empty)* | The calculation rules: `Prop[name][&conditions]=Source ; …` (Source = `CellText\|CellCoord\|CellId\|CellLvl\|CellColor\|CellStyle\|CellWeight\|LvlColor\|LvlStyle\|LvlWeight[pattern]` / `Value[text]` / `Coord\|Length\|GroupLength[n]` / `Id\|Lvl\|Color\|Style\|Weight`; a `pattern` may be several `\|`-separated alternatives). First matching rule per property wins. |
 | `ARES_Calc_Detach_Empty` | False | When on, a property whose calculated value ends up empty is **detached** (the tagger removes it) instead of being kept empty; a rule that still mandates the property re-attaches it (empty). |

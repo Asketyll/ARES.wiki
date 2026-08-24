@@ -66,7 +66,7 @@ Moteur de calcul de valeur — remplit les valeurs des propriétés selon les r�
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Property_Calc` | True | Interrupteur principal du moteur de Calcul de propriété. |
-| `ARES_Calc_Rules` | *(vide)* | Règles de calcul séparées par `;` ; chacune s'écrit `Prop[nom] [& condition…] = Source`, où Source est une source GROUPE lue sur une cellule correspondante du groupe — `CellText[motif]` (texte) / `CellCoord[motif]` (coordonnées) / `CellId[motif]` (identifiant) / `CellLvl[motif]` (nom de niveau) / `CellColor[motif]` (couleur) / `CellStyle[motif]` (nom du style de trait) / `CellWeight[motif]` (épaisseur de trait) / `GroupLength[n]` (longueur de la première géométrie liée du groupe) — ou une source PROPRE lue sur l'élément lui-même — `Value[texte]` (fixe) / `Coord[n]` / `Id` / `Lvl` / `Color` / `Style` / `Weight` / `Length[n]` ; un `motif` peut lister plusieurs alternatives séparées par `\|`. La première règle qui correspond par propriété gagne (règles spécifiques d'abord). Exemple : `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*] ; Prop[Longueur]=GroupLength[1]`. Voir [Calcul de propriété](Calcul-de-Propriete) pour la syntaxe complète. |
+| `ARES_Calc_Rules` | *(vide)* | Règles de calcul séparées par `;` ; chacune s'écrit `Prop[nom] [& condition…] = Source` (l'enveloppe `Prop[...]` est obligatoire), où Source est une source GROUPE lue sur une cellule ou un niveau correspondant du groupe — `CellText[motif]` (texte) / `CellCoord[motif]` (coordonnées) / `CellId[motif]` (identifiant) / `CellLvl[motif]` (nom de niveau) / `CellColor[motif]` (couleur) / `CellStyle[motif]` (nom du style de trait) / `CellWeight[motif]` (épaisseur de trait) / `LvlColor[motif]` / `LvlStyle[motif]` / `LvlWeight[motif]` (idem, mais le membre correspondant est trouvé par son nom de NIVEAU, tout type d'élément) / `GroupLength[n]` (longueur de la première géométrie liée du groupe) — ou une source PROPRE lue sur l'élément lui-même — `Value[texte]` (fixe) / `Coord[n]` / `Id` / `Lvl` / `Color` / `Style` / `Weight` / `Length[n]` ; un `motif` peut lister plusieurs alternatives séparées par `\|`. La première règle qui correspond par propriété gagne (règles spécifiques d'abord). Exemple : `Prop[Repere]=CellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=CellCoord[ASUF*|SP0*] ; Prop[Longueur]=GroupLength[1]`. Voir [Calcul de propriété](Calcul-de-Propriete) pour la syntaxe complète. |
 | `ARES_Calc_Detach_Empty` | False | Si active, une propriété dont la valeur calculée finit vide est **détachée** (via le tagueur) au lieu d'être conservée vide ; une règle qui l'impose encore la ré-attache (vide). |
 | `ARES_Length_Round` | 1 | Nombre de décimales par défaut des sources `Length` / `GroupLength`. Modifiable depuis le panneau d'options du Calcul de propriété. |
 
@@ -80,6 +80,15 @@ Affiche la valeur d'une propriété dans un texte : un jeton `Prop[Nom]` est int
 | `ARES_Only_Color_Update` | True | Synchro couleur : un texte lié à une géométrie suit la couleur de celle-ci. Modifiable depuis le panneau d'options du Rendu des propriétés. |
 | `ARES_Update_ATLASCellLabel` | True | Reconstruit la géométrie de la cellule d'étiquette ATLAS après modification de son texte. Modifiable depuis le panneau d'options du Rendu des propriétés. |
 | `ARES_Cell_Is_Label_Name` | `ETI076\|ETI01E\|…` | Noms de cellules traitées comme étiquettes ATLAS (séparés par `\|`). Modifiable depuis le panneau d'options du Rendu des propriétés. |
+
+## Actionneur de propriété
+
+Écrit un attribut graphique (Couleur, Niveau) À PARTIR DE la valeur d'une propriété personnalisée — l'inverse de tous les autres moteurs. Voir [Actionneur de propriété](Actionneur-de-Propriete).
+
+| Variable | Défaut | Rôle |
+|----------|--------|------|
+| `ARES_Actuate_Color` | False | Interrupteur : reflète la propriété réservée `ARES_Color` sur l'attribut Couleur propre de l'élément. |
+| `ARES_Actuate_Level` | False | Interrupteur : reflète la propriété réservée `ARES_Lvl` sur l'attribut Niveau propre de l'élément. |
 
 ## Mise à jour & langue
 | Variable | Défaut | Rôle |
