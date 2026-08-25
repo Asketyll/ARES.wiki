@@ -95,6 +95,16 @@ Run the ARES performance tests:
 macro vba run [ARES]RunARESPerformanceTests
 ```
 
+## Diagnostics
+
+Write ARES's most recent internal call-stack trace to the log file, on demand — useful when reporting a bug, to show which ARES modules ran through a given edit:
+
+```
+macro vba run [ARES]LogCallStack
+```
+
+Every logged error also automatically includes the call-stack chain that led to it, so this is only needed to capture normal (non-error) processing for troubleshooting.
+
 ## Documentation
 
 Open this wiki in your default browser, in your ARES language:

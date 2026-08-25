@@ -102,4 +102,5 @@ Affiche la valeur d'une propriété dans un texte : un jeton `Prop[Nom]` est int
 | `ARES_Round` | 2 | Arrondi décimal par défaut utilisé par les calculs de longueur. |
 | `ARES_Bulk_Threshold` | 10 | Nombre d'événements de changement dans l'intervalle qui déclenche la suspension automatique du suivi des modifications. |
 | `ARES_Bulk_Interval` | 1000 | Fenêtre temporelle de détection des lots (ms). |
+| `ARES_Direct_Processing` | True | Traite chaque modification d'élément immédiatement plutôt qu'au prochain temps mort. Mettre à `False` pour revenir à l'ancien comportement différé (en file d'attente). |
 | `ARES_Unit_testing` | *(exemple)* | Variable exemple utilisée par la suite de tests. |

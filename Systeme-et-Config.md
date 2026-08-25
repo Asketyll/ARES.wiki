@@ -95,6 +95,16 @@ Exécute les tests de performance d'ARES :
 macro vba run [ARES]RunARESPerformanceTests
 ```
 
+## Diagnostics
+
+Écrit dans le fichier journal la trace de la dernière pile d'appels interne d'ARES, à la demande — utile pour signaler un bug, en montrant quels modules ARES se sont enchaînés lors d'une modification donnée :
+
+```
+macro vba run [ARES]LogCallStack
+```
+
+Chaque erreur journalisée inclut déjà automatiquement la chaîne d'appels qui y a mené ; cette commande ne sert donc qu'à capturer un traitement normal (sans erreur) pour le débogage.
+
 ## Documentation
 
 Ouvre ce wiki dans votre navigateur, dans votre langue ARES :

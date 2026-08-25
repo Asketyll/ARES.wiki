@@ -102,4 +102,5 @@ Writes a graphic attribute (Color, Level) FROM a custom property's value — the
 | `ARES_Round` | 2 | Default decimal rounding used by length computations. |
 | `ARES_Bulk_Threshold` | 10 | Change events within the interval that trigger auto-suspend of change tracking. |
 | `ARES_Bulk_Interval` | 1000 | Bulk-detection time window (ms). |
+| `ARES_Direct_Processing` | True | Process each element change immediately instead of on the next idle. Set to `False` to fall back to the older deferred (queued) behaviour. |
 | `ARES_Unit_testing` | *(sample)* | Sample variable exercised by the test suite. |
