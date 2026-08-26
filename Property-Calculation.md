@@ -55,6 +55,12 @@ The engine reacts live: filling a property when it is attached, recomputing a se
 
 The options dialog edits the calc rules **one at a time**, exactly like the [Custom Properties](Custom-Properties) attach-rule editor: an editable drop-down (pick a rule → edit → commit replaces it; free-type + commit appends; empty + commit removes it), with a **coloured syntax preview** below it (keywords in bold, `&` blue, `!` orange, `*` / `?` green, an impossible-condition combination shown in red). A malformed rule is refused (a status-bar message, nothing saved). Bulk edits still travel via `.cfg` import/export.
 
+## Splitting a coordinate into X/Y fields
+
+`Coord`/`CellCoord` normally write one combined `"X;Y"` string. If the target custom property's ItemType has exactly **2 `String` fields named `X` and `Y`** (set up in the Item Types dialog — no VBA, no rule change needed), ARES detects this automatically and writes each axis to its own field instead. Read a single axis in rendered text with `Prop[Name:X]` / `Prop[Name:Y]` (see [Property Rendering](Property-Rendering)). A property with a single field keeps writing the combined string exactly as before — nothing changes unless you author the 2-field shape yourself.
+
+A native MicroStation `Point`-typed field is **not** supported — use 2 separate `String` fields named `X`/`Y`.
+
 ## Commands
 
 ### EditPropertyCalculationOptions

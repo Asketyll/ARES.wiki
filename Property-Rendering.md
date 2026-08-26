@@ -36,6 +36,7 @@ Rules to know:
 - **One token per property per text.** Using the same property twice in one text is refused (status-bar message, nothing is written).
 - **Two tokens must be separated by some text.** `Prop[A]Prop[B]` is refused: with nothing between them, ARES could not tell where one value ends and the next begins if you later edit the text by hand.
 - **All the "decoration" is your text, not the value.** The value is written bare, so units, brackets and separators are simply typed around the token.
+- **A property split into `X`/`Y` fields** (see [Property Calculation](Property-Calculation)) reads one axis at a time: `Prop[Name:X]` / `Prop[Name:Y]`. Only `X`/`Y` are recognised — anything else after the `:` is treated as an unknown property, same as an unrecognised name above.
 
 ## Linking a text
 

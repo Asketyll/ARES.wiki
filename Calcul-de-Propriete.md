@@ -55,6 +55,12 @@ Le moteur réagit en direct : il remplit une propriété quand elle est attaché
 
 La boîte d'options édite les règles de calcul **une à la fois**, exactement comme l'éditeur de règles d'attache des [Propriétés personnalisées](Proprietes-Personnalisees) : une liste déroulante éditable (choisir une règle → éditer → valider remplace ; saisie libre + valider ajoute ; vide + valider supprime), avec un **aperçu de syntaxe coloré** en dessous (mots-clefs en gras, `&` bleu, `!` orange, `*` / `?` vert, une combinaison de conditions impossible en rouge). Une règle mal formée est refusée (un message dans la barre d'état, rien n'est enregistré). Les éditions en masse passent toujours par l'import/export `.cfg`.
 
+## Scinder une coordonnée en champs X/Y
+
+`Coord`/`CellCoord` écrivent normalement une chaîne combinée `"X;Y"`. Si l'ItemType de la propriété cible possède exactement **2 champs `String` nommés `X` et `Y`** (à définir dans le dialogue Item Types — pas de VBA, pas de changement de règle), ARES le détecte automatiquement et écrit chaque coordonnée dans son propre champ au lieu de la chaîne combinée. Pour lire une seule coordonnée dans un texte rendu, utilise `Prop[Nom:X]` / `Prop[Nom:Y]` (voir [Rendu des propriétés](Rendu-des-Proprietes)). Une propriété à un seul champ continue d'écrire la chaîne combinée exactement comme avant — rien ne change tant que tu n'auteurs pas toi-même la forme à 2 champs.
+
+Un champ de type `Point` natif de MicroStation n'est **pas** supporté — utilise 2 champs `String` séparés nommés `X`/`Y`.
+
 ## Commandes
 
 ### EditPropertyCalculationOptions

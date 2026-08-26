@@ -36,6 +36,7 @@ Les règles à connaître :
 - **Un seul jeton par propriété et par texte.** Utiliser deux fois la même propriété dans un texte est refusé (message en barre d'état, rien n'est écrit).
 - **Deux jetons doivent être séparés par du texte.** `Prop[A]Prop[B]` est refusé : sans rien entre eux, ARES ne pourrait pas savoir où finit une valeur et où commence l'autre si vous modifiez ensuite le texte à la main.
 - **Toute la « décoration » est votre texte, pas la valeur.** La valeur est écrite nue : unités, parenthèses et séparateurs se tapent simplement autour du jeton.
+- **Une propriété scindée en champs `X`/`Y`** (voir [Calcul de propriété](Calcul-de-Propriete)) se lit un axe à la fois : `Prop[Nom:X]` / `Prop[Nom:Y]`. Seuls `X`/`Y` sont reconnus — tout autre texte après le `:` est traité comme un nom de propriété inconnu, comme ci-dessus.
 
 ## Lier un texte
 
