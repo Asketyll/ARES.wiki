@@ -61,6 +61,21 @@ La boîte d'options édite les règles de calcul **une à la fois**, exactement 
 
 Un champ de type `Point` natif de MicroStation n'est **pas** supporté — utilise 2 champs `String` séparés nommés `X`/`Y`.
 
+## Sortie géographique (WGS84, EPSG, …)
+
+`Coord`/`CellCoord` acceptent un second groupe optionnel entre crochets pour reprojeter la coordonnée vers un système géographique au lieu des coordonnées natives du DGN :
+
+```
+Prop[Coordonnee]=CellCoord[ASUE*|ASUF*|SP0*][LL84,6]
+Prop[XY]=Coord[EPSG:4326,6]
+```
+
+Le groupe `[système,n]` accepte le nom du système et/ou le nombre de décimales, dans n'importe quel ordre, séparés par une virgule (`[LL84,6]` et `[6,LL84]` sont équivalents) ; chacun est optionnel indépendamment. Le résultat est formaté `"Latitude;Longitude"` — **pas** le même ordre de champs que les coordonnées natives (`"X;Y"`). Si `n` est omis, la sortie est en **pleine précision** (aucun arrondi), contrairement à `Coord[n]` natif qui a toujours un arrondi par défaut.
+
+`système` est un nom réel du dictionnaire de systèmes de coordonnées géographiques de MicroStation — **le mot "WGS84" seul ne fonctionne pas** ; utilise `LL84` ou `EPSG:4326` pour WGS84. ARES n'énumère aucun système et ne vérifie pas le nom à l'avance : une règle avec un nom inconnu échoue à l'exécution (message en barre d'état), pas à la saisie.
+
+ARES ne configure jamais lui-même de géoréférencement et ne déclenche jamais de dialogue MicroStation depuis ce mécanisme. Si le modèle actif n'a aucun géoréférencement configuré, la règle échoue proprement (aucune valeur, message en barre d'état) — configure le géoréférencement toi-même via la commande native MicroStation `GEOCOORDINATE SELECT LIBRARY`, puis modifie l'élément pour redéclencher le calcul.
+
 ## Commandes
 
 ### EditPropertyCalculationOptions

@@ -61,6 +61,21 @@ The options dialog edits the calc rules **one at a time**, exactly like the [Cus
 
 A native MicroStation `Point`-typed field is **not** supported — use 2 separate `String` fields named `X`/`Y`.
 
+## Geographic output (WGS84, EPSG, …)
+
+`Coord`/`CellCoord` accept a second, optional bracket group to reproject the coordinate to a geographic system instead of native DGN coordinates:
+
+```
+Prop[Coordonnee]=CellCoord[ASUE*|ASUF*|SP0*][LL84,6]
+Prop[XY]=Coord[EPSG:4326,6]
+```
+
+The `[system,n]` group takes the system name and/or the decimal count, in either order, comma-separated (`[LL84,6]` and `[6,LL84]` are equivalent); each is independently optional. The result is formatted `"Latitude;Longitude"` — **not** the same field order as native coordinates (`"X;Y"`). If `n` is omitted, output is at **full precision** (no rounding), unlike native `Coord[n]`'s own always-rounded default.
+
+`system` is a real name from MicroStation's own Geographic Coordinate System dictionary — **the bare word "WGS84" does not work**; use `LL84` or `EPSG:4326` for WGS84. ARES enumerates no systems and doesn't validate the name up front: a rule with an unrecognised name fails at run time (status-bar message), not at entry time.
+
+ARES never configures georeferencing itself and never triggers a MicroStation dialog through this mechanism. If the active model has no georeferencing configured, the rule fails cleanly (no value, status-bar message) — configure georeferencing yourself via MicroStation's own `GEOCOORDINATE SELECT LIBRARY` command, then edit the element to retrigger the calculation.
+
 ## Commands
 
 ### EditPropertyCalculationOptions
