@@ -19,7 +19,7 @@ There are two families of source: a **group source** (`Cell*`, `Lvl*`, `GroupLen
 | Source | Value |
 |--------|-------|
 | `CellText[pattern]` | The full text of a cell of the element's graphic group whose name matches `pattern` (wildcards allowed; `pattern` may list several `\|`-separated alternatives, e.g. `ASUF*\|SP0*`). **Includes the element itself** — a label cell that carries the property gets its own text; an ungrouped matching cell also gets its own text. |
-| `CellCoord[pattern]` | The `"X;Y"` coordinates of that **same matching cell** — the TAGGING cell's own position, not the element's. |
+| `CellCoord[pattern]` | The `"X;Y"` coordinates of that **same matching cell** — the TAGGING cell's own position, not the element's. Decimal separator is always `.`. |
 | `CellId[pattern]` | The ID of that same matching cell. |
 | `CellLvl[pattern]` | The level name of that same matching cell. |
 | `CellColor[pattern]` | The color index of that same matching cell. If that cell is filled and set to "outlined" fill mode, this reads its fill color instead of its outline color (except pure black/white, which keep the outline) — see `GroupColor` below. |
@@ -30,7 +30,7 @@ There are two families of source: a **group source** (`Cell*`, `Lvl*`, `GroupLen
 | `LvlWeight[pattern]` | The line-weight of that same level-matching member — same "ByLevel" resolution as `LvlColor`. |
 | `GroupColor` | The color of the FIRST element linked to this one (no name or level to match — just the graphic-group link, the same connection [Property Rendering](Property-Rendering)'s colour sync used to follow). **Unlike every other source above, does NOT include the element itself** — only an OTHER linked element counts, so a text can pick up a linked line's color without reading its own. If that linked element is filled with "outlined" fill mode, `GroupColor` reads its fill color instead of its outline color — unless the fill color is pure black or white, in which case it keeps the outline color. Empty when the element is ungrouped or has no linked element. |
 | `Value[text]` | A fixed literal value (e.g. `Value[Type-A]`). |
-| `Coord` or `Coord[n]` | The element's OWN `"X;Y"` coordinates (`n` = number of decimals; default is `ARES_Round`). Recomputed when the element moves. |
+| `Coord` or `Coord[n]` | The element's OWN `"X;Y"` coordinates (`n` = number of decimals; default is `ARES_Round`). Recomputed when the element moves. Decimal separator is always `.` (never `,`, regardless of the station's language). |
 | `Id` | The element's OWN ID. |
 | `Lvl` | The element's OWN level name. |
 | `Color` | The element's OWN color index. |

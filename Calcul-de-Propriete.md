@@ -19,7 +19,7 @@ Il existe deux familles de source : une **source groupe** (`Cell*`, `Lvl*`, `Gro
 | Source | Valeur |
 |--------|--------|
 | `CellText[motif]` | Tout le texte d'une cellule du groupe graphique de l'élément dont le nom correspond à `motif` (jokers autorisés ; `motif` peut lister plusieurs alternatives séparées par `\|`, ex. `ASUF*\|SP0*`). **Inclut l'élément lui-même** — une cellule étiquette qui porte la propriété reçoit son propre texte ; une cellule correspondante non groupée reçoit aussi son propre texte. |
-| `CellCoord[motif]` | Les coordonnées `"X;Y"` de cette **même cellule correspondante** — la position de la cellule TAGUEUSE, pas celle de l'élément. |
+| `CellCoord[motif]` | Les coordonnées `"X;Y"` de cette **même cellule correspondante** — la position de la cellule TAGUEUSE, pas celle de l'élément. Séparateur décimal toujours `.`. |
 | `CellId[motif]` | L'identifiant de cette même cellule correspondante. |
 | `CellLvl[motif]` | Le nom de niveau de cette même cellule correspondante. |
 | `CellColor[motif]` | L'indice de couleur de cette même cellule correspondante. Si cette cellule est remplie en mode « contourné », c'est sa couleur de remplissage qui est lue plutôt que sa couleur de contour (sauf noir/blanc pur, qui gardent le contour) — voir `GroupColor` ci-dessous. |
@@ -30,7 +30,7 @@ Il existe deux familles de source : une **source groupe** (`Cell*`, `Lvl*`, `Gro
 | `LvlWeight[motif]` | L'épaisseur de trait de ce même membre correspondant par niveau — même résolution « par niveau » que `LvlColor`. |
 | `GroupColor` | La couleur du PREMIER élément lié à celui-ci (aucun nom ni niveau à faire correspondre — juste le lien de groupe graphique, la même connexion que suivait la synchro couleur du [Rendu des propriétés](Rendu-des-Proprietes)). **Contrairement à toutes les autres sources ci-dessus, n'inclut PAS l'élément lui-même** — seul un AUTRE élément lié compte, pour qu'un texte puisse reprendre la couleur d'une ligne liée sans lire la sienne. Si cet élément lié est rempli en mode « contourné », `GroupColor` lit sa couleur de remplissage plutôt que sa couleur de contour — sauf si le remplissage est noir ou blanc pur, auquel cas il garde le contour. Vide si l'élément n'est pas groupé ou n'a aucun élément lié. |
 | `Value[texte]` | Une valeur littérale fixe (ex. `Value[Type-A]`). |
-| `Coord` ou `Coord[n]` | Les coordonnées `"X;Y"` PROPRES de l'élément (`n` = nombre de décimales ; défaut = `ARES_Round`). Recalculées quand l'élément est déplacé. |
+| `Coord` ou `Coord[n]` | Les coordonnées `"X;Y"` PROPRES de l'élément (`n` = nombre de décimales ; défaut = `ARES_Round`). Recalculées quand l'élément est déplacé. Séparateur décimal toujours `.` (jamais `,`, quelle que soit la langue du poste). |
 | `Id` | L'identifiant PROPRE de l'élément. |
 | `Lvl` | Le nom de niveau PROPRE de l'élément. |
 | `Color` | L'indice de couleur PROPRE de l'élément. |
