@@ -52,6 +52,7 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 | `ARES_RegionSplit_Keep_Original` | False | Keep the original region (True) vs delete it (False). |
 | `ARES_RegionSplit_Collinear_Tol` | 0.000001 | Geometric epsilon; drives the cut-knife half-width. |
 | `ARES_RegionSplit_Stroke_Tol` | 0.01 | Max chordal deviation when stroking curved boundaries. |
+| `ARES_RegionMerge_Keep_Originals` | False | Keep both original regions (True) vs delete them (False). |
 
 ## Custom properties
 | Variable | Default | Purpose |

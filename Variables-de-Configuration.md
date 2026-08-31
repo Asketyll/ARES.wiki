@@ -52,6 +52,7 @@ Variante de zonage serré par élément (`RunOutline` / `EditOutlineOptions`) av
 | `ARES_RegionSplit_Keep_Original` | False | Conserve la région d'origine (True) ou la supprime (False). |
 | `ARES_RegionSplit_Collinear_Tol` | 0.000001 | Epsilon géométrique ; pilote la demi-largeur du couteau de coupe. |
 | `ARES_RegionSplit_Stroke_Tol` | 0.01 | Écart de corde maximal lors de la densification des frontières courbes. |
+| `ARES_RegionMerge_Keep_Originals` | False | Conserve les deux régions d'origine (True) ou les supprime (False). |
 
 ## Propriétés personnalisées
 | Variable | Défaut | Rôle |

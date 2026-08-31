@@ -19,6 +19,7 @@ macro vba run [ARES]CommandName
 | [Zoning](Zoning) | Generate buffer zones around elements. |
 | [Zone Export](Zone-Export) | Export element lengths inside zones to Excel. |
 | [Region Split](Region-Split) | Split a closed region into two with a single click. |
+| [Region Merge](Region-Merge) | Fuse two closed regions into one with two clicks. |
 | [System & Config](System-and-Config) | Updates, language, configuration, tests, documentation. |
 
 ## Reference
