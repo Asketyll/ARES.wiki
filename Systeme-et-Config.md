@@ -45,6 +45,16 @@ macro vba run [ARES]ResetFormPositions
 |----------|--------|------|
 | `ARES_Form_Layout` | *(vide)* | Interne — dernier emplacement de chaque fenêtre (pourcentage du bureau virtuel). Géré automatiquement ; à ne pas modifier à la main. |
 
+## Recalcul
+
+Force ARES à réévaluer complètement le ou les éléments sélectionnés — étiquetage de propriétés, calcul de propriétés, actuateur de propriétés et rendu de propriétés — puis propage aux éléments liés exactement comme le ferait une modification normale. À utiliser quand une modification ne semble pas s'être propagée instantanément — par exemple, éditer la valeur d'une custom property directement via la palette Properties native de MicroStation peut occasionnellement ne pas se répercuter tout de suite sur les éléments liés :
+
+```
+macro vba run [ARES]RecalculateSelection
+```
+
+Sélectionnez d'abord le ou les éléments ; une sélection vide est signalée sur la barre de statut.
+
 ## Gestion des variables
 
 Réinitialise toutes les variables ARES à leurs valeurs par défaut :

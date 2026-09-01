@@ -18,6 +18,7 @@ macro vba run [ARES]NomDeCommande
 |------|------|
 | [Zonage](Zonage) | Génère des zones tampon autour des éléments. |
 | [Export de zone](Export-de-Zone) | Exporte vers Excel les longueurs des éléments à l'intérieur des zones. |
+| [Rapport de câbles](Rapport-de-Cables) | Une ligne Excel par câble : repères d'extrémité, nature, longueur, et longueur de tranchée par nature de sol. |
 | [Découpe de région](Decoupe-de-Region) | Coupe une région fermée en deux d'un seul clic. |
 | [Fusion de région](Fusion-de-Region) | Fusionne deux régions fermées en une seule en deux clics. |
 | [Système & Config](Systeme-et-Config) | Mises à jour, langue, configuration, tests, documentation. |

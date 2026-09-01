@@ -46,6 +46,22 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 | `ARES_Zone_Export_Sheet_Name` | Export | Worksheet tab name. |
 | `ARES_Zone_Export_Excel_Visible` | False | Leave the workbook open/visible (True) vs silent (False). |
 
+## Cable Report
+
+One Excel row per cable — end markers, nature, length, trenching length per soil type (`ExportCableReport` / `EditCableReportOptions`). See [Cable Report](Cable-Report).
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `ARES_CableReport_Cable_Level` | *(empty)* | **Required.** Level(s) holding the cables (`\|` separated); non-existent names ignored, none existing aborts. |
+| `ARES_CableReport_Zone_Level` | *(empty)* | Trenching-zone level; empty = `ARES_Outline_Output_Level`; no zones → no soil-type columns. |
+| `ARES_CableReport_Repere_Property` | Repere | Custom property read off each end cell. |
+| `ARES_CableReport_Nature_Property` | Nature | Custom property read off the cable's group for its nature/type. |
+| `ARES_CableReport_Longueur_Property` | Longueur | Custom property read off the cable's group for its total length. |
+| `ARES_CableReport_Zone_Property` | Coupe_Type | Custom property read off each zone; one column per distinct value. |
+| `ARES_CableReport_Search_Radius` | 2.0 | Search radius (master units) around each cable end for the Repere cell. |
+| `ARES_CableReport_Round` | 2 | Decimal places for the soil-type length sums. |
+| `ARES_CableReport_Excel_Visible` | False | Leave the workbook open/visible (True) vs silent (False). |
+
 ## Region Split
 | Variable | Default | Purpose |
 |----------|---------|---------|

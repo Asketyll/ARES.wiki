@@ -45,6 +45,16 @@ macro vba run [ARES]ResetFormPositions
 |----------|---------|---------|
 | `ARES_Form_Layout` | *(empty)* | Internal — each dialog's last position (percent of the virtual desktop). Managed automatically; not meant to be edited by hand. |
 
+## Recalculation
+
+Forces ARES to fully re-evaluate the selected element(s) — Property Tagging, Property Calculation, Property Actuator and Property Rendering, then propagates to linked elements exactly as a normal edit would. Use this when a change doesn't seem to have propagated instantly — for example, editing a custom-property value directly through MicroStation's native Properties dialog can occasionally not take full effect right away on linked elements:
+
+```
+macro vba run [ARES]RecalculateSelection
+```
+
+Select the element(s) first; an empty selection is reported on the status bar.
+
 ## Variable management
 
 Reset all ARES variables to their default values:
