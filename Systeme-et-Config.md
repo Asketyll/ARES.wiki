@@ -12,6 +12,8 @@ macro vba run [ARES]CheckForUpdate
 
 Vérifie manuellement sur GitHub la présence d'une nouvelle version d'ARES ; ignore les préférences de silence / version ignorée (qui n'affectent que la vérification automatique au démarrage).
 
+Accepter une mise à jour ferme MicroStation : les fichiers sont remplacés dès qu'il les a libérés, puis un message annonce le résultat. Chaque fichier est confronté à l'empreinte SHA-256 publiée avec la release, après téléchargement puis une fois en place ; une installation partielle est donc signalée comme telle et la mise à jour est reproposée au démarrage suivant au lieu d'être considérée comme faite. Le détail, fichier par fichier, s'ajoute à `C:\ARES\ARES_update.log`.
+
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Update_Mute` | False | Si True, désactive la vérification automatique des mises à jour au démarrage. |

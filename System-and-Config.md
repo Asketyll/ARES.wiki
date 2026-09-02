@@ -12,6 +12,8 @@ macro vba run [ARES]CheckForUpdate
 
 Manually checks GitHub for a newer ARES release; bypasses the mute / ignore-version preferences (which only affect the automatic startup check).
 
+Accepting an update closes MicroStation: the files are replaced once it has released them, then a message reports the outcome. Every file is checked against the release's own SHA-256 both after download and once in place, so a partial install is reported as such and the same update is offered again next time rather than being recorded as done. The detail, file by file, is appended to `C:\ARES\ARES_update.log`.
+
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Update_Mute` | False | When True, silences the automatic startup update check. |
