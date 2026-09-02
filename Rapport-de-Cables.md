@@ -2,16 +2,26 @@
 
 Produit une ligne Excel par câble : ses repères d'extrémité (Repere), sa nature et sa longueur totale (propriétés personnalisées lues sur les éléments groupés avec lui), et sa longueur de tranchée répartie par nature de sol — une colonne par valeur distincte, additionnée quand plusieurs zones le long du même câble partagent la même valeur. Exemple :
 
-| Repère | Nature | Longueur | CH2C | TRIC |
-|--------|--------|----------|------|------|
-| RAS 1 - D3UP 1 | HTAS 3x150 AL | 493,6 | 293,6 | 200 |
+| Repère | Nature | Longueur | Partagé avec | CH2C | CH2C (2) | TRIC |
+|--------|--------|----------|--------------|------|----------|------|
+| RAS 1 - D3UP 1 | HTAS 3x150 AL | 493,6 | RAS 1 - PT 4 | 193,6 | 100 | 200 |
+| RAS 1 - PT 4 | HTAS 3x95 AL | 120 | RAS 1 - D3UP 1 | 20 | 100 | |
+| | | | | | | |
+| Total câbles | | | | 213,6 | 200 | 200 |
+| Tranchée à terrasser (dédoublonnée) | | | | 213,6 | 100 | 200 |
 
 **Ce qu'ARES recherche**
 
 - **Câbles** : tout élément du ou des niveaux de câbles — Line, Arc, LineString, Shape, ComplexString ou ComplexShape.
 - **Repère** : la cellule la plus proche, dans le rayon de recherche, de chaque extrémité du câble et portant la propriété Repère, écrite `début - fin` (dans le sens de tracé du câble). Une Shape/ComplexShape fermée n'a pas d'extrémités : pas de repère (ses longueurs sont quand même rapportées).
 - **Nature / Longueur** : lues telles quelles sur l'élément groupé avec le câble (groupe graphique) qui porte la propriété — un texte, une cellule, n'importe quel membre ; les deux peuvent être sur des membres différents.
-- **Colonnes par nature de sol** : pour chaque zone de tranchée (Shape/ComplexShape sur le niveau des zones, par ex. produite par `RunOutline` et découpée avec `SplitRegion`), la longueur du câble à l'intérieur de la zone s'ajoute à la colonne portant la valeur de la propriété nature de sol de cette zone. Colonnes triées par ordre alphabétique ; une case sans contribution reste vide. Une zone sans valeur de nature de sol ne contribue à rien.
+- **Colonnes par nature de sol** : pour chaque zone de tranchée (Shape/ComplexShape sur le niveau des zones, par ex. produite par `RunOutline` et découpée avec `SplitRegion`), la longueur du câble à l'intérieur de la zone s'ajoute à la colonne portant la valeur de la propriété nature de sol de cette zone — ou à `<valeur> (n)` quand *n* câbles partagent cette zone (voir *Tranchées communes* ci-dessous). Colonnes triées par ordre alphabétique ; une case sans contribution reste vide. Une zone sans valeur de nature de sol ne contribue à rien.
+
+**Tranchées communes.** Quand deux câbles ou plus ont de la longueur dans la *même* zone, cette zone est une tranchée commune et obtient **sa propre colonne**, dont le titre porte la nature de sol et le nombre de câbles qui s'y trouvent — `CH2C (2)` — juste à côté du `CH2C` ordinaire. Plusieurs peuvent coexister (`CH2C (2)`, `CH2C (3)`, `TRIC (2)`), et un même câble peut apparaître dans plusieurs d'entre elles : il peut partager son début avec un câble et sa fin avec un autre. Chaque câble affiche toujours *sa propre* longueur dans chaque colonne, et la colonne **Partagé avec** nomme les autres câbles (par repère, ou `#ligne` quand un câble n'en a pas).
+
+Une colonne commune identifie le **groupe de câbles**, pas seulement leur nombre. Deux zones `TA1` partagées chacune par deux câbles mais par des paires *différentes* — A+B d'un côté, A+C de l'autre — sont deux tranchées distinctes : elles donnent donc deux colonnes, `TA1 (2)` et `TA1 (2) #2`. Quels câbles appartiennent à laquelle se lit directement dans la colonne : seules leurs lignes sont remplies. Deux zones partagées par les *mêmes* câbles fusionnent en une seule colonne (deux tronçons d'une même tranchée commune, additionnés).
+
+Sous le tableau, **Total câbles** additionne les lignes telles quelles, tandis que **Tranchée à terrasser (dédoublonnée)** compte chaque zone une seule fois, à la longueur du câble le plus long qu'elle contient — une colonne `(2)` affiche donc typiquement le double sur la première ligne et la vraie longueur sur la seconde. Une tranchée commune doit être dessinée comme **une seule zone** englobant les câbles (deux zones distinctes qui se chevauchent ne sont pas détectées).
 
 Un repère, une nature ou une longueur manquants sont un trou attendu dans le dessin : la case reste vide et la ligne est comptée *incomplète* dans la ligne de statut finale — rien n'est journalisé.
 

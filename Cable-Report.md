@@ -2,16 +2,26 @@
 
 Builds one Excel row per cable: its end markers (Repere), its nature and total length (custom properties read off the elements grouped with it), and its trenching length broken down by soil type — one column per distinct soil-type value, summed when several zones along the same cable share a value. Example:
 
-| Repere | Nature | Length | CH2C | TRIC |
-|--------|--------|--------|------|------|
-| RAS 1 - D3UP 1 | HTAS 3x150 AL | 493.6 | 293.6 | 200 |
+| Repere | Nature | Length | Shared with | CH2C | CH2C (2) | TRIC |
+|--------|--------|--------|-------------|------|----------|------|
+| RAS 1 - D3UP 1 | HTAS 3x150 AL | 493.6 | RAS 1 - PT 4 | 193.6 | 100 | 200 |
+| RAS 1 - PT 4 | HTAS 3x95 AL | 120 | RAS 1 - D3UP 1 | 20 | 100 | |
+| | | | | | | |
+| Cable totals | | | | 213.6 | 200 | 200 |
+| Trench to dig (deduplicated) | | | | 213.6 | 100 | 200 |
 
 **What ARES looks for**
 
 - **Cables**: every element on the cable level(s) — Line, Arc, LineString, Shape, ComplexString or ComplexShape.
 - **Repere**: the nearest cell within the search radius of each end of the cable that carries the Repere property, written `start - end` (in the cable's own drawing direction). A closed Shape/ComplexShape has no ends, so no Repere (its lengths are still reported).
 - **Nature / Length**: read, as-is, off whichever element grouped with the cable (graphic group) carries the property — a text, a cell, any member; the two may sit on different members.
-- **Soil-type columns**: for each trenching zone (Shape/ComplexShape on the zone level, e.g. produced by `RunOutline` and cut with `SplitRegion`), the cable's length inside that zone is added to the column named after the zone's soil-type property value. Columns are sorted alphabetically; a cell with nothing to add stays blank. A zone with no soil-type value contributes nothing.
+- **Soil-type columns**: for each trenching zone (Shape/ComplexShape on the zone level, e.g. produced by `RunOutline` and cut with `SplitRegion`), the cable's length inside that zone is added to the column named after the zone's soil-type property value — or to `<value> (n)` when *n* cables share that zone (see *Shared trenches* below). Columns are sorted alphabetically; a cell with nothing to add stays blank. A zone with no soil-type value contributes nothing.
+
+**Shared trenches.** When two or more cables have length inside the *same* zone, that zone is a shared trench and gets **its own column**, headed with the soil type and how many cables are in it — `CH2C (2)` — right next to the ordinary `CH2C`. Several can coexist (`CH2C (2)`, `CH2C (3)`, `TRIC (2)`), and one cable can appear in several of them: it may share its start with one cable and its end with another. Each cable still shows *its own* length in every column, and the **Shared with** column names the other cables (by Repere, or `#row` when a cable has none).
+
+A shared column identifies the **group of cables**, not just how many there are. Two `TA1` zones each shared by two cables but by *different* pairs — A+B here, A+C there — are two different trenches, so they get two columns: `TA1 (2)` and `TA1 (2) #2`. Which cables belong to which is read straight off the column: only their rows are filled. Two zones shared by the *same* cables do merge into one column (two stretches of one shared trench, added up).
+
+Below the table, **Cable totals** adds the rows up as they are, while **Trench to dig (deduplicated)** counts each zone once, at the length of the longest cable inside it — so a `(2)` column typically shows twice the trench length on the first row and the real one on the second. A shared trench must be drawn as **one zone** covering the cables (two separate overlapping zones are not detected).
 
 A missing Repere, Nature or Length is an expected gap in the drawing: the cell is left blank and the row is counted as *incomplete* in the final status line — nothing is logged.
 
