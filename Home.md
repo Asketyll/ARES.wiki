@@ -2,7 +2,7 @@
 
 > 🇫🇷 [Version française](Accueil)
 
-**ARES** is a MicroStation productivity add-in: automatic lengths, zoning, length export, region split, and more.
+**ARES** is a MicroStation productivity add-in: custom properties that fill and display themselves, zoning, length export to Excel, region editing, and more.
 
 ## How to run a command
 
@@ -22,6 +22,17 @@ macro vba run [ARES]CommandName
 | [Region Split](Region-Split) | Split a closed region into two with a single click. |
 | [Region Merge](Region-Merge) | Fuse two closed regions into one with two clicks. |
 | [System & Config](System-and-Config) | Updates, language, configuration, tests, documentation. |
+
+## Property system
+
+These four engines run on their own as you draw — no key-in to launch, one options dialog each.
+
+| Page | What it does |
+|------|--------------|
+| [Custom Properties](Custom-Properties) | Attach properties to elements as they are created or modified. |
+| [Property Calculation](Property-Calculation) | Fill those properties with a value computed from the drawing. |
+| [Property Rendering](Property-Rendering) | Display a property value inside a text: type `Prop[Name]`. |
+| [Property Actuator](Property-Actuator) | Reflect a property value onto the element's own colour or level. |
 
 ## Reference
 
