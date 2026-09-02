@@ -2,6 +2,8 @@
 
 Automatically attaches DGNLib-defined custom properties (Item Types) to elements as they are created or modified, driven by configurable rules. The property definitions and their value lists live in the shared **ARES** DGNLib (authored via MicroStation's Item Types dialog); ARES only attaches / reads / writes them. Rules attach a property using **conditions** on an element's level, name and type (see below). This is the single place where properties get attached — the [Property Calculation](Property-Calculation) engine fills their values per its own calculation rules, [Property Rendering](Property-Rendering) displays those values inside a text, and [Property Actuator](Property-Actuator) can reflect a value back onto the element's own Color/Level.
 
+You do not have to declare the library yourself. At startup ARES checks that its DGNLib is listed in `MS_DGNLIBLIST` and adds it if it is missing — appending to the list, never replacing it, so the libraries your site already declares are untouched. It then brings the ARES libraries into each file you open, so the properties are available there without any manual step.
+
 ## Commands
 
 ### EditPropertyTaggingOptions
