@@ -59,7 +59,7 @@ Une ligne Excel par câble — repères d'extrémité, nature, longueur, longueu
 | `ARES_CableReport_Longueur_Property` | Longueur | Propriété personnalisée lue sur le groupe du câble pour sa longueur totale. |
 | `ARES_CableReport_Zone_Property` | Coupe_Type | Propriété personnalisée lue sur chaque zone ; une colonne par valeur distincte. |
 | `ARES_CableReport_Search_Radius` | 2.0 | Rayon de recherche (unités maître) autour de chaque extrémité de câble pour la cellule Repère. |
-| `ARES_CableReport_Cross_Factor` | 2 | Multiplie `ARES_Outline_Distance` pour donner la longueur qu'un câble doit DÉPASSER dans une zone pour y être considéré comme occupant. La largeur de tranchée vaut deux fois cette distance, donc la valeur par défaut correspond exactement à une largeur — celle d'un croisement perpendiculaire. Un croisement à angle faible est plus long et reste compté : augmentez le facteur sur un tel chantier. À 0, le filtre est désactivé. |
+| `ARES_CableReport_Cross_Factor` | 3.5 | Multiplie `ARES_Outline_Distance` pour donner la longueur qu'un câble doit DÉPASSER dans une zone pour y être considéré comme occupant. La largeur de tranchée vaut deux fois cette distance : un facteur 2 correspond donc exactement à une largeur, soit la valeur d'un croisement perpendiculaire ; les croisements obliques sont plus longs, d'où la valeur par défaut de 3,5. Augmentez-la là où les câbles se croisent à angle très faible. À 0, le filtre est désactivé. |
 | `ARES_CableReport_Round` | 2 | Nombre de décimales des sommes de longueur par nature de sol. |
 | `ARES_CableReport_Excel_Visible` | False | Laisse le classeur ouvert/visible (True) ou silencieux (False). |
 

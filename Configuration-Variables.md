@@ -59,7 +59,7 @@ One Excel row per cable — end markers, nature, length, trenching length per so
 | `ARES_CableReport_Longueur_Property` | Longueur | Custom property read off the cable's group for its total length. |
 | `ARES_CableReport_Zone_Property` | Coupe_Type | Custom property read off each zone; one column per distinct value. |
 | `ARES_CableReport_Search_Radius` | 2.0 | Search radius (master units) around each cable end for the Repere cell. |
-| `ARES_CableReport_Cross_Factor` | 2 | Multiplies `ARES_Outline_Distance` to give the length a cable must EXCEED inside a zone to count as occupying it. The trench width is twice that distance, so the default is exactly one width - a perpendicular crossing's own value. A crossing at a shallow angle is longer than that and still counts: raise the factor on such a site. 0 disables the filter. |
+| `ARES_CableReport_Cross_Factor` | 3.5 | Multiplies `ARES_Outline_Distance` to give the length a cable must EXCEED inside a zone to count as occupying it. The trench width is twice that distance, so a factor of 2 is exactly one width - a perpendicular crossing's own value; oblique crossings are longer, hence the default 3.5. Raise it where cables cross at very shallow angles. 0 disables the filter. |
 | `ARES_CableReport_Round` | 2 | Decimal places for the soil-type length sums. |
 | `ARES_CableReport_Excel_Visible` | False | Leave the workbook open/visible (True) vs silent (False). |
 
