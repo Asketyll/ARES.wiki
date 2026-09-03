@@ -59,6 +59,7 @@ Une ligne Excel par câble — repères d'extrémité, nature, longueur, longueu
 | `ARES_CableReport_Longueur_Property` | Longueur | Propriété personnalisée lue sur le groupe du câble pour sa longueur totale. |
 | `ARES_CableReport_Zone_Property` | Coupe_Type | Propriété personnalisée lue sur chaque zone ; une colonne par valeur distincte. |
 | `ARES_CableReport_Search_Radius` | 2.0 | Rayon de recherche (unités maître) autour de chaque extrémité de câble pour la cellule Repère. |
+| `ARES_CableReport_Min_Length` | 1.0 | Longueur minimale qu'un câble doit parcourir dans une zone pour y être considéré comme occupant. En dessous, il ne fait que traverser — là où deux tranchées se croisent, chacune contient le câble de l'autre sur environ sa propre largeur — et la zone est exclue de la ligne et des totaux de ce câble. À 0, toute intrusion est comptée. |
 | `ARES_CableReport_Round` | 2 | Nombre de décimales des sommes de longueur par nature de sol. |
 | `ARES_CableReport_Excel_Visible` | False | Laisse le classeur ouvert/visible (True) ou silencieux (False). |
 

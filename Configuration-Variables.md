@@ -59,6 +59,7 @@ One Excel row per cable — end markers, nature, length, trenching length per so
 | `ARES_CableReport_Longueur_Property` | Longueur | Custom property read off the cable's group for its total length. |
 | `ARES_CableReport_Zone_Property` | Coupe_Type | Custom property read off each zone; one column per distinct value. |
 | `ARES_CableReport_Search_Radius` | 2.0 | Search radius (master units) around each cable end for the Repere cell. |
+| `ARES_CableReport_Min_Length` | 1.0 | Minimum length a cable must run inside a zone for that zone to count as occupied by it. Below it the cable is only crossing - where two trenches intersect, each holds the other's cable for about its own width - and the zone is left out of that cable's row and totals. Set to 0 to count every intrusion. |
 | `ARES_CableReport_Round` | 2 | Decimal places for the soil-type length sums. |
 | `ARES_CableReport_Excel_Visible` | False | Leave the workbook open/visible (True) vs silent (False). |
 

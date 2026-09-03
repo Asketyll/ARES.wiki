@@ -19,6 +19,8 @@ Builds one Excel row per cable: its end markers (Repere), its nature and total l
 
 **Shared trenches.** When two or more cables have length inside the *same* zone, that zone is a shared trench and gets **its own column**, headed with the soil type and how many cables are in it — `CH2C (2)` — right next to the ordinary `CH2C`. Several can coexist (`CH2C (2)`, `CH2C (3)`, `TRIC (2)`), and one cable can appear in several of them: it may share its start with one cable and its end with another. Each cable still shows *its own* length in every column, and the **Shared with** column names the other cables (by Repere, or `#row` when a cable has none).
 
+Two cables that merely **cross** are not sharing a trench. Where their trenches intersect, each holds the other's cable for about its own width, and counting that as occupation would declare a half-metre shared trench that nobody digs. A cable must therefore run at least `ARES_CableReport_Min_Length` (1 m by default) inside a zone to count as occupying it; below that the zone is left out of its row and its totals entirely.
+
 A shared column identifies the **group of cables**, not just how many there are. Two `TA1` zones each shared by two cables but by *different* pairs — A+B here, A+C there — are two different trenches, so they get two columns: `TA1 (2)` and `TA1 (2) #2`. Which cables belong to which is read straight off the column: only their rows are filled. Two zones shared by the *same* cables do merge into one column (two stretches of one shared trench, added up).
 
 Below the table, **Cable totals** adds the rows up as they are, while **Trench to dig (deduplicated)** counts each zone once, at the length of the longest cable inside it — so a `(2)` column typically shows twice the trench length on the first row and the real one on the second. A shared trench must be drawn as **one zone** covering the cables (two separate overlapping zones are not detected).
@@ -54,6 +56,7 @@ Runs the report and prompts for where to save the `.xlsx` (cancelling aborts). S
 | `ARES_CableReport_Longueur_Property` | Longueur | Custom property read off the cable's group for its total length. |
 | `ARES_CableReport_Zone_Property` | Coupe_Type | Custom property read off each zone; one column per distinct value. |
 | `ARES_CableReport_Search_Radius` | 2.0 | Search radius (master units) around each cable end for the Repere cell. |
+| `ARES_CableReport_Min_Length` | 1.0 | Minimum length a cable must run inside a zone for that zone to count as occupied by it. Below it the cable is only crossing - where two trenches intersect, each holds the other's cable for about its own width - and the zone is left out of that cable's row and totals. Set to 0 to count every intrusion. |
 | `ARES_CableReport_Round` | 2 | Decimal places for the soil-type length sums. |
 | `ARES_CableReport_Excel_Visible` | False | True = leave the workbook open in Excel after export; False = silent (workbook closed, Excel quit if ARES started it). |
 
