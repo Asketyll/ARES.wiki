@@ -72,6 +72,14 @@ Une ligne Excel par câble — repères d'extrémité, nature, longueur, longueu
 | `ARES_RegionSplit_Stroke_Tol` | 0.01 | Écart de corde maximal lors de la densification des frontières courbes. |
 | `ARES_RegionMerge_Keep_Originals` | False | Conserve les deux régions d'origine (True) ou les supprime (False). |
 
+## Niveaux des modèles papier
+
+Active l'affichage global de tous les niveaux des modèles papier dont le nom correspond (`ActivateSheetLevels`). Voir [Niveaux des modèles papier](Niveaux-des-Modeles-Papier).
+
+| Variable | Défaut | Rôle |
+|----------|--------|------|
+| `ARES_Sheet_Levels_Model_Name` | `*Folio*` | Nom(s) de modèle papier dont les niveaux sont activés. Insensible à la casse, jokers `*` / `?`, alternatives séparées par `\|` (les espaces autour d'un séparateur sont ignorés ; `[` / `]` ne sont pas gérés). Le motif est comparé au nom entier : écrivez `*Folio*` pour « contient ». Vide = rien n'est traité. |
+
 ## Propriétés personnalisées
 | Variable | Défaut | Rôle |
 |----------|--------|------|

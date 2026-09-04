@@ -21,6 +21,7 @@ macro vba run [ARES]NomDeCommande
 | [Rapport de câbles](Rapport-de-Cables) | Une ligne Excel par câble : repères d'extrémité, nature, longueur, et longueur de tranchée par nature de sol. |
 | [Découpe de région](Decoupe-de-Region) | Coupe une région fermée en deux d'un seul clic. |
 | [Fusion de région](Fusion-de-Region) | Fusionne deux régions fermées en une seule en deux clics. |
+| [Niveaux des modèles papier](Niveaux-des-Modeles-Papier) | Affiche tous les niveaux de chaque modèle papier dont le nom correspond à un motif (par défaut `*Folio*`). |
 | [Système & Config](Systeme-et-Config) | Mises à jour, langue, configuration, tests, documentation. |
 
 ## Système de propriétés

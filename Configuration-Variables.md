@@ -72,6 +72,14 @@ One Excel row per cable — end markers, nature, length, trenching length per so
 | `ARES_RegionSplit_Stroke_Tol` | 0.01 | Max chordal deviation when stroking curved boundaries. |
 | `ARES_RegionMerge_Keep_Originals` | False | Keep both original regions (True) vs delete them (False). |
 
+## Sheet Levels
+
+Turns the global display on for every level of the matching sheet models (`ActivateSheetLevels`). See [Sheet Levels](Sheet-Levels).
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `ARES_Sheet_Levels_Model_Name` | `*Folio*` | Sheet-model name(s) whose levels are switched on. Case-insensitive, `*` / `?` wildcards, alternatives separated by `\|` (spaces around a separator are ignored; `[` / `]` are not supported). The pattern matches the whole name, so write `*Folio*` for "contains". Empty = nothing processed. |
+
 ## Custom properties
 | Variable | Default | Purpose |
 |----------|---------|---------|
