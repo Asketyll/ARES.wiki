@@ -16,6 +16,7 @@ La fonctionnalité n'existe plus — voir [Longueurs automatiques](Longueurs-Aut
 |----------|--------|------|
 | `ARES_Zoning_Level` | *(vide)* | Niveau(x) source à tamponner (séparés par `\|`). |
 | `ARES_Zoning_Distance` | 2.0 | Distance du tampon (m) pour `RunZoning`. |
+| `ARES_Zoning_Cleanup_Factor` | 1.0 | Ajuste le nettoyage du contour. 0 = désactivé, 1 = normal, au-delà de 1 = plus agressif. |
 | `ARES_Zoning_Output_Level` | ARES_Zoning | Niveau de sortie des zones (aussi lu par l'Export de zone). |
 | `ARES_Zoning_Output_Color` | 5 | Indice de couleur en sortie. |
 | `ARES_Zoning_Output_Style` | 0 | Style de trait en sortie. |

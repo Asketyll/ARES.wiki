@@ -16,6 +16,7 @@ The feature no longer exists — see [Auto Lengths](Auto-Lengths). Only these tw
 |----------|---------|---------|
 | `ARES_Zoning_Level` | *(empty)* | Source level(s) to buffer (`\|` separated). |
 | `ARES_Zoning_Distance` | 2.0 | Buffer distance (m) for `RunZoning`. |
+| `ARES_Zoning_Cleanup_Factor` | 1.0 | Scales the contour cleanup. 0 = off, 1 = normal, above 1 = more aggressive. |
 | `ARES_Zoning_Output_Level` | ARES_Zoning | Output level for zones (also read by Zone Export). |
 | `ARES_Zoning_Output_Color` | 5 | Output color index. |
 | `ARES_Zoning_Output_Style` | 0 | Output line style. |

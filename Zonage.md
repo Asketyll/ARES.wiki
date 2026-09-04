@@ -48,6 +48,7 @@ Passe plus serrée par élément, avec ses **propres** options : distance depuis
 |----------|--------|------|
 | `ARES_Zoning_Level` | *(vide)* | Niveau(x) source dont les éléments sont tamponnés (séparés par `\|`). Vide = rien n'est traité. |
 | `ARES_Zoning_Distance` | 2.0 | Distance du tampon (unités maîtresses) pour `RunZoning`. |
+| `ARES_Zoning_Cleanup_Factor` | 1.0 | Ajuste d'un seul réglage tous les seuils de nettoyage du contour — les micro-segments, les éclats plats et les fragments que la fusion laisse le long d'une zone. `0` désactive le nettoyage et conserve le contour fusionné brut ; `1` est le réglage normal ; au-delà de `1`, le nettoyage en retire davantage. Ne modifie ni la taille ni la forme de la zone. |
 | `ARES_Zoning_Output_Level` | ARES_Zoning | Niveau d'écriture des zones générées (également lu par l'Export de zone). |
 | `ARES_Zoning_Output_Color` | 5 | Indice de couleur en sortie. |
 | `ARES_Zoning_Output_Style` | 0 | Style de trait en sortie. |
