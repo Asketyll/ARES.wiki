@@ -74,7 +74,7 @@ One Excel row per cable — end markers, nature, length, trenching length per so
 
 ## Sheet Levels
 
-Shows every level, in every open view, of the matching sheet models and their references (`ActivateSheetLevels` / `DiagSheetLevels`). See [Sheet Levels](Sheet-Levels).
+Shows every level, in every open view, of the matching sheet models and their references (`ActivateSheetLevels` / `EditSheetLevelsOptions`). See [Sheet Levels](Sheet-Levels).
 
 | Variable | Default | Purpose |
 |----------|---------|---------|

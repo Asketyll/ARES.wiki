@@ -14,17 +14,17 @@ Goes through the models of the active design file and keeps the **sheet** models
 
 Because each sheet has to be made active to reach its own views, **you will see the sheets flick past** while it runs, and on a file with many folios it is not instant. That is the price of the mechanism MicroStation actually exposes: a model's views are unreachable until it is the active one.
 
-A level that is **frozen** stays invisible — freezing is a separate switch, and this command deliberately does not undo it. Run `DiagSheetLevels` to see how many frozen levels each sheet has.
+A level that is **frozen** stays invisible — freezing is a separate switch, and this command deliberately does not undo it. It is the one case where a run legitimately looks like it did less than you expected: unfreeze those levels yourself in the Level Manager.
 
 An empty pattern does nothing at all — it is never read as "every model" — and says so on the status bar; a value made only of `\|` separators and spaces counts as empty. A sheet model that is read-only (its file, or the model itself, is locked) is skipped and reported, never written. A reference whose file is missing is skipped.
 
-### DiagSheetLevels
+### EditSheetLevelsOptions
 
 ```
-macro vba run [ARES]DiagSheetLevels
+macro vba run [ARES]EditSheetLevelsOptions
 ```
 
-Changes nothing. For each matching sheet model it writes one line to the ARES log — level count, how many levels have global display off, how many are frozen, how many references it carries — plus, for the sheet you are currently in, one line per open view giving how many levels are hidden there. Use it when a run reports fewer switches than you expected, to see which switch is actually holding a level back.
+Opens the options panel: the sheet-model name pattern, and whether the sheets' references are included. Both write straight through to the configuration variables below.
 
 ## Configuration variables
 
@@ -33,4 +33,4 @@ Changes nothing. For each matching sheet model it writes one line to the ARES lo
 | `ARES_Sheet_Levels_Model_Name` | `*Folio*` | Sheet-model name(s) whose levels get displayed. Case-insensitive, `*` and `?` wildcards, several alternatives separated by `\|` (spaces around a separator are ignored). The pattern matches the WHOLE name, so `Folio` alone would only match a model named exactly `Folio` — write `*Folio*` for "contains". `[` and `]` are not supported in a pattern. Empty = nothing is processed. |
 | `ARES_Sheet_Levels_Attachments` | True | Also show the levels of everything a matching sheet references. Set it to `False` to touch the sheets' own levels only — a folio whose drawing comes from a reference then stays blank. |
 
-Both take effect on the next run, with no restart. Set them from MicroStation's **Configuration** dialog (Workspace → Configuration), or export them with `ExportARESConfig`, edit the file and re-import it with `ImportARESConfig`.
+Both take effect on the next run, with no restart. Set them from `EditSheetLevelsOptions`, from MicroStation's **Configuration** dialog (Workspace → Configuration), or by exporting them with `ExportARESConfig`, editing the file and re-importing it with `ImportARESConfig`.
