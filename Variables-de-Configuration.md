@@ -74,7 +74,7 @@ Une ligne Excel par câble — repères d'extrémité, nature, longueur, longueu
 
 ## Niveaux des modèles papier
 
-Active l'affichage global de tous les niveaux des modèles papier dont le nom correspond (`ActivateSheetLevels`). Voir [Niveaux des modèles papier](Niveaux-des-Modeles-Papier).
+Affiche tous les niveaux, dans toutes les vues ouvertes, des modèles papier dont le nom correspond, ainsi que ceux de leurs références (`ActivateSheetLevels` / `DiagSheetLevels`). Voir [Niveaux des modèles papier](Niveaux-des-Modeles-Papier).
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|

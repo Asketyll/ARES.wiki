@@ -21,7 +21,7 @@ macro vba run [ARES]CommandName
 | [Cable Report](Cable-Report) | One Excel row per cable: end markers, nature, length, and trenching length per soil type. |
 | [Region Split](Region-Split) | Split a closed region into two with a single click. |
 | [Region Merge](Region-Merge) | Fuse two closed regions into one with two clicks. |
-| [Sheet Levels](Sheet-Levels) | Show every level of every sheet model whose name matches a pattern (default `*Folio*`). |
+| [Sheet Levels](Sheet-Levels) | Show every level of every sheet model matching a pattern (default `*Folio*`), references included. |
 | [System & Config](System-and-Config) | Updates, language, configuration, tests, documentation. |
 
 ## Property system

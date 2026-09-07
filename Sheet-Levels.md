@@ -1,8 +1,8 @@
 # Sheet Levels
 
-Turns the **global display** on for every level of every **sheet model** of the active design file whose name matches a pattern — by default, every model whose name contains `Folio`. Nothing else about the levels is touched: frozen levels stay frozen, per-view display is left alone, and no model is opened or made active.
+Shows **every level, in every open view**, of every **sheet model** of the active design file whose name matches a pattern — by default, every model whose name contains `Folio`. The levels of whatever those sheets **reference** are turned on too, which is usually where their content actually comes from.
 
-## Command
+## Commands
 
 ### ActivateSheetLevels
 
@@ -10,11 +10,21 @@ Turns the **global display** on for every level of every **sheet model** of the 
 macro vba run [ARES]ActivateSheetLevels
 ```
 
-Goes through the models of the active design file, keeps the **sheet** models whose name matches `ARES_Sheet_Levels_Model_Name`, and switches every one of their levels to displayed. Design and drawing models are skipped whatever their name, and the active model is never changed. The status bar reports how many sheet models were processed and how many levels were actually switched on. If at least one level moved, the open views are refreshed so the change is visible straight away.
+Goes through the models of the active design file and keeps the **sheet** models whose name matches `ARES_Sheet_Levels_Model_Name`. Design and drawing models are skipped whatever their name. Each matching sheet is then opened in turn — its levels, and the levels of each of its references, are switched on in every view that sheet has open — and the model you started from is put back at the end. The status bar reports how many sheet models, how many views and how many level switches were turned on, and the open views are refreshed.
 
-A level that is **frozen**, or switched off in the sheet's own **view**, stays invisible — those are two other switches, and this command does not touch them. What it turns on is **Global Display**, the level's own on/off in the Level Manager.
+Because each sheet has to be made active to reach its own views, **you will see the sheets flick past** while it runs, and on a file with many folios it is not instant. That is the price of the mechanism MicroStation actually exposes: a model's views are unreachable until it is the active one.
 
-An empty pattern does nothing at all — it is never read as "every model" — and says so on the status bar; a value made only of `\|` separators and spaces counts as empty. A sheet model that is read-only (its file, or the model itself, is locked) is skipped and reported, never written.
+A level that is **frozen** stays invisible — freezing is a separate switch, and this command deliberately does not undo it. Run `DiagSheetLevels` to see how many frozen levels each sheet has.
+
+An empty pattern does nothing at all — it is never read as "every model" — and says so on the status bar; a value made only of `\|` separators and spaces counts as empty. A sheet model that is read-only (its file, or the model itself, is locked) is skipped and reported, never written. A reference whose file is missing is skipped.
+
+### DiagSheetLevels
+
+```
+macro vba run [ARES]DiagSheetLevels
+```
+
+Changes nothing. For each matching sheet model it writes one line to the ARES log — level count, how many levels have global display off, how many are frozen, how many references it carries — plus, for the sheet you are currently in, one line per open view giving how many levels are hidden there. Use it when a run reports fewer switches than you expected, to see which switch is actually holding a level back.
 
 ## Configuration variables
 

@@ -1,8 +1,8 @@
 # Niveaux des modèles papier
 
-Active l'**affichage global** de tous les niveaux de chaque **modèle de type Papier** du fichier de dessin actif dont le nom correspond à un motif — par défaut, tout modèle dont le nom contient `Folio`. Rien d'autre n'est touché sur les niveaux : les niveaux gelés restent gelés, l'affichage par vue n'est pas modifié, et aucun modèle n'est ouvert ni rendu actif.
+Affiche **tous les niveaux, dans toutes les vues ouvertes**, de chaque modèle de type **Papier** du fichier de dessin actif dont le nom correspond à un motif — par défaut, tout modèle dont le nom contient `Folio`. Les niveaux des **références** attachées à ces modèles sont activés eux aussi, puisque c'est généralement de là que vient leur contenu.
 
-## Commande
+## Commandes
 
 ### ActivateSheetLevels
 
@@ -10,11 +10,21 @@ Active l'**affichage global** de tous les niveaux de chaque **modèle de type Pa
 macro vba run [ARES]ActivateSheetLevels
 ```
 
-Parcourt les modèles du fichier de dessin actif, retient les modèles **Papier** dont le nom correspond à `ARES_Sheet_Levels_Model_Name`, et passe chacun de leurs niveaux en affiché. Les modèles de conception et de dessin sont ignorés quel que soit leur nom, et le modèle actif n'est jamais changé. La barre de statut indique combien de modèles papier ont été traités et combien de niveaux ont réellement été activés. Si au moins un niveau a changé, les vues ouvertes sont rafraîchies pour que le résultat soit visible immédiatement.
+Parcourt les modèles du fichier de dessin actif et retient les modèles **Papier** dont le nom correspond à `ARES_Sheet_Levels_Model_Name`. Les modèles de conception et de dessin sont ignorés quel que soit leur nom. Chaque folio retenu est ensuite ouvert à son tour — ses niveaux, et ceux de chacune de ses références, sont activés dans toutes les vues ouvertes de ce folio — puis le modèle d'où vous êtes parti est rétabli à la fin. La barre de statut indique combien de modèles papier, combien de vues et combien d'activations de niveau ont été faites, et les vues ouvertes sont rafraîchies.
 
-Un niveau **gelé**, ou décoché dans la **vue** propre au modèle papier, reste invisible — ce sont deux autres interrupteurs, que cette commande ne touche pas. Ce qu'elle active, c'est l'**affichage global**, l'interrupteur propre au niveau dans le gestionnaire de niveaux.
+Comme chaque folio doit être rendu actif pour qu'on puisse atteindre ses vues, **vous verrez les folios défiler** pendant l'exécution, et sur un fichier qui en compte beaucoup ce n'est pas instantané. C'est le prix du mécanisme que MicroStation expose réellement : les vues d'un modèle sont inaccessibles tant qu'il n'est pas le modèle actif.
 
-Un motif vide ne fait strictement rien — il n'est jamais interprété comme « tous les modèles » — et le signale dans la barre de statut ; une valeur ne contenant que des séparateurs `\|` et des espaces compte comme vide. Un modèle papier en lecture seule (fichier ou modèle verrouillé) est ignoré et signalé, jamais écrit.
+Un niveau **gelé** reste invisible — le gel est un interrupteur distinct, que cette commande ne défait volontairement pas. Lancez `DiagSheetLevels` pour voir combien de niveaux gelés porte chaque folio.
+
+Un motif vide ne fait strictement rien — il n'est jamais interprété comme « tous les modèles » — et le signale dans la barre de statut ; une valeur ne contenant que des séparateurs `\|` et des espaces compte comme vide. Un modèle papier en lecture seule (fichier ou modèle verrouillé) est ignoré et signalé, jamais écrit. Une référence dont le fichier est introuvable est ignorée.
+
+### DiagSheetLevels
+
+```
+macro vba run [ARES]DiagSheetLevels
+```
+
+Ne modifie rien. Pour chaque modèle papier retenu, écrit une ligne dans le journal ARES — nombre de niveaux, combien ont l'affichage global désactivé, combien sont gelés, combien de références le modèle porte — plus, pour le folio où vous vous trouvez, une ligne par vue ouverte donnant le nombre de niveaux masqués. À utiliser quand une exécution rapporte moins d'activations que prévu, pour voir quel interrupteur retient réellement un niveau.
 
 ## Variables de configuration
 
