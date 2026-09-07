@@ -79,6 +79,7 @@ Affiche tous les niveaux, dans toutes les vues ouvertes, des modèles papier don
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Sheet_Levels_Model_Name` | `*Folio*` | Nom(s) de modèle papier dont les niveaux sont activés. Insensible à la casse, jokers `*` / `?`, alternatives séparées par `\|` (les espaces autour d'un séparateur sont ignorés ; `[` / `]` ne sont pas gérés). Le motif est comparé au nom entier : écrivez `*Folio*` pour « contient ». Vide = rien n'est traité. |
+| `ARES_Sheet_Levels_Attachments` | True | Active aussi les niveaux de tout ce qu'un modèle papier retenu référence. False = uniquement les niveaux propres des folios. |
 
 ## Propriétés personnalisées
 | Variable | Défaut | Rôle |

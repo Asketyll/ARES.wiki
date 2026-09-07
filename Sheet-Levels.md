@@ -31,3 +31,6 @@ Changes nothing. For each matching sheet model it writes one line to the ARES lo
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Sheet_Levels_Model_Name` | `*Folio*` | Sheet-model name(s) whose levels get displayed. Case-insensitive, `*` and `?` wildcards, several alternatives separated by `\|` (spaces around a separator are ignored). The pattern matches the WHOLE name, so `Folio` alone would only match a model named exactly `Folio` — write `*Folio*` for "contains". `[` and `]` are not supported in a pattern. Empty = nothing is processed. |
+| `ARES_Sheet_Levels_Attachments` | True | Also show the levels of everything a matching sheet references. Set it to `False` to touch the sheets' own levels only — a folio whose drawing comes from a reference then stays blank. |
+
+Both take effect on the next run, with no restart. Set them from MicroStation's **Configuration** dialog (Workspace → Configuration), or export them with `ExportARESConfig`, edit the file and re-import it with `ImportARESConfig`.

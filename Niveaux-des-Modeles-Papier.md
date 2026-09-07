@@ -31,3 +31,6 @@ Ne modifie rien. Pour chaque modèle papier retenu, écrit une ligne dans le jou
 | Variable | Défaut | Rôle |
 |----------|--------|------|
 | `ARES_Sheet_Levels_Model_Name` | `*Folio*` | Nom(s) de modèle papier dont les niveaux sont affichés. Insensible à la casse, jokers `*` et `?`, plusieurs alternatives séparées par `\|` (les espaces autour d'un séparateur sont ignorés). Le motif est comparé au nom ENTIER : `Folio` seul ne correspondrait qu'à un modèle nommé exactement `Folio` — écrivez `*Folio*` pour « contient ». `[` et `]` ne sont pas gérés dans un motif. Vide = rien n'est traité. |
+| `ARES_Sheet_Levels_Attachments` | True | Affiche aussi les niveaux de tout ce qu'un modèle papier retenu référence. Mettez `False` pour ne toucher qu'aux niveaux propres des folios — un folio dont le dessin provient d'une référence restera alors vide. |
+
+Les deux prennent effet à l'exécution suivante, sans redémarrage. Réglez-les depuis la boîte **Configuration** de MicroStation (Espace de travail → Configuration), ou exportez-les avec `ExportARESConfig`, modifiez le fichier et réimportez-le avec `ImportARESConfig`.

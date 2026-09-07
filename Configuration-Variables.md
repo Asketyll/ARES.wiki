@@ -79,6 +79,7 @@ Shows every level, in every open view, of the matching sheet models and their re
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `ARES_Sheet_Levels_Model_Name` | `*Folio*` | Sheet-model name(s) whose levels are switched on. Case-insensitive, `*` / `?` wildcards, alternatives separated by `\|` (spaces around a separator are ignored; `[` / `]` are not supported). The pattern matches the whole name, so write `*Folio*` for "contains". Empty = nothing processed. |
+| `ARES_Sheet_Levels_Attachments` | True | Also switch on the levels of everything a matching sheet references. False = the sheets' own levels only. |
 
 ## Custom properties
 | Variable | Default | Purpose |
