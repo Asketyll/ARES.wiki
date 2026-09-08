@@ -48,7 +48,6 @@ Tighter per-element pass with its **own** options: distance from `ARES_Outline_D
 |----------|---------|---------|
 | `ARES_Zoning_Level` | *(empty)* | Source level name(s) whose elements get buffered (`\|` separated). Empty = nothing processed. |
 | `ARES_Zoning_Distance` | 2.0 | Buffer distance (master units) for `RunZoning`. |
-| `ARES_Zoning_Cleanup_Factor` | 1.0 | Scales every contour-cleanup threshold at once - the tiny segments, flat slivers and stray fragments the merge leaves along a zone boundary. `0` turns the cleanup off and keeps the raw merged outline; `1` is the normal setting; above `1` removes more. Does not change the size or the shape of the zone itself. |
 | `ARES_Zoning_Output_Level` | ARES_Zoning | Level the generated zones are written to (also the level read by Zone Export). |
 | `ARES_Zoning_Output_Color` | 5 | Output color index. |
 | `ARES_Zoning_Output_Style` | 0 | Output line style. |

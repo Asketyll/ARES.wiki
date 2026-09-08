@@ -16,7 +16,6 @@ The feature no longer exists — see [Auto Lengths](Auto-Lengths). Only these tw
 |----------|---------|---------|
 | `ARES_Zoning_Level` | *(empty)* | Source level(s) to buffer (`\|` separated). |
 | `ARES_Zoning_Distance` | 2.0 | Buffer distance (m) for `RunZoning`. |
-| `ARES_Zoning_Cleanup_Factor` | 1.0 | Scales the contour cleanup. 0 = off, 1 = normal, above 1 = more aggressive. |
 | `ARES_Zoning_Output_Level` | ARES_Zoning | Output level for zones (also read by Zone Export). |
 | `ARES_Zoning_Output_Color` | 5 | Output color index. |
 | `ARES_Zoning_Output_Style` | 0 | Output line style. |
@@ -131,4 +130,4 @@ Writes a graphic attribute (Color, Level) FROM a custom property's value — the
 | `ARES_Bulk_Threshold` | 10 | Change events within the interval that trigger auto-suspend of change tracking. |
 | `ARES_Bulk_Interval` | 1000 | Bulk-detection time window (ms). |
 | `ARES_Direct_Processing` | True | Process each element change immediately instead of on the next idle. Set to `False` to fall back to the older deferred (queued) behaviour. |
-| `ARES_Unit_testing` | *(sample)* | Sample variable exercised by the test suite. |
+| `ARES_Form_Layout` | *(empty)* | Where each ARES panel was last left on screen. Written by ARES when you move a panel; not meant to be edited by hand. Clear it to bring every panel back to its default position. |

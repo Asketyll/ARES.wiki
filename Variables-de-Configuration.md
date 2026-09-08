@@ -16,7 +16,6 @@ La fonctionnalité n'existe plus — voir [Longueurs automatiques](Longueurs-Aut
 |----------|--------|------|
 | `ARES_Zoning_Level` | *(vide)* | Niveau(x) source à tamponner (séparés par `\|`). |
 | `ARES_Zoning_Distance` | 2.0 | Distance du tampon (m) pour `RunZoning`. |
-| `ARES_Zoning_Cleanup_Factor` | 1.0 | Ajuste le nettoyage du contour. 0 = désactivé, 1 = normal, au-delà de 1 = plus agressif. |
 | `ARES_Zoning_Output_Level` | ARES_Zoning | Niveau de sortie des zones (aussi lu par l'Export de zone). |
 | `ARES_Zoning_Output_Color` | 5 | Indice de couleur en sortie. |
 | `ARES_Zoning_Output_Style` | 0 | Style de trait en sortie. |
@@ -131,4 +130,4 @@ Affiche la valeur d'une propriété dans un texte : un jeton `Prop[Nom]` est int
 | `ARES_Bulk_Threshold` | 10 | Nombre d'événements de changement dans l'intervalle qui déclenche la suspension automatique du suivi des modifications. |
 | `ARES_Bulk_Interval` | 1000 | Fenêtre temporelle de détection des lots (ms). |
 | `ARES_Direct_Processing` | True | Traite chaque modification d'élément immédiatement plutôt qu'au prochain temps mort. Mettre à `False` pour revenir à l'ancien comportement différé (en file d'attente). |
-| `ARES_Unit_testing` | *(exemple)* | Variable exemple utilisée par la suite de tests. |
+| `ARES_Form_Layout` | *(vide)* | Position à laquelle chaque panneau ARES a été laissé à l'écran. Écrite par ARES quand vous déplacez un panneau ; elle n'est pas destinée à être modifiée à la main. La vider ramène tous les panneaux à leur position par défaut. |
