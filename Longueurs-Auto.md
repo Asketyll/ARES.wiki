@@ -45,8 +45,8 @@ Puis liez le texte (automatique si la propriété est déjà attachée, sinon `m
 | `ARES_Auto_Lengths` | **supprimée** |
 | `ARES_Update_Lengths` | **supprimée** |
 | `ARES_Update_Color_With_Length` | **supprimée** (voir ci-dessus) |
-| `ARES_Length_Triggers` | **conservée, plus utilisée** — mémorisée uniquement pour que vous puissiez retrouver le motif utilisé par votre site pendant la conversion |
-| `ARES_Length_Trigger_ID` | **conservée, plus utilisée** — même raison |
+| `ARES_Length_Triggers` | **supprimée** (2026-09-10) — conservée un temps pour que vous puissiez retrouver le motif utilisé par votre site pendant la conversion ; le code qui la lisait a disparu aussi |
+| `ARES_Length_Trigger_ID` | **supprimée** (2026-09-10) — même raison |
 | `ARES_Length_Round` | **conservée et active** — désormais le nombre de décimales par défaut des sources de calcul `Length` / `GroupLength` |
 | `ARES_Only_Color_Update` | **supprimée** (2026-08-24) — son rôle de synchro couleur est repris par la source de calcul `GroupColor` de l'Actionneur de propriété, voir [Actionneur de propriété](Actionneur-de-Propriete) |
 | `ARES_Update_ATLASCellLabel` | **conservée et active** — modifiable depuis le panneau d'options du Rendu des propriétés |

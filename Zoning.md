@@ -63,3 +63,9 @@ Tighter per-element pass with its **own** options: distance from `ARES_Outline_D
 | `ARES_Outline_Output_Color` | 5 | Output color index. |
 | `ARES_Outline_Output_Style` | 0 | Output line style. |
 | `ARES_Outline_Output_Weight` | 4 | Output line weight. |
+
+## When some elements produce nothing
+
+An element that cannot be buffered is skipped, and a zone missing from a plan is easy to miss. Since
+2026-09-10 the run says so on the status bar: how many of the elements found were skipped, or that none
+of them could be buffered at all. Nothing is written for the skipped ones - the message is the only cue.

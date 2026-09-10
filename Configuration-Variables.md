@@ -8,8 +8,6 @@ The feature no longer exists — see [Auto Lengths](Auto-Lengths). Only these tw
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `ARES_Length_Triggers` | `(Xx_m)` | **No longer used.** Recorded for the manual conversion only. |
-| `ARES_Length_Trigger_ID` | `Xx_` | **No longer used.** Same reason. |
 
 ## Zoning
 | Variable | Default | Purpose |

@@ -63,3 +63,10 @@ Passe plus serrée par élément, avec ses **propres** options : distance depuis
 | `ARES_Outline_Output_Color` | 5 | Indice de couleur en sortie. |
 | `ARES_Outline_Output_Style` | 0 | Style de trait en sortie. |
 | `ARES_Outline_Output_Weight` | 4 | Épaisseur de trait en sortie. |
+
+## Quand certains éléments ne produisent rien
+
+Un élément qui ne peut pas être tamponné est ignoré, et une zone absente d'un plan se remarque
+difficilement. Depuis le 2026-09-10, la commande le signale en barre d'état : combien d'éléments trouvés
+ont été ignorés, ou qu'aucun n'a pu être tamponné. Rien n'est écrit pour ceux-là : le message est le
+seul indice.

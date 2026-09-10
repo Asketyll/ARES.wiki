@@ -8,8 +8,6 @@ La fonctionnalité n'existe plus — voir [Longueurs automatiques](Longueurs-Aut
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_Length_Triggers` | `(Xx_m)` | **Plus utilisée.** Mémorisée pour la conversion manuelle uniquement. |
-| `ARES_Length_Trigger_ID` | `Xx_` | **Plus utilisée.** Même raison. |
 
 ## Zonage
 | Variable | Défaut | Rôle |
