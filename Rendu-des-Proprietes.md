@@ -32,11 +32,12 @@ Réf. Prop[Repere] - Prop[Longueur] m   →   Réf. P12 - 13,3 m
 
 Les règles à connaître :
 
-- **Nom de propriété inconnu → rien ne se passe.** Le jeton reste du texte brut et un message s'affiche dans la barre d'état. ARES n'affiche jamais un vide là où il n'a pas compris un nom.
+- **Un nom qu'ARES ne peut pas utiliser → rien ne se passe.** Le jeton reste du texte brut et la barre d'état dit POURQUOI, ce qui n'est pas toujours « nom inconnu » : la propriété est absente de la bibliothèque, les crochets contiennent une espace parasite (`Prop[ Longueur ]` — invisible à l'écran, elle a donc son propre message), ce qui suit le `:` n'est ni `X` ni `Y`, ou le nom contient un caractère interdit. ARES n'affiche jamais un vide là où il n'a pas compris un nom.
 - **Un seul jeton par propriété et par texte.** Utiliser deux fois la même propriété dans un texte est refusé (message en barre d'état, rien n'est écrit).
 - **Deux jetons doivent être séparés par du texte.** `Prop[A]Prop[B]` est refusé : sans rien entre eux, ARES ne pourrait pas savoir où finit une valeur et où commence l'autre si vous modifiez ensuite le texte à la main.
+- **Une propriété sans valeur garde son jeton à l'écran.** `Prop[Longueur]` reste visible et la barre d'état précise que la liaison a bien fonctionné — c'est la valeur qui manque. Renseignez la propriété et le jeton sera remplacé à la passe suivante. C'est le seul cas où un rendu correct ressemble à un échec, d'où le message.
 - **Toute la « décoration » est votre texte, pas la valeur.** La valeur est écrite nue : unités, parenthèses et séparateurs se tapent simplement autour du jeton.
-- **Une propriété scindée en champs `X`/`Y`** (voir [Calcul de propriété](Calcul-de-Propriete)) se lit un axe à la fois : `Prop[Nom:X]` / `Prop[Nom:Y]`. Seuls `X`/`Y` sont reconnus — tout autre texte après le `:` est traité comme un nom de propriété inconnu, comme ci-dessus.
+- **Une propriété scindée en champs `X`/`Y`** (voir [Calcul de propriété](Calcul-de-Propriete)) se lit un axe à la fois : `Prop[Nom:X]` / `Prop[Nom:Y]`. Seuls `X`/`Y` sont reconnus — tout autre texte après le `:` est refusé avec son propre message, qui désigne le champ en cause : vous n'êtes pas envoyé chercher une propriété qui est déjà dans la bibliothèque.
 
 ## Lier un texte
 

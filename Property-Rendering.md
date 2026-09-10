@@ -32,11 +32,12 @@ Ref. Prop[Repere] - Prop[Longueur] m   →   Ref. P12 - 13,3 m
 
 Rules to know:
 
-- **Unknown property name → nothing happens.** The token stays as plain text and a message appears on the status bar. ARES never displays a blank where it did not understand a name.
+- **A name ARES cannot use → nothing happens.** The token stays as plain text and the status bar says WHY, which is not always "unknown name": the property is absent from the library, the brackets contain a stray space (`Prop[ Longueur ]` — invisible on screen, so it gets its own message), the part after the `:` is not `X` or `Y`, or the name holds a forbidden character. ARES never displays a blank where it did not understand a name.
 - **One token per property per text.** Using the same property twice in one text is refused (status-bar message, nothing is written).
 - **Two tokens must be separated by some text.** `Prop[A]Prop[B]` is refused: with nothing between them, ARES could not tell where one value ends and the next begins if you later edit the text by hand.
+- **A property with no value yet keeps its token on screen.** `Prop[Longueur]` stays visible and the status bar says the link DID work — the value is simply missing. Fill the property in and the token is replaced at the next pass. This is the one case where a correct rendering looks like a failure, which is exactly why it is announced.
 - **All the "decoration" is your text, not the value.** The value is written bare, so units, brackets and separators are simply typed around the token.
-- **A property split into `X`/`Y` fields** (see [Property Calculation](Property-Calculation)) reads one axis at a time: `Prop[Name:X]` / `Prop[Name:Y]`. Only `X`/`Y` are recognised — anything else after the `:` is treated as an unknown property, same as an unrecognised name above.
+- **A property split into `X`/`Y` fields** (see [Property Calculation](Property-Calculation)) reads one axis at a time: `Prop[Name:X]` / `Prop[Name:Y]`. Only `X`/`Y` are recognised — anything else after the `:` is refused with its own status message naming the member, so you are not sent looking for a property that is already in the library.
 
 ## Linking a text
 
