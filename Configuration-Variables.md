@@ -128,4 +128,5 @@ Writes a graphic attribute (Color, Level) FROM a custom property's value — the
 | `ARES_Bulk_Threshold` | 10 | Change events within the interval that trigger auto-suspend of change tracking. |
 | `ARES_Bulk_Interval` | 1000 | Bulk-detection time window (ms). |
 | `ARES_Direct_Processing` | True | Process each element change immediately instead of on the next idle. Set to `False` to fall back to the older deferred (queued) behaviour. |
+| `ARES_Group_Split_Guard` | True | When a cut leaves two or more cable pieces in the same graphic group - breaking a cable at a point, for instance - and some element of that group carries a custom property, ARES asks what to do: **Yes** separates the group (each piece gets its own group, and every other element joins the nearest piece), **No** keeps everything as it is, **Cancel** undoes the cut (Escape and the close box do the same). Set to `False` to never ask. |
 | `ARES_Form_Layout` | *(empty)* | Where each ARES panel was last left on screen. Written by ARES when you move a panel; not meant to be edited by hand. Clear it to bring every panel back to its default position. |
