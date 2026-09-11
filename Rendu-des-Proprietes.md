@@ -81,8 +81,8 @@ C'est volontaire : **retaper la valeur est le seul moyen de délier un texte dé
 
 - Un élément **verrouillé** n'est jamais modifié (message en barre d'état).
 - Seuls les **textes, textes multilignes et cellules** sont pris en charge. Les cotations, notes, tableaux et éléments d'étiquette ne le sont pas : leurs jetons restent du texte brut.
-- Dans une **cellule**, seul le sous-texte que vous avez lié est réécrit — les autres textes de la cellule (un identifiant ATLAS, par exemple) restent intacts. Un sous-texte rendu est également exclu du texte de cellule que lit la source `CellText` du [Calcul de propriété](Calcul-de-Propriete) : une valeur ne peut donc jamais se nourrir de son propre affichage.
-- Un texte multiligne situé dans une cellule utilisée par une règle `CellText` ne peut pas être lié (message en barre d'état).
+- Dans une **cellule**, seul le sous-texte que vous avez lié est réécrit — les autres textes de la cellule (un identifiant ATLAS, par exemple) restent intacts. Un sous-texte rendu est également exclu du texte de cellule que lit la source `GroupCellText` du [Calcul de propriété](Calcul-de-Propriete) : une valeur ne peut donc jamais se nourrir de son propre affichage.
+- Un texte multiligne situé dans une cellule utilisée par une règle `GroupCellText` ne peut pas être lié (message en barre d'état).
 - **Une valeur rendue peut ressembler exactement à un ancien déclencheur des [Longueurs automatiques](Longueurs-Auto)** — par exemple `(12,3m)` — et c'est voulu : reproduire cette sortie caractère pour caractère est ce qui fait de la conversion d'un dessin une simple modification de texte plutôt qu'un redessin.
 
 ## Limites connues

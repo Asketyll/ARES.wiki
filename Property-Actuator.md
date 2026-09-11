@@ -26,10 +26,10 @@ Three things, in order:
 2. **Give it a value**, with a calculation rule in `ARES_Calc_Rules`. The `Prop[...]` wrapper is mandatory — a common mistake is writing the target bare, copying the look of a tagging condition:
 
    ```
-   Prop[ARES_Color]=CellColor[TRIG*]
+   Prop[ARES_Color]=GroupCellColor[TRIG*]
    ```
 
-   Any [Property Calculation](Property-Calculation) source that yields a plausible color index or level name works — a matching cell's own color (`CellColor[pattern]`), a matching level's own color (`LvlColor[pattern]`, when the group's authority is a plain geometry on a named level rather than a named cell), a fixed `Value[...]`, and so on.
+   Any [Property Calculation](Property-Calculation) source that yields a plausible color index or level name works — a matching cell's own color (`GroupCellColor[pattern]`), a matching level's own color (`GroupLvlColor[pattern]`, when the group's authority is a plain geometry on a named level rather than a named cell), a fixed `Value[...]`, and so on.
 
 3. **Turn the switch on** — `ARES_Actuate_Color` and/or `ARES_Actuate_Level`, both off by default.
 
@@ -37,7 +37,7 @@ From then on, whenever an element carrying `ARES_Color`/`ARES_Lvl` gets a fresh 
 
 ## Safety rules
 
-- **Never paints its own source.** An element that is itself the authority a rule reads from (a trigger cell for `CellColor[pattern]`, or a trigger element for `LvlColor[pattern]`) is never painted by the value it produces — painting it would make the source chase its own output. Likewise, a pilot property whose calculation rule reads the very attribute being actuated (`Prop[ARES_Color]=Color` on the same element) is refused.
+- **Never paints its own source.** An element that is itself the authority a rule reads from (a trigger cell for `GroupCellColor[pattern]`, or a trigger element for `GroupLvlColor[pattern]`) is never painted by the value it produces — painting it would make the source chase its own output. Likewise, a pilot property whose calculation rule reads the very attribute being actuated (`Prop[ARES_Color]=Color` on the same element) is refused.
 - **Never touches a locked or reference-owned element.**
 - **On a cell**, only the sub-elements that still matched the header's own attribute right before the write are repainted — a sub-element already holding a deliberately different color is left alone.
 - A repeated write failure (locked file, rights) disables actuation for the rest of the session rather than retrying every pass or spamming the status bar.

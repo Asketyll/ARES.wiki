@@ -26,10 +26,10 @@ Trois étapes, dans l'ordre :
 2. **Donnez-lui une valeur**, avec une règle de calcul dans `ARES_Calc_Rules`. L'enveloppe `Prop[...]` est obligatoire — une erreur fréquente est d'écrire la cible seule, en copiant l'allure d'une condition d'étiquetage :
 
    ```
-   Prop[ARES_Color]=CellColor[TRIG*]
+   Prop[ARES_Color]=GroupCellColor[TRIG*]
    ```
 
-   N'importe quelle source de [Calcul de propriété](Calcul-de-Propriete) qui fournit un indice de couleur ou un nom de niveau plausible fonctionne — la couleur propre d'une cellule correspondante (`CellColor[motif]`), la couleur propre d'un niveau correspondant (`LvlColor[motif]`, quand l'autorité du groupe est une géométrie simple sur un niveau nommé plutôt qu'une cellule nommée), une valeur fixe `Value[...]`, etc.
+   N'importe quelle source de [Calcul de propriété](Calcul-de-Propriete) qui fournit un indice de couleur ou un nom de niveau plausible fonctionne — la couleur propre d'une cellule correspondante (`GroupCellColor[motif]`), la couleur propre d'un niveau correspondant (`GroupLvlColor[motif]`, quand l'autorité du groupe est une géométrie simple sur un niveau nommé plutôt qu'une cellule nommée), une valeur fixe `Value[...]`, etc.
 
 3. **Activez l'interrupteur** — `ARES_Actuate_Color` et/ou `ARES_Actuate_Level`, tous deux désactivés par défaut.
 
@@ -37,7 +37,7 @@ Trois étapes, dans l'ordre :
 
 ## Règles de sécurité
 
-- **Ne peint jamais sa propre source.** Un élément qui est lui-même l'autorité que lit une règle (une cellule déclenchante pour `CellColor[motif]`, ou un élément déclenchant pour `LvlColor[motif]`) n'est jamais peint par la valeur qu'il produit — le peindre ferait courir la source après sa propre sortie. De même, une propriété pilote dont la règle de calcul lit l'attribut même qui est actionné (`Prop[ARES_Color]=Color` sur le même élément) est refusée.
+- **Ne peint jamais sa propre source.** Un élément qui est lui-même l'autorité que lit une règle (une cellule déclenchante pour `GroupCellColor[motif]`, ou un élément déclenchant pour `GroupLvlColor[motif]`) n'est jamais peint par la valeur qu'il produit — le peindre ferait courir la source après sa propre sortie. De même, une propriété pilote dont la règle de calcul lit l'attribut même qui est actionné (`Prop[ARES_Color]=Color` sur le même élément) est refusée.
 - **Ne touche jamais un élément verrouillé ou appartenant à une référence.**
 - **Sur une cellule**, seuls les sous-éléments qui correspondaient encore à l'attribut propre de l'en-tête juste avant l'écriture sont repeints — un sous-élément portant déjà délibérément une couleur différente est laissé tel quel.
 - Un échec d'écriture répété (fichier verrouillé, droits) désactive l'actionnement pour le reste de la session plutôt que de réessayer à chaque passe ou de saturer la barre d'état.

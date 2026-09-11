@@ -81,8 +81,8 @@ This is deliberate: **retyping the value is the only way to unlink a text on pur
 
 - A **locked** element is never modified (status-bar message).
 - Only **texts, multi-line texts and cells** are handled. Dimensions, notes, tables and tag elements are not: their tokens stay as plain text.
-- Inside a **cell**, only the sub-text you linked is rewritten — the cell's other texts (such as an ATLAS identifier) are left untouched. A rendered sub-text is also excluded from the cell text that [Property Calculation](Property-Calculation)'s `CellText` source reads, so a value can never end up feeding on its own display.
-- A multi-line text inside a cell used by a `CellText` rule cannot be linked (status-bar message).
+- Inside a **cell**, only the sub-text you linked is rewritten — the cell's other texts (such as an ATLAS identifier) are left untouched. A rendered sub-text is also excluded from the cell text that [Property Calculation](Property-Calculation)'s `GroupCellText` source reads, so a value can never end up feeding on its own display.
+- A multi-line text inside a cell used by a `GroupCellText` rule cannot be linked (status-bar message).
 - **A rendered value may look exactly like an old [Auto Lengths](Auto-Lengths) trigger** — for example `(12.3m)` — and that is intended: reproducing that output character for character is what makes converting a drawing a text edit rather than a redraw.
 
 ## Known limitations
