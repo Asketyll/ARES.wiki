@@ -46,14 +46,15 @@ Tight per-element zoning variant (`RunOutline` / `EditOutlineOptions`) with its 
 
 ## Cable Report
 
-One Excel row per cable — end markers, nature, length, trenching length per soil type (`ExportCableReport` / `EditCableReportOptions`). See [Cable Report](Cable-Report).
+One Excel row per cable — end markers, nature, length, trenching length per soil type; aerial cables on their own sheet (`ExportCableReport` / `EditCableReportOptions`). See [Cable Report](Cable-Report).
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
-| `ARES_CableReport_Cable_Level` | *(empty)* | **Required.** Level(s) holding the cables (`\|` separated); non-existent names ignored, none existing aborts. |
+| `ARES_CableReport_Cable_Level` | *(empty)* | **Required.** Level(s) holding the cables, aerial and underground (`\|` separated); non-existent names ignored, none existing aborts. |
 | `ARES_CableReport_Zone_Level` | *(empty)* | Trenching-zone level; empty = `ARES_Outline_Output_Level`; no zones → no soil-type columns. |
 | `ARES_CableReport_Repere_Property` | Repere | Custom property read off each end cell. |
-| `ARES_CableReport_Nature_Property` | Nature | Custom property read off the cable's group for its nature/type. |
+| `ARES_CableReport_Nature_Property` | Nature | Custom property holding an underground cable's nature/type, read on the cable first, then its group. |
+| `ARES_CableReport_Aerial_Nature_Property` | *(empty)* | Custom property holding an aerial cable's nature/type, read the same way; its cables go on their own sheet, never measured against a zone. Empty = no aerial sheet. |
 | `ARES_CableReport_Longueur_Property` | Longueur | Custom property read off the cable's group for its total length. |
 | `ARES_CableReport_Zone_Property` | Coupe_Type | Custom property read off each zone; one column per distinct value. |
 | `ARES_CableReport_Search_Radius` | 2.0 | Search radius (master units) around each cable end for the Repere cell. |

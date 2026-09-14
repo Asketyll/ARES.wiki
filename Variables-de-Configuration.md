@@ -46,14 +46,15 @@ Variante de zonage serré par élément (`RunOutline` / `EditOutlineOptions`) av
 
 ## Rapport de câbles
 
-Une ligne Excel par câble — repères d'extrémité, nature, longueur, longueur de tranchée par nature de sol (`ExportCableReport` / `EditCableReportOptions`). Voir [Rapport de câbles](Rapport-de-Cables).
+Une ligne Excel par câble — repères d'extrémité, nature, longueur, longueur de tranchée par nature de sol ; câbles aériens sur leur propre feuille (`ExportCableReport` / `EditCableReportOptions`). Voir [Rapport de câbles](Rapport-de-Cables).
 
 | Variable | Défaut | Rôle |
 |----------|--------|------|
-| `ARES_CableReport_Cable_Level` | *(vide)* | **Obligatoire.** Niveau(x) des câbles (séparés par `\|`) ; niveaux inexistants ignorés, aucun existant = arrêt. |
+| `ARES_CableReport_Cable_Level` | *(vide)* | **Obligatoire.** Niveau(x) des câbles, aériens et souterrains (séparés par `\|`) ; niveaux inexistants ignorés, aucun existant = arrêt. |
 | `ARES_CableReport_Zone_Level` | *(vide)* | Niveau des zones de tranchée ; vide = `ARES_Outline_Output_Level` ; aucune zone → pas de colonnes de nature de sol. |
 | `ARES_CableReport_Repere_Property` | Repere | Propriété personnalisée lue sur chaque cellule d'extrémité. |
-| `ARES_CableReport_Nature_Property` | Nature | Propriété personnalisée lue sur le groupe du câble pour sa nature/type. |
+| `ARES_CableReport_Nature_Property` | Nature | Propriété personnalisée portant la nature/type d'un câble souterrain, lue d'abord sur le câble, puis sur son groupe. |
+| `ARES_CableReport_Aerial_Nature_Property` | *(vide)* | Propriété personnalisée portant la nature/type d'un câble aérien, lue de la même façon ; ses câbles vont sur leur propre feuille, sans mesure par zone. Vide = pas de feuille aérienne. |
 | `ARES_CableReport_Longueur_Property` | Longueur | Propriété personnalisée lue sur le groupe du câble pour sa longueur totale. |
 | `ARES_CableReport_Zone_Property` | Coupe_Type | Propriété personnalisée lue sur chaque zone ; une colonne par valeur distincte. |
 | `ARES_CableReport_Search_Radius` | 2.0 | Rayon de recherche (unités maître) autour de chaque extrémité de câble pour la cellule Repère. |
