@@ -73,13 +73,13 @@ macro vba run [ARES]RemoveARESVariables
 
 ## Configuration files
 
-Export the current configuration to a file:
+Export the current configuration to a file. The save dialog opens in `C:\ARES\Thème` (created if needed), so an export is also listed as a theme:
 
 ```
 macro vba run [ARES]ExportARESConfig
 ```
 
-Import a configuration from a file:
+Import a configuration from a file. It applies at once, open option dialogs included:
 
 ```
 macro vba run [ARES]ImportARESConfig
@@ -90,6 +90,20 @@ Display a summary of the current configuration:
 ```
 macro vba run [ARES]ShowARESConfigSummary
 ```
+
+## Configuration themes
+
+A theme is a named set of business settings — tagging and calculation rules, levels, export and report options — kept as a `.cfg` file in `C:\ARES\Thème`. Open the theme window:
+
+```
+macro vba run [ARES]OpenARESThemes
+```
+
+Picking a theme in the list loads it at once: its settings replace the current ones and govern the next modified element, with no restart; a setting the file does not name keeps its value. **Save** (or Enter in the name box) saves the current settings under the typed name, and asks before overwriting an existing theme. The language, the window positions, the update choices and the change-tracking settings are never loaded from a theme nor saved into one. Delete or rename a theme in Windows Explorer.
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `ARES_Theme_Current` | *(empty)* | The theme last loaded or saved from the theme window, shown when it reopens. Managed automatically; `ImportARESConfig` clears it. |
 
 ## Testing
 

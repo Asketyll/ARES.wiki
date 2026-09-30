@@ -73,13 +73,13 @@ macro vba run [ARES]RemoveARESVariables
 
 ## Fichiers de configuration
 
-Exporte la configuration courante vers un fichier :
+Exporte la configuration courante vers un fichier. La boîte d'enregistrement s'ouvre dans `C:\ARES\Thème` (créé au besoin) : un export apparaît donc aussi parmi les thèmes :
 
 ```
 macro vba run [ARES]ExportARESConfig
 ```
 
-Importe une configuration depuis un fichier :
+Importe une configuration depuis un fichier. Elle s'applique immédiatement, fenêtres d'options ouvertes comprises :
 
 ```
 macro vba run [ARES]ImportARESConfig
@@ -90,6 +90,20 @@ Affiche un résumé de la configuration courante :
 ```
 macro vba run [ARES]ShowARESConfigSummary
 ```
+
+## Thèmes de configuration
+
+Un thème est un ensemble nommé de réglages métier — règles d'étiquetage et de calcul, niveaux, options d'export et de rapport — conservé dans un fichier `.cfg` du dossier `C:\ARES\Thème`. Ouvre la fenêtre des thèmes :
+
+```
+macro vba run [ARES]OpenARESThemes
+```
+
+Choisir un thème dans la liste le charge immédiatement : ses réglages remplacent les réglages actuels et s'appliquent dès le prochain élément modifié, sans redémarrage ; un réglage absent du fichier garde sa valeur. **Enregistrer** (ou Entrée dans la zone du nom) enregistre les réglages actuels sous le nom saisi, en demandant confirmation avant d'écraser un thème existant. La langue, la position des fenêtres, les choix de mise à jour et les réglages du suivi des modifications ne sont jamais chargés depuis un thème ni enregistrés dans un thème. Pour supprimer ou renommer un thème, passez par l'Explorateur Windows.
+
+| Variable | Défaut | Rôle |
+|----------|--------|------|
+| `ARES_Theme_Current` | *(vide)* | Le thème chargé ou enregistré en dernier depuis la fenêtre des thèmes, affiché à sa réouverture. Géré automatiquement ; `ImportARESConfig` le vide. |
 
 ## Tests
 
