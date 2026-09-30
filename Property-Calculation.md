@@ -19,7 +19,7 @@ There are two families of source: a **group source** (`GroupCell*`, `GroupLvl*`,
 | Source | Value |
 |--------|-------|
 | `GroupCellText[pattern]` | The full text of a cell of the element's graphic group whose name matches `pattern` (wildcards allowed; `pattern` may list several `\|`-separated alternatives, e.g. `ASUF*\|SP0*`). **Includes the element itself** — a label cell that carries the property gets its own text; an ungrouped matching cell also gets its own text. |
-| `GroupCellCoord[pattern]` | The `"X;Y"` coordinates of that **same matching cell** — the TAGGING cell's own position, not the element's. Decimal separator is always `.`. |
+| `GroupCellCoord[pattern][n]` | The `"X;Y"` coordinates of that **same matching cell** — the TAGGING cell's own position, not the element's. `n` = number of decimals, **required** (second bracket group). Decimal separator is always `.`. |
 | `GroupCellId[pattern]` | The ID of that same matching cell. |
 | `GroupCellLvl[pattern]` | The level name of that same matching cell. |
 | `GroupCellColor[pattern]` | The color index of that same matching cell. If that cell is filled and set to "outlined" fill mode, this reads its fill color instead of its outline color (except pure black/white, which keep the outline) — see `GroupColor` below. |
@@ -31,21 +31,23 @@ There are two families of source: a **group source** (`GroupCell*`, `GroupLvl*`,
 | `GroupColor` | The color of the FIRST element linked to this one (no name or level to match — just the graphic-group link, the same connection [Property Rendering](Property-Rendering)'s colour sync used to follow). **Unlike every other source above, does NOT include the element itself** — only an OTHER linked element counts, so a text can pick up a linked line's color without reading its own. If that linked element is filled with "outlined" fill mode, `GroupColor` reads its fill color instead of its outline color — unless the fill color is pure black or white, in which case it keeps the outline color. If the resulting color is MicroStation's "ByLevel" symbology, the level's own default color is read instead, same as `GroupLvlColor`; a "ByCell" color yields nothing rather than a made-up index. Empty when the element is ungrouped or has no linked element. |
 | `GroupProp[PropertyName]` | The value of another custom property, read off the FIRST linked element that carries it **with a real value** — like `GroupColor`, never the element itself, and an element where the property is attached but still empty is skipped, since it is itself waiting for its value. Typical use: tag a value once on the group's authority (e.g. a cable's `Nature`) and let every linked text copy it with `Prop[Nature]=GroupProp[Nature]`. **Exclude the authority with a condition** — `Prop[Nature]&!Lvl[*_Cana]=GroupProp[Nature]` — otherwise the authority applies the rule to itself, finds only still-empty texts, and can blank its own value. A status message appears only when linked elements carry **different** values; the first one found is used. Empty when the element is ungrouped or no linked element has a value. |
 | `Value[text]` | A fixed literal value (e.g. `Value[Type-A]`). |
-| `Coord` or `Coord[n]` | The element's OWN `"X;Y"` coordinates (`n` = number of decimals; default is `ARES_Round`). Recomputed when the element moves. Decimal separator is always `.` (never `,`, regardless of the station's language). |
+| `Coord[n]` | The element's OWN `"X;Y"` coordinates (`n` = number of decimals, **required**). Recomputed when the element moves. Decimal separator is always `.` (never `,`, regardless of the station's language). |
 | `Id` | The element's OWN ID. |
 | `Lvl` | The element's OWN level name. |
 | `Color` | The element's OWN color index. |
 | `Style` | The element's OWN line-style name. |
 | `Weight` | The element's OWN line-weight. |
-| `Length` or `Length[n]` | The element's OWN geometry length (`n` = decimals; default is `ARES_Length_Round`) — only when the element itself is a Line/Arc/Shape/ComplexShape/ComplexString; empty otherwise. |
-| `GroupLength` or `GroupLength[n]` | The length of the first line/arc/shape found in the element's graphic group (including itself) — the usual case: the property sits on a text/cell, and the length comes from the linked geometry. **This is what replaced [Auto Lengths](Auto-Lengths).** If the group holds several measurable geometries, the first one found sets the value and ARES says so on the status bar. |
+| `Length[n]` | The element's OWN geometry length (`n` = decimals, **required**) — only when the element itself is a Line/Arc/Shape/ComplexShape/ComplexString; empty otherwise. |
+| `GroupLength[n]` | The length of the first line/arc/shape found in the element's graphic group (including itself) — the usual case: the property sits on a text/cell, and the length comes from the linked geometry. **This is what replaced [Auto Lengths](Auto-Lengths).** If the group holds several measurable geometries, the first one found sets the value and ARES says so on the status bar. |
 
 Every `GroupCell*`/`GroupLvl*` source uses the same pattern grammar as `GroupCellText`; use the `GroupCell*` family when a property must carry an attribute of the cell that grouped the element, and the `GroupLvl*` family when the group's authority is a plain geometry on a named level rather than a named cell.
+
+> ⚠️ **A measured source must state its decimals.** `Coord[n]`, `Length[n]`, `GroupLength[n]` and `GroupCellCoord[pattern][n]` all require the `[n]`: the settings that used to supply a default, `ARES_Round` and `ARES_Length_Round`, have been removed, so a rule now says exactly what it produces on every station. A rule written without it — `Prop[Longueur]=GroupLength` — is refused when you commit it in the options panel, and a rule saved before this change is ignored until you add the `[n]`. **Rules written earlier therefore need one edit each.** The only exception is a geographic output such as `Coord[LL84]`, where omitting the decimals has always meant full precision.
 
 **Several rules for the same property: the first that matches wins.** Rules are tried in order, so put the **specific** rules before the general ones. Example:
 
 ```
-Prop[Repere]&Cell[ETIREF]=Value[REF] ; Prop[Repere]=GroupCellText[ETI*] ; Prop[XY]=Coord ; Prop[Coordonnee]=GroupCellCoord[ASUF*|SP0*] ; Prop[Longueur]=GroupLength[1]
+Prop[Repere]&Cell[ETIREF]=Value[REF] ; Prop[Repere]=GroupCellText[ETI*] ; Prop[XY]=Coord[2] ; Prop[Coordonnee]=GroupCellCoord[ASUF*|SP0*][2] ; Prop[Longueur]=GroupLength[1]
 ```
 
 Here `Repere` is `REF` on the `ETIREF` cell (first rule wins), and the group's `ETI*` cell text elsewhere; `XY` is each element's own coordinates; `Coordonnee` is the position of whichever `ASUF*`/`SP0*` cell tagged the group; `Longueur` is the length of the group's linked geometry, rounded to 1 decimal.

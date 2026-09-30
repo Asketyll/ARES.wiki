@@ -47,7 +47,7 @@ Then link the text (automatic if the property is already attached, otherwise `ma
 | `ARES_Update_Color_With_Length` | **removed** (see above) |
 | `ARES_Length_Triggers` | **removed** (2026-09-10) — kept for a while so you could look up the pattern your site used while converting; the code that read it is gone too |
 | `ARES_Length_Trigger_ID` | **removed** (2026-09-10) — same reason |
-| `ARES_Length_Round` | **kept and active** — now the default number of decimals of the `Length` / `GroupLength` calculation sources |
+| `ARES_Length_Round` | **removed** (2026-09-30) — it had survived as the default decimals of the `Length` / `GroupLength` calculation sources; those sources now state their own decimals, so a rule reads the same on every station. See [Property Calculation](Property-Calculation). |
 | `ARES_Only_Color_Update` | **removed** (2026-08-24) — its colour-sync role is superseded by the Property Actuator's `GroupColor` calculation source, see [Property Actuator](Property-Actuator) |
 | `ARES_Update_ATLASCellLabel` | **kept and active** — editable from the Property Rendering options panel |
 | `ARES_Cell_Is_Label_Name` | **kept and active** — editable from the Property Rendering options panel |
